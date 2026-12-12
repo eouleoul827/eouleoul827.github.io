@@ -718,7 +718,7 @@
           <!-- Fellomo Entry -->
           <article class="proj-entry" onclick="navigate('fellomo')" role="button" tabindex="0" onkeydown="if(event.key==='Enter') navigate('fellomo')">
             <div>
-              <div class="entry-num">01 · 1인 전 계층 개발 · 비공개 출시 준비(실사용자 0명)</div>
+              <div class="entry-num">01 · 1인 전 계층 개발 · 2027.02 배포 예정</div>
               <h3 class="entry-title">Fellomo (펠로모)</h3>
               <div class="entry-sub">NestJS 11 · React Native (Expo) · React 18 · PostgreSQL · Redis · Socket.IO</div>
               <p class="entry-desc">
@@ -768,7 +768,7 @@
       </div>
 
       <h1 class="detail-title">Fellomo (펠로모)</h1>
-      <div class="detail-subtitle">1인 전 계층 개발 · 비공개 출시 준비(실사용자 0명) · NestJS 11, React Native, React 18, PostgreSQL, Redis, Socket.IO</div>
+      <div class="detail-subtitle">1인 전 계층 개발 · 2027.02 배포 예정 · NestJS 11, React Native, React 18, PostgreSQL, Redis, Socket.IO</div>
       <p class="detail-intro">
         한국 대학 외국인 유학생이 자기 모국어로 글을 쓰고 읽는 <strong>7개 언어 자동번역 캠퍼스 커뮤니티</strong>입니다.
         기획부터 React Native(iOS·Android) 앱, NestJS 11 서버, React 관리자 웹, AWS 배포·비용 정리까지 혼자 구현했습니다.
@@ -778,7 +778,7 @@
         <div class="kv-row"><span class="kv-k">규모</span><span class="kv-v">24개 도메인 모듈 · 49개 엔티티 · 313개 마이그레이션</span></div>
         <div class="kv-row"><span class="kv-k">테스트</span><span class="kv-v">백엔드 Jest 534개 스펙 · 앱 665개 테스트 · i18n/tsc 검증</span></div>
         <div class="kv-row"><span class="kv-k">실측</span><span class="kv-v"><strong>BullMQ 대기 5,622ms → 6ms</strong> · 10만 건 피드 COUNT <strong>592.7 → 162.6ms</strong></span></div>
-        <div class="kv-row"><span class="kv-k">보안·운영</span><span class="kv-v">신분증 원본 미저장(해시), 6개 스키마 백업 로컬 복원, 비공개 기간 AWS scale-to-zero</span></div>
+        <div class="kv-row"><span class="kv-k">보안·운영</span><span class="kv-v">신분증 원본 미저장(해시), 6개 스키마 백업 로컬 복원, 배포 전 AWS scale-to-zero</span></div>
       </div>
 
       <section class="sub-block">
@@ -873,7 +873,7 @@
             <div class="d-sec-title">결과</div>
             <ul class="d-list">
               <li>인스턴스가 나뉘어도 채팅·제재·단일 세션 종료 이벤트가 일관되게 전달되고, Redis 재연결 에러와 WS 키 회전 거절 버그가 재현되지 않습니다.</li>
-              <li>현재 비공개 출시 준비 단계(실사용자 0명)로, 실운영 트래픽 검증 전 로컬 회귀·전달 테스트까지 마친 상태입니다.</li>
+              <li>2027.02 공개 배포를 앞두고 로컬 회귀·전달 테스트까지 마친 상태입니다.</li>
             </ul>
           </div>
         </article>
@@ -926,7 +926,7 @@
             <div class="d-sec-title">문제</div>
             <ul class="d-list">
               <li>DB 저장 직후 알림·번역 이벤트를 바로 발행하면 커밋 전 타이밍 문제나 프로세스 종료 시 이벤트가 유실될 수 있었습니다.</li>
-              <li>실사용자가 0명인 상태에서 Kafka나 DB 샤딩을 미리 붙여야 하는지, 실제 첫 병목이 어디서 생기는지 감으로만 판단하기 어려웠습니다.</li>
+              <li>공개 배포 전 실운영 트래픽이 없는 상태에서 Kafka나 DB 샤딩을 미리 붙여야 하는지, 실제 첫 병목이 어디서 생기는지 감으로만 판단하기 어려웠습니다.</li>
               <li>백업 스냅샷 역시 한 번도 직접 복원해 보지 않아 장애 당일 복구 스크립트가 실제로 도는지 확인되지 않은 상태였습니다.</li>
             </ul>
           </div>
@@ -936,7 +936,7 @@
             <ul class="d-list">
               <li>초기 단계에 Kafka를 넣는 건 관리 부담만 커진다고 보고, 같은 트랜잭션에 적재한 뒤 커밋 직후 워커를 깨우고 5초 폴백·<code>lease_token</code>으로 중복을 막는 <strong>DomainOutbox</strong>로 구현했습니다.</li>
               <li>로컬 격리 PostgreSQL·Redis에 게시글 10만 건을 채우고 <strong>19개 용량 시나리오</strong>를 돌려 피드 조회와 BullMQ 동시성 병목을 계측했습니다.</li>
-              <li>실제 DB·Redis 백업 스냅샷을 로컬 격리 컨테이너에 복원해 보며 스크립트를 점검했고, 비공개 기간에는 AWS ECS를 0대로 내리고 ElastiCache를 단일 노드로 줄여 유휴 비용을 정리했습니다.</li>
+              <li>실제 DB·Redis 백업 스냅샷을 로컬 격리 컨테이너에 복원해 보며 스크립트를 점검했고, 배포 전 유휴 기간에는 AWS ECS를 0대로 내리고 ElastiCache를 단일 노드로 줄여 비용을 정리했습니다.</li>
             </ul>
           </div>
 
