@@ -484,6 +484,39 @@
 
     .plain-table td b { color: var(--ink); font-weight: 700; }
 
+    /* Thinking / Product Intent list inside detail page */
+    .intent-list {
+      list-style: none;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .intent-list li {
+      padding: 12px 15px;
+      border-left: 2.5px solid var(--accent);
+      background: var(--soft);
+      border-radius: 0 6px 6px 0;
+      font-size: 14.2px;
+      color: var(--body);
+      line-height: 1.68;
+    }
+
+    .intent-list li strong {
+      color: var(--ink);
+      font-weight: 700;
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .intent-lead {
+      font-size: 14.6px;
+      color: var(--body);
+      line-height: 1.74;
+      margin-bottom: 14px;
+    }
+
     /* Case articles inside project detail page */
     .case-article {
       padding-top: 34px;
@@ -776,6 +809,7 @@
       </div>
 
       <nav class="toc-strip" aria-label="Fellomo 상세 목차">
+        <a href="#fellomo-why"><b>기획·생각</b> 왜 만들었나</a>
         <a href="#fellomo-arch"><b>구조</b> 전체 아키텍처</a>
         <a href="#fellomo-screens"><b>화면</b> 앱 4화면</a>
         <a href="#case-1"><b>01</b> 실시간 채팅 클러스터</a>
@@ -783,6 +817,36 @@
         <a href="#case-3"><b>03</b> 인증·보안·앱 경계</a>
         <a href="#case-4"><b>04</b> 10만 건 실측·복구 리허설</a>
       </nav>
+
+      <!-- WHY & DESIGN THINKING -->
+      <section id="fellomo-why" class="sub-block" style="scroll-margin-top:68px;">
+        <div class="sub-block-head">
+          <h3>왜 만들었고, 어떤 생각으로 설계했는지</h3>
+          <span>기획 의도 · 제품 정책 판단</span>
+        </div>
+        <p class="intent-lead">
+          캠퍼스 주변의 외국인 유학생들이 학교 공지·알바·생활 정보에 접근하기 어렵고, 언어 장벽 때문에 다른 학생들과 자연스럽게 섞이지 못하는 문제를 가까이서 보며 시작했습니다.
+          단순히 번역 버튼을 붙인 게시판이 아니라, <strong>각자 자기 모국어로 쓰면 상대방 화면에서는 그 사람의 모국어로 자연스럽게 읽히는 커뮤니티</strong>를 목표로 2026년 8월부터 1인으로 기획·개발했습니다.
+        </p>
+        <ul class="intent-list">
+          <li>
+            <strong>언어 장벽을 없애려다 로딩이 느려지면 아무도 안 쓴다</strong>
+            피드를 열 때마다 번역 API를 기다리게 하면 커뮤니티 경험이 끊긴다고 봤습니다. 그래서 글 작성 시점에 백그라운드로 미리 번역해 두고, 읽을 때는 캐시에서 바로 뜨게 구조를 잡았습니다.
+          </li>
+          <li>
+            <strong>번역이 안 되는 것보다 '틀린 줄 모르고 읽는 것'이 더 위험하다</strong>
+            알바 시급·장학금 공지·연락처가 엉뚱한 언어나 잘못된 숫자로 나가면 실제 피해로 이어집니다. 경량 모델에서 언어 이탈을 직접 확인한 뒤, 출력 언어 가드·금액 무결성 검증·자동 검수까지 코드로 막기로 결정했습니다.
+          </li>
+          <li>
+            <strong>신뢰를 위한 인증은 필요하지만, 민감한 원본은 서버에 남기지 않는다</strong>
+            유학생 신분증 원본을 저장하는 건 보안·운영 리스크가 너무 크다고 판단했습니다. OCR·위변조 검증 직후 원본을 폐기하고 단방향 해시(<code>HMAC-SHA256</code>)만 남기는 정책을 택했습니다.
+          </li>
+          <li>
+            <strong>혼자 만든다고 '일단 되는 수준'에서 끝내지 않는다</strong>
+            2027.02 배포 전이지만 기능을 더 늘리기보다, 7개 언어 누락·푸시 복구·10만 건 부하·백업 복원처럼 실제 운영 첫날 깨질 지점을 먼저 검증하는 쪽에 시간을 썼습니다.
+          </li>
+        </ul>
+      </section>
 
       <!-- SYSTEM ARCHITECTURE TREE/LAYER DIAGRAM -->
       <section id="fellomo-arch" class="sub-block" style="scroll-margin-top:68px;">
@@ -1194,7 +1258,41 @@
         <div class="kv-row"><span class="kv-k">검증</span><span class="kv-v"><strong>1만 건 조회 21.2ms → 1.49ms (-93%)</strong> · 백엔드 48 pytest · 프론트 16 Vitest · CI 통과</span></div>
       </div>
 
-      <section class="sub-block">
+      <nav class="toc-strip" aria-label="MoodWall 상세 목차">
+        <a href="#moodwall-why"><b>기획·생각</b> 왜 만들었나</a>
+        <a href="#moodwall-screens"><b>화면</b> 실제 구동 화면</a>
+        <a href="#moodwall-roles"><b>역할</b> 4인 팀 구조도</a>
+        <a href="#case-5"><b>05</b> 1만 건 SQL 튜닝</a>
+        <a href="#case-6"><b>06</b> 계약 CI·현장 운영</a>
+      </nav>
+
+      <!-- WHY & DESIGN THINKING -->
+      <section id="moodwall-why" class="sub-block" style="scroll-margin-top:68px;">
+        <div class="sub-block-head">
+          <h3>왜 만들었고, 어떤 생각으로 설계했는지</h3>
+          <span>기획 의도 · 현장 운영 및 협업 판단</span>
+        </div>
+        <p class="intent-lead">
+          전주대학교 도서관 로비의 대형 LED 전광판(2046×768)이 일방적인 공지판으로만 쓰이는 점이 아쉬웠습니다.
+          지나가던 학생이 QR 하나로 지금 기분이나 응원의 한 줄을 남기면, 그 감정이 구름과 실시간 캠퍼스 날씨로 공간 전체에 쌓이는 참여형 전광판을 만들고자 학부 연구생 4인 팀으로 진행했습니다.
+        </p>
+        <ul class="intent-list">
+          <li>
+            <strong>공공장소 대형 화면에 에러창이나 부적절한 글이 뜨면 서비스가 끝난다</strong>
+            모든 입력은 비동기 AI 검수를 거치게 하고, 공개 송출 화면(<code>/display</code>)과 직원 진단·설정 화면(<code>/display/setup</code>)을 아예 분리해 교내 와이파이가 흔들려도 공개 화면엔 오류창이 절대 노출되지 않게 설계했습니다.
+          </li>
+          <li>
+            <strong>실제로 이걸 켜고 끄는 사람은 개발자가 아니다</strong>
+            도서관 노트북 1대 환경에서 담당자가 매번 터미널을 열 수 없다고 봤습니다. 관리할 프로세스를 줄이려고 별도 Redis 없이 PostgreSQL 큐(<code>Procrastinate</code>)를 택했고, 비개발자도 쓸 수 있는 원클릭 실행기까지 마무리했습니다.
+          </li>
+          <li>
+            <strong>팀원이 AI 모델과 3D 연출을 마음껏 바꿀 수 있게 경계를 먼저 고정한다</strong>
+            협업 중 감정 모델이 SLM → Gemini → Claude Haiku로 두 번 바뀌고 3D 배경도 병렬로 추가됐습니다. 서로 작업이 깨지지 않도록 OpenAPI·JSON Schema 계약 CI를 중심에 두어 통합 충돌을 막았습니다.
+          </li>
+        </ul>
+      </section>
+
+      <section id="moodwall-screens" class="sub-block" style="scroll-margin-top:68px;">
         <div class="sub-block-head">
           <h3>실제 구동 화면</h3>
           <span>이미지를 누르면 크게 볼 수 있습니다</span>
@@ -1212,7 +1310,7 @@
       </section>
 
       <!-- TREE DIAGRAM FOR MOODWALL ROLE SPLIT -->
-      <section class="sub-block">
+      <section id="moodwall-roles" class="sub-block" style="scroll-margin-top:68px;">
         <div class="sub-block-head">
           <h3>4인 팀 역할 분담 구조</h3>
           <span>Git 전체 브랜치 비머지 60커밋 기준</span>
@@ -1468,10 +1566,10 @@
 
     function syncFromHash() {
       const h = (window.location.hash || '').replace(/^#/, '');
-      if (h === 'fellomo' || h === 'fellomo-arch' || h === 'fellomo-screens') {
+      if (h === 'fellomo' || h === 'fellomo-why' || h === 'fellomo-arch' || h === 'fellomo-screens') {
         showView('fellomo', h === 'fellomo' ? null : h, false);
-      } else if (h === 'moodwall') {
-        showView('moodwall', null, false);
+      } else if (h === 'moodwall' || h === 'moodwall-why' || h === 'moodwall-screens' || h === 'moodwall-roles') {
+        showView('moodwall', h === 'moodwall' ? null : h, false);
       } else if (h === 'case-1' || h === 'case-2' || h === 'case-3' || h === 'case-4') {
         showView('fellomo', h, false);
       } else if (h === 'case-5' || h === 'case-6') {
