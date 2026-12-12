@@ -1,863 +1,1284 @@
 <!DOCTYPE html>
-<html lang="ko" class="scroll-smooth">
+<html lang="ko">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>임철건 — 풀스택 · 백엔드 · 모바일 앱 개발자 포트폴리오</title>
-  <meta name="description" content="원인을 직접 재현하고 수치로 확인될 때까지 검증하는 개발자 임철건의 포트폴리오입니다. Fellomo(NestJS·React Native) · MoodWall(FastAPI·React·PostgreSQL)." />
+  <title>임철건 — 포트폴리오</title>
+  <meta name="description" content="풀스택 · 백엔드 · 모바일 앱 개발자 임철건의 포트폴리오. Fellomo와 MoodWall의 구현과 검증 기록." />
+  <meta property="og:title" content="임철건 — 포트폴리오" />
+  <meta property="og:description" content="NestJS · FastAPI · React · React Native · PostgreSQL · Redis 개발 및 문제해결 기록" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="임철건 — 풀스택 · 백엔드 · 모바일 앱 개발자" />
-  <meta property="og:description" content="NestJS·FastAPI·React·React Native·PostgreSQL·Redis 실측 기반 문제해결 포트폴리오" />
   <meta property="og:url" content="https://eouleoul827.github.io/" />
-  <meta property="og:image" content="https://eouleoul827.github.io/assets/moodwall-display-real.png" />
-  <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" />
   <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet" />
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            tossBlue: '#3182f6',
-            tossBlueHover: '#1b64da',
-            tossBlueSoft: '#e8f3ff',
-            ink: '#191f28',
-            body: '#333d4b',
-            muted: '#6b7684',
-            subtle: '#8b95a1',
-            surface: '#f2f4f6',
-            surfaceLight: '#f9fafb',
-          },
-          fontFamily: {
-            sans: ['Pretendard', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
-          },
-        }
-      }
-    }
-  </script>
   <style>
+    :root {
+      --bg: #ffffff;
+      --ink: #111827;
+      --body: #374151;
+      --muted: #6b7280;
+      --subtle: #9ca3af;
+      --line: #e5e7eb;
+      --line-dark: #d1d5db;
+      --soft: #f9fafb;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --font: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; background: none; border: none; color: inherit; }
+
     body {
-      background: #ffffff;
-      color: #191f28;
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 15px;
+      line-height: 1.7;
       -webkit-font-smoothing: antialiased;
       word-break: keep-all;
     }
-    /* Realistic Titanium Smartphone Hardware Frame */
-    .phone-frame {
-      background: #17191e;
-      border-radius: 26px;
-      padding: 6px;
-      box-shadow:
-        0 18px 36px rgba(17, 24, 39, 0.18),
-        0 3px 8px rgba(17, 24, 39, 0.1),
-        inset 0 0 0 1px rgba(255, 255, 255, 0.14);
-      transition: transform 0.22s ease, box-shadow 0.22s ease;
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 0.88em;
+      background: #f3f4f6;
+      padding: 1px 5px;
+      border-radius: 4px;
+      color: #111827;
     }
-    .phone-frame:hover {
-      transform: translateY(-4px);
-      box-shadow:
-        0 24px 44px rgba(49, 130, 246, 0.2),
-        inset 0 0 0 1px rgba(255, 255, 255, 0.2);
+
+    .wrap {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 0 24px;
     }
-    .phone-inner {
-      border-radius: 20px;
-      overflow: hidden;
-      background: #ffffff;
-      display: flex;
-      flex-direction: column;
+
+    /* Top bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
     }
-    .phone-inner.dark { background: #17213c; }
-    .ios-bar {
-      height: 20px;
-      padding: 0 12px;
+
+    .topbar-inner {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 52px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-size: 8.5px;
+      gap: 16px;
+    }
+
+    .brand {
+      font-size: 14px;
       font-weight: 700;
-      color: #191f28;
-      background: #ffffff;
-      position: relative;
-      flex-shrink: 0;
+      letter-spacing: -0.02em;
+      color: var(--ink);
     }
-    .ios-bar.dark { background: #17213c; color: #e2e8f0; }
-    .ios-island {
-      width: 38px;
-      height: 10px;
-      border-radius: 99px;
-      background: #0e1014;
-      position: absolute;
-      left: 50%;
-      top: 5px;
-      transform: translateX(-50%);
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 13.5px;
+      color: var(--muted);
     }
-    .ios-batt {
-      width: 13px;
-      height: 6.5px;
-      border: 1px solid currentColor;
-      border-radius: 2px;
-      padding: 1px;
-      display: inline-flex;
+
+    .nav a:hover, .nav button:hover { color: var(--ink); }
+
+    /* Main document */
+    main {
+      padding: 52px 0 84px;
     }
-    .ios-batt::after {
-      content: "";
-      flex: 1;
-      background: currentColor;
-      border-radius: 0.5px;
+
+    .doc-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding-bottom: 20px;
+      border-bottom: 1.5px solid var(--ink);
+      margin-bottom: 24px;
     }
-    .phone-screen-img {
-      aspect-ratio: 9 / 17.5;
+
+    .doc-name {
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+    }
+
+    .doc-role {
+      font-size: 14.5px;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    .doc-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .doc-links a:hover, .doc-links button:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+
+    .doc-links .sep { color: var(--line-dark); }
+
+    .intro {
+      font-size: 15.5px;
+      color: var(--body);
+      line-height: 1.78;
+      margin-bottom: 28px;
+    }
+
+    .intro strong { color: var(--ink); font-weight: 700; }
+
+    /* Profile & Stack 2-col table */
+    .meta-grid {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 32px;
+      padding: 20px 0 22px;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 52px;
+    }
+
+    .meta-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .meta-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      font-size: 13.8px;
+    }
+
+    .meta-row b { color: var(--ink); font-weight: 600; }
+    .meta-row .sub { color: var(--muted); font-size: 13px; }
+    .meta-row .date { color: var(--subtle); font-size: 12.5px; white-space: nowrap; flex-shrink: 0; }
+
+    .stack-row {
+      display: grid;
+      grid-template-columns: 70px 1fr;
+      gap: 8px;
+      font-size: 13.6px;
+      line-height: 1.58;
+    }
+
+    .stack-row span:first-child { color: var(--muted); font-weight: 600; }
+    .stack-row span:last-child { color: var(--body); }
+
+    /* Project sections */
+    .proj-section {
+      padding-bottom: 52px;
+      margin-bottom: 52px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .proj-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .proj-title {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+    }
+
+    .proj-meta {
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--muted);
+      margin-left: 10px;
+    }
+
+    .proj-ext {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .proj-ext:hover { text-decoration: underline; }
+
+    .proj-desc {
+      font-size: 15px;
+      color: var(--body);
+      line-height: 1.74;
+      margin-bottom: 18px;
+    }
+
+    .proj-desc strong { color: var(--ink); font-weight: 700; }
+
+    .kv-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-bottom: 24px;
+      font-size: 14px;
+    }
+
+    .kv-row {
+      display: grid;
+      grid-template-columns: 74px 1fr;
+      gap: 10px;
+      line-height: 1.62;
+    }
+
+    .kv-k { color: var(--muted); font-weight: 600; }
+    .kv-v { color: var(--body); }
+    .kv-v strong { color: var(--ink); font-weight: 700; }
+
+    /* Plain screenshots (No fake device bezels) */
+    .shots-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 10px;
+    }
+
+    .shots-label span:first-child {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .shots-label span:last-child {
+      font-size: 12px;
+      color: var(--subtle);
+    }
+
+    .phone-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 26px;
+    }
+
+    .moodwall-grid {
+      display: grid;
+      grid-template-columns: 1fr 164px;
+      gap: 16px;
+      align-items: start;
+      margin-bottom: 26px;
+    }
+
+    .shot-btn {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      text-align: left;
       width: 100%;
-      overflow: hidden;
     }
-    .phone-screen-img img {
+
+    .shot-frame {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden;
+      background: #ffffff;
+      transition: border-color 0.15s ease;
+    }
+
+    .shot-btn:hover .shot-frame {
+      border-color: var(--accent);
+    }
+
+    .shot-frame.phone-aspect {
+      aspect-ratio: 9 / 19;
+    }
+
+    .shot-frame.student-aspect {
+      aspect-ratio: 9 / 14;
+      background: #17213c;
+    }
+
+    .shot-frame img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       object-position: top center;
       display: block;
     }
-    .ios-home {
-      height: 13px;
+
+    .shot-frame.wide-frame img {
+      height: auto;
+      object-fit: contain;
+    }
+
+    .shot-cap {
+      font-size: 12px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    /* Role table */
+    .plain-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 26px;
+      font-size: 13.6px;
+    }
+
+    .plain-table th, .plain-table td {
+      text-align: left;
+      padding: 10px 12px;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+
+    .plain-table th {
+      background: var(--soft);
+      font-size: 12.2px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .plain-table td b { color: var(--ink); font-weight: 700; }
+    .role-me { color: var(--accent); font-weight: 700; }
+
+    /* Clickable case rows */
+    .case-head-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .case-list {
+      border-top: 1px solid var(--line);
+    }
+
+    .case-row {
+      width: 100%;
       display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+      padding: 14px 6px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      transition: background 0.12s ease;
+    }
+
+    .case-row:hover {
+      background: var(--soft);
+    }
+
+    .case-row-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.45;
+    }
+
+    .case-num {
+      color: var(--accent);
+      font-weight: 800;
+      margin-right: 8px;
+      font-size: 13.5px;
+    }
+
+    .case-row-sub {
+      font-size: 13.2px;
+      color: var(--muted);
+      margin-top: 3px;
+      padding-left: 26px;
+    }
+
+    .case-row-go {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Index table at bottom */
+    .index-section h2 {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+
+    .index-sub {
+      font-size: 13.5px;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .index-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.8px;
+    }
+
+    .index-table th, .index-table td {
+      padding: 11px 10px;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+    }
+
+    .index-table th {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      background: var(--soft);
+    }
+
+    .index-table tbody tr {
+      cursor: pointer;
+      transition: background 0.12s ease;
+    }
+
+    .index-table tbody tr:hover {
+      background: var(--soft);
+    }
+
+    .index-table .num { font-weight: 800; color: var(--accent); white-space: nowrap; }
+    .index-table .res { font-weight: 700; color: var(--ink); white-space: nowrap; }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 24px 0 40px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .footer-inner {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    footer a:hover { color: var(--ink); text-decoration: underline; }
+
+    /* Modal (Case Detail) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(17, 24, 39, 0.52);
+      display: none;
       align-items: center;
       justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-sheet {
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      width: 100%;
+      max-width: 780px;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .modal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 22px;
+      border-bottom: 1px solid var(--line);
+      font-size: 13px;
+    }
+
+    .modal-crumb { color: var(--muted); font-weight: 600; }
+    .modal-crumb b { color: var(--ink); font-weight: 800; margin-right: 6px; }
+
+    .modal-close {
+      padding: 4px 10px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      font-size: 12.5px;
+      color: var(--body);
+    }
+
+    .modal-close:hover { background: var(--soft); color: var(--ink); }
+
+    .modal-body {
+      padding: 24px 26px 28px;
+      overflow-y: auto;
+    }
+
+    .modal-h1 {
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.38;
+      margin-bottom: 6px;
+    }
+
+    .modal-meta {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .diagram-box {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #ffffff;
+      padding: 14px 16px;
+      margin-bottom: 20px;
+      overflow-x: auto;
+    }
+
+    .d-sec { margin-bottom: 18px; }
+    .d-sec:last-child { margin-bottom: 0; }
+
+    .d-sec-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: 7px;
+    }
+
+    .d-list {
+      list-style: disc;
+      padding-left: 19px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .d-list li {
+      font-size: 14px;
+      color: var(--body);
+      line-height: 1.66;
+    }
+
+    .d-list li strong { color: var(--ink); font-weight: 700; }
+
+    .cond-box {
+      border-left: 2.5px solid var(--line-dark);
+      padding: 6px 0 6px 14px;
+      margin: 14px 0 18px;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .cond-box strong { color: var(--ink); font-weight: 600; }
+
+    .modal-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 22px;
+      border-top: 1px solid var(--line);
+      background: var(--soft);
+      font-size: 13px;
+    }
+
+    .modal-nav-btn {
+      font-weight: 600;
+      color: var(--accent);
+      padding: 4px 8px;
+    }
+
+    .modal-nav-btn:hover { text-decoration: underline; }
+
+    /* Image Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 70;
+      background: rgba(17, 24, 39, 0.84);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      gap: 12px;
+    }
+
+    .lightbox.open { display: flex; }
+
+    .lightbox img {
+      max-width: 92vw;
+      max-height: 82vh;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
       background: #ffffff;
     }
-    .ios-home.dark { background: #161f38; }
-    .ios-home::after {
-      content: "";
-      width: 44px;
-      height: 3px;
-      border-radius: 99px;
-      background: rgba(25, 31, 40, 0.26);
-    }
-    .ios-home.dark::after { background: rgba(255, 255, 255, 0.35); }
 
-    /* Realistic LED Signage Bezel */
-    .led-frame {
-      background: #14161b;
-      border-radius: 16px;
-      padding: 8px;
-      box-shadow:
-        0 20px 42px rgba(17, 24, 39, 0.22),
-        inset 0 0 0 1px rgba(255, 255, 255, 0.12);
-      transition: transform 0.22s ease;
-    }
-    .led-frame:hover { transform: translateY(-3px); }
-    .led-frame img {
-      width: 100%;
-      border-radius: 10px;
-      display: block;
+    .lightbox-cap {
+      color: #f3f4f6;
+      font-size: 13.5px;
     }
 
-    .modal-sheet { animation: sheetUp 0.22s cubic-bezier(0.16, 1, 0.3, 1); }
-    @keyframes sheetUp {
-      from { opacity: 0; transform: translateY(16px) scale(0.985); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--ink);
+      color: #ffffff;
+      padding: 9px 16px;
+      border-radius: 6px;
+      font-size: 13px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      z-index: 80;
+    }
+
+    .toast.show { opacity: 1; }
+
+    @media (max-width: 720px) {
+      .meta-grid { grid-template-columns: 1fr; gap: 22px; }
+      .phone-grid { grid-template-columns: repeat(2, 1fr); }
+      .moodwall-grid { grid-template-columns: 1fr; }
+      .shot-frame.student-aspect { max-width: 220px; }
+      .nav { gap: 12px; font-size: 12.5px; }
+      .case-row { flex-direction: column; gap: 6px; }
+      .case-row-sub { padding-left: 0; }
+      .index-table .hide-sm { display: none; }
     }
   </style>
 </head>
-<body class="bg-white text-ink selection:bg-tossBlue selection:text-white">
-
-  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-gray-100">
-    <div class="max-w-4xl mx-auto px-6 h-16 flex items-center justify-between">
-      <a href="#" class="text-base font-extrabold tracking-tight text-ink">임철건</a>
-      <nav class="flex items-center gap-6 text-sm font-medium text-muted">
-        <a href="#projects" class="hover:text-ink transition-colors">프로젝트</a>
-        <a href="#cases" class="hover:text-ink transition-colors hidden sm:inline">문제해결</a>
-        <a href="#principles" class="hover:text-ink transition-colors hidden sm:inline">일하는 기준</a>
-        <a href="https://github.com/eouleoul827" target="_blank" class="hover:text-ink transition-colors">GitHub</a>
-        <button onclick="copyEmail()" class="px-3.5 py-2 rounded-xl bg-surface hover:bg-gray-200/80 text-ink text-xs font-bold transition-colors">
-          이메일 복사
-        </button>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#" class="brand">임철건</a>
+      <nav class="nav">
+        <a href="#fellomo">Fellomo</a>
+        <a href="#moodwall">MoodWall</a>
+        <a href="#cases">문제해결</a>
+        <a href="https://github.com/eouleoul827" target="_blank" rel="noopener">GitHub ↗</a>
       </nav>
     </div>
   </header>
 
-  <main class="max-w-4xl mx-auto px-6">
+  <main class="wrap">
+    <!-- Header -->
+    <div class="doc-header">
+      <div>
+        <h1 class="doc-name">임철건</h1>
+        <div class="doc-role">풀스택 · 백엔드 · 모바일 앱 개발자</div>
+      </div>
+      <div class="doc-links">
+        <button type="button" onclick="copyEmail()">shfurtjdrhd827@gmail.com</button>
+        <span class="sep">·</span>
+        <a href="https://github.com/eouleoul827" target="_blank" rel="noopener">github.com/eouleoul827 ↗</a>
+      </div>
+    </div>
 
-    <!-- Hero -->
-    <section class="pt-16 pb-14">
-      <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-tossBlueSoft text-tossBlue text-xs font-bold mb-6">
-        풀스택 · 백엔드 · 모바일 앱 개발자
+    <p class="intro">
+      서버와 클라이언트를 직접 연결해 끝까지 만들어 보면서, 데이터가 커지거나 네트워크가 흔들릴 때 생기는 문제를 재현하고 고쳐 왔습니다.
+      혼자 전 계층을 구현한 유학생 커뮤니티 앱 <strong>Fellomo</strong>(비공개 출시 준비)와, 학부 연구생 팀에서 감정 분석 모델을 제외한 대부분을 맡은 도서관 전광판 서비스 <strong>MoodWall</strong>의 실제 작업 내역을 정리했습니다.
+    </p>
+
+    <!-- Profile & Stack -->
+    <section class="meta-grid" aria-label="기본 정보 및 기술">
+      <div>
+        <div class="meta-label">학력 및 경험</div>
+        <div class="meta-list">
+          <div class="meta-row">
+            <div><b>전주대학교 스마트미디어학과</b> <span class="sub">3.9/4.5 · 학부 연구생</span></div>
+            <span class="date">21.03–27.02 예정</span>
+          </div>
+          <div class="meta-row">
+            <div><b>전북신용보증재단</b> <span class="sub">인턴형 일경험 · 행정·문서 지원</span></div>
+            <span class="date">25.07–25.08</span>
+          </div>
+          <div class="meta-row">
+            <div><b>㈜미라클에이지아이</b> <span class="sub">인턴형 일경험 · 교육 자료 제작</span></div>
+            <span class="date">24.05–24.07</span>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="meta-label">자격 및 주요 사용 기술</div>
+        <div class="meta-list">
+          <div class="stack-row"><span>자격증</span><span>정보처리기사 (26.09) · 투자자산운용사 (24.06)</span></div>
+          <div class="stack-row"><span>Backend</span><span>NestJS 11, FastAPI, Node.js, TypeScript, Python</span></div>
+          <div class="stack-row"><span>Client</span><span>React 19, React Native (Expo), TanStack Query</span></div>
+          <div class="stack-row"><span>Data·Ops</span><span>PostgreSQL 17, Redis, Socket.IO, BullMQ, Docker, AWS</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01. Fellomo -->
+    <section id="fellomo" class="proj-section">
+      <div class="proj-head">
+        <h2 class="proj-title">01. Fellomo (펠로모)<span class="proj-meta">1인 전 계층 개발 · 비공개 출시 준비(실사용자 0명)</span></h2>
       </div>
 
-      <h1 class="text-3xl sm:text-[42px] font-extrabold tracking-tight text-ink leading-[1.28] mb-5">
-        원인을 직접 재현하고,<br />수치로 확인될 때까지 검증합니다.
-      </h1>
-
-      <p class="text-base sm:text-[17px] text-body leading-[1.75] max-w-2xl mb-8">
-        안녕하세요, <strong class="text-ink font-bold">임철건</strong>입니다. React·React Native부터 NestJS·FastAPI, PostgreSQL·Redis, 배포·복구까지 혼자 끝까지 설계하고 구현했습니다. AI가 코드를 빠르게 만들어주는 시대일수록, <strong class="text-ink font-bold">무엇을 안 만들지 고르는 판단</strong>과 <strong class="text-ink font-bold">실측·회귀 검증</strong>에 집중합니다.
+      <p class="proj-desc">
+        한국 대학 외국인 유학생이 자기 모국어로 글을 쓰고 읽는 <strong>7개 언어 자동번역 캠퍼스 커뮤니티</strong>입니다.
+        기획부터 React Native(iOS·Android) 앱, NestJS 11 서버, React 관리자 웹, AWS 배포·비용 정리까지 혼자 구현했습니다.
       </p>
 
-      <div class="flex flex-wrap items-center gap-3 mb-14">
-        <a href="#projects" class="px-5 py-3 rounded-xl bg-tossBlue hover:bg-tossBlueHover text-white text-sm font-bold transition-colors">
-          대표 프로젝트 보기
-        </a>
-        <button onclick="copyEmail()" class="px-5 py-3 rounded-xl bg-surface hover:bg-gray-200/80 text-body text-sm font-semibold transition-colors">
-          shfurtjdrhd827@gmail.com
-        </button>
-        <a href="https://github.com/eouleoul827" target="_blank" class="px-5 py-3 rounded-xl bg-surface hover:bg-gray-200/80 text-body text-sm font-semibold transition-colors">github.com/eouleoul827 ↗</a>
+      <div class="kv-list">
+        <div class="kv-row"><span class="kv-k">규모</span><span class="kv-v">24개 도메인 모듈 · 49개 엔티티 · 313개 마이그레이션</span></div>
+        <div class="kv-row"><span class="kv-k">테스트</span><span class="kv-v">백엔드 Jest 534개 스펙 · 앱 665개 테스트 · i18n/tsc 검증</span></div>
+        <div class="kv-row"><span class="kv-k">실측</span><span class="kv-v"><strong>BullMQ 대기 5,622ms → 6ms</strong> · 10만 건 피드 COUNT <strong>592.7 → 162.6ms</strong></span></div>
+        <div class="kv-row"><span class="kv-k">보안·운영</span><span class="kv-v">신분증 원본 미저장(해시), 6개 스키마 백업 로컬 복원, 비공개 기간 AWS scale-to-zero</span></div>
       </div>
 
-      <!-- Profile (No Military) -->
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div class="rounded-2xl bg-surfaceLight p-6">
-          <div class="text-xs font-bold text-muted mb-4">학력 · 일경험</div>
-          <div class="space-y-4">
-            <div class="flex justify-between items-start gap-3">
-              <div>
-                <div class="text-sm font-bold text-ink">전주대학교 스마트미디어학과</div>
-                <div class="text-xs text-muted mt-0.5">학점 3.9 / 4.5 · 학부 연구생 (MoodWall)</div>
-              </div>
-              <span class="text-xs text-subtle shrink-0">21.03 — 27.02 예정</span>
-            </div>
-            <div class="flex justify-between items-start gap-3">
-              <div>
-                <div class="text-sm font-bold text-ink">전북신용보증재단</div>
-                <div class="text-xs text-muted mt-0.5">인턴형 일경험 · 보증·행정 문서 분류 및 지원</div>
-              </div>
-              <span class="text-xs text-subtle shrink-0">25.07 — 25.08</span>
-            </div>
-            <div class="flex justify-between items-start gap-3">
-              <div>
-                <div class="text-sm font-bold text-ink">㈜미라클에이지아이</div>
-                <div class="text-xs text-muted mt-0.5">인턴형 일경험 · 교육 콘텐츠 기획 및 시각 개선</div>
-              </div>
-              <span class="text-xs text-subtle shrink-0">24.05 — 24.07</span>
-            </div>
-          </div>
-        </div>
+      <div class="shots-label">
+        <span>앱 실제 화면</span>
+        <span>이미지를 누르면 크게 볼 수 있습니다</span>
+      </div>
+      <div class="phone-grid">
+        <button type="button" class="shot-btn" onclick="openLightbox('assets/fellomo-home-1117.png', 'Fellomo — 홈 화면 (LineIcon 탭바 · 오늘의 할 일 · 오늘의 한국어)')">
+          <div class="shot-frame phone-aspect"><img src="assets/fellomo-home-1117.png" alt="Fellomo 홈 화면" loading="lazy" /></div>
+          <span class="shot-cap">홈</span>
+        </button>
+        <button type="button" class="shot-btn" onclick="openLightbox('assets/fellomo-chat-1117.png', 'Fellomo — 7개 언어 실시간 그룹 채팅 (번역 토글)')">
+          <div class="shot-frame phone-aspect"><img src="assets/fellomo-chat-1117.png" alt="Fellomo 실시간 채팅" loading="lazy" /></div>
+          <span class="shot-cap">실시간 채팅</span>
+        </button>
+        <button type="button" class="shot-btn" onclick="openLightbox('assets/fellomo-community-1117.png', 'Fellomo — 게시판 허브')">
+          <div class="shot-frame phone-aspect"><img src="assets/fellomo-community-1117.png" alt="Fellomo 게시판 허브" loading="lazy" /></div>
+          <span class="shot-cap">게시판 허브</span>
+        </button>
+        <button type="button" class="shot-btn" onclick="openLightbox('assets/fellomo-postlist-1117.png', 'Fellomo — 자유게시판 번역 피드')">
+          <div class="shot-frame phone-aspect"><img src="assets/fellomo-postlist-1117.png" alt="Fellomo 자유게시판" loading="lazy" /></div>
+          <span class="shot-cap">자유 피드</span>
+        </button>
+      </div>
 
-        <div class="rounded-2xl bg-surfaceLight p-6 flex flex-col justify-between gap-5">
+      <div class="case-head-label">주요 문제해결 (클릭 시 아키텍처와 상세 과정 열기)</div>
+      <div class="case-list">
+        <button type="button" class="case-row" onclick="openCase(0)">
           <div>
-            <div class="text-xs font-bold text-muted mb-3.5">핵심 자격증</div>
-            <div class="flex flex-wrap gap-2">
-              <span class="px-3 py-1.5 rounded-lg bg-white text-xs font-bold text-ink">정보처리기사 <span class="text-subtle font-normal ml-1">26.09</span></span>
-              <span class="px-3 py-1.5 rounded-lg bg-white text-xs font-bold text-ink">투자자산운용사 <span class="text-subtle font-normal ml-1">24.06 · 금융</span></span>
-            </div>
+            <div class="case-row-title"><span class="case-num">01</span>채팅 서버 2대 구성 시 메시지 누락과 Redis 재연결 충돌 해결</div>
+            <div class="case-row-sub">pub/sub 커넥션 분리, HTTP·WS 키 검증 통일 · 읽음 확인 3만 건 전달 검증</div>
           </div>
+          <span class="case-row-go">상세 보기 →</span>
+        </button>
+        <button type="button" class="case-row" onclick="openCase(1)">
           <div>
-            <div class="text-xs font-bold text-muted mb-2.5">핵심 기술</div>
-            <div class="space-y-1.5 text-xs sm:text-[13px]">
-              <div class="grid grid-cols-[72px_1fr]"><span class="font-bold text-muted">Backend</span><span class="text-body">NestJS 11, FastAPI, Node.js, TypeScript, Python</span></div>
-              <div class="grid grid-cols-[72px_1fr]"><span class="font-bold text-muted">Client</span><span class="text-body">React 19, React Native (Expo), TanStack Query</span></div>
-              <div class="grid grid-cols-[72px_1fr]"><span class="font-bold text-muted">Data · Ops</span><span class="text-body">PostgreSQL 17, Redis, Socket.IO, BullMQ, Docker, AWS</span></div>
-            </div>
+            <div class="case-row-title"><span class="case-num">02</span>출시 전 10만 건 로컬 실측으로 병목 확인 및 백업 복구 리허설</div>
+            <div class="case-row-sub">Kafka 대신 DomainOutbox 선택 · 6스키마 복원 스크립트 오류 사전 수정</div>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Featured Projects (Clean front, realistic hardware mockups; My Thinking inside click modal!) -->
-    <section id="projects" class="py-12 space-y-6">
-      <div class="flex flex-wrap items-end justify-between gap-2">
-        <h2 class="text-2xl sm:text-[28px] font-extrabold tracking-tight text-ink">대표 프로젝트</h2>
-        <span class="text-xs font-semibold text-tossBlue">프로젝트를 클릭하면 해결과정과 설계 생각을 볼 수 있습니다</span>
-      </div>
-
-      <!-- PROJECT 01: FELLOMO -->
-      <article class="rounded-3xl bg-surfaceLight p-7 sm:p-9 space-y-7">
-        <div class="flex flex-col md:flex-row md:items-start justify-between gap-5">
-          <div class="max-w-xl">
-            <span class="inline-block px-3 py-1 rounded-lg bg-tossBlueSoft text-tossBlue text-xs font-bold mb-3">
-              PROJECT 01 · 1인 전 계층 개발 · 비공개 출시 준비
-            </span>
-            <h3 class="text-2xl sm:text-[26px] font-extrabold tracking-tight text-ink mb-2">Fellomo (펠로모)</h3>
-            <p class="text-sm sm:text-[15px] text-body leading-relaxed">
-              외국인 유학생이 자기 모국어로 쓰고 읽는 7개 언어 자동번역 캠퍼스 커뮤니티 앱(React Native) · NestJS 11 백엔드 · React 어드민 웹과 AWS 배포·비용 통제를 단독 설계·구현했습니다.
-            </p>
-            <p class="text-xs text-muted mt-2">24개 모듈 · 49개 엔티티 · 313개 마이그레이션 · 534개 백엔드 Jest + 665개 앱 테스트</p>
-          </div>
-          <button onclick="openProjectModal('fellomo', 0)" class="shrink-0 self-start px-5 py-3 rounded-xl bg-tossBlue hover:bg-tossBlueHover text-white text-sm font-bold transition-colors">
-            해결과정 · 설계 생각 보기 →
-          </button>
-        </div>
-
-        <!-- 4 Real Latest release/2026-11-17 (HEAD Dec 12) Hardware-Framed Smartphones -->
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-5">
-          <button onclick="openImageModal('assets/fellomo-home-1117.png', 'Fellomo — 최신 확정 디자인 홈 화면 (release/2026-11-17)')" class="text-left group">
-            <div class="phone-frame">
-              <div class="phone-inner">
-                <div class="ios-bar"><span>9:41</span><div class="ios-island"></div><span class="inline-flex items-center gap-1"><span>5G</span><span class="ios-batt"></span></span></div>
-                <div class="phone-screen-img"><img src="assets/fellomo-home-1117.png" alt="Fellomo 최신 홈" /></div>
-                <div class="ios-home"></div>
-              </div>
-            </div>
-            <div class="mt-3 text-center text-xs font-semibold text-muted group-hover:text-tossBlue">최신 홈 · LineIcon 탭바</div>
-          </button>
-
-          <button onclick="openImageModal('assets/fellomo-chat-1117.png', 'Fellomo — 7개 언어 실시간 그룹 채팅 화면 (release/2026-11-17)')" class="text-left group">
-            <div class="phone-frame">
-              <div class="phone-inner">
-                <div class="ios-bar"><span>9:41</span><div class="ios-island"></div><span class="inline-flex items-center gap-1"><span>5G</span><span class="ios-batt"></span></span></div>
-                <div class="phone-screen-img"><img src="assets/fellomo-chat-1117.png" alt="Fellomo 다국어 채팅" /></div>
-                <div class="ios-home"></div>
-              </div>
-            </div>
-            <div class="mt-3 text-center text-xs font-semibold text-muted group-hover:text-tossBlue">7개 언어 실시간 채팅</div>
-          </button>
-
-          <button onclick="openImageModal('assets/fellomo-community-1117.png', 'Fellomo — 최신 게시판 허브 화면 (release/2026-11-17)')" class="text-left group">
-            <div class="phone-frame">
-              <div class="phone-inner">
-                <div class="ios-bar"><span>9:41</span><div class="ios-island"></div><span class="inline-flex items-center gap-1"><span>5G</span><span class="ios-batt"></span></span></div>
-                <div class="phone-screen-img"><img src="assets/fellomo-community-1117.png" alt="Fellomo 게시판 허브" /></div>
-                <div class="ios-home"></div>
-              </div>
-            </div>
-            <div class="mt-3 text-center text-xs font-semibold text-muted group-hover:text-tossBlue">게시판 허브 · 인기글</div>
-          </button>
-
-          <button onclick="openImageModal('assets/fellomo-postlist-1117.png', 'Fellomo — 사진 첨부 커뮤니티 피드 화면 (release/2026-11-17)')" class="text-left group">
-            <div class="phone-frame">
-              <div class="phone-inner">
-                <div class="ios-bar"><span>9:41</span><div class="ios-island"></div><span class="inline-flex items-center gap-1"><span>5G</span><span class="ios-batt"></span></span></div>
-                <div class="phone-screen-img"><img src="assets/fellomo-postlist-1117.png" alt="Fellomo 피드" /></div>
-                <div class="ios-home"></div>
-              </div>
-            </div>
-            <div class="mt-3 text-center text-xs font-semibold text-muted group-hover:text-tossBlue">사진 피드 · 번역 잔량</div>
-          </button>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          <div class="rounded-xl bg-white p-4">
-            <div class="text-base font-extrabold text-ink">5,622ms → 6ms</div>
-            <div class="text-xs text-muted mt-0.5">10만 건 실측 · BullMQ 큐 병목 해소</div>
-          </div>
-          <div class="rounded-xl bg-white p-4">
-            <div class="text-base font-extrabold text-ink">592.7ms → 162.6ms</div>
-            <div class="text-xs text-muted mt-0.5">피드 COUNT 커버링 인덱스 실험 (-72.6%)</div>
-          </div>
-          <div class="rounded-xl bg-white p-4">
-            <div class="text-base font-extrabold text-ink">534 Jest · 665 앱</div>
-            <div class="text-xs text-muted mt-0.5">다중 WS · 6스키마 복구 리허설 통과</div>
-          </div>
-        </div>
-      </article>
-
-      <!-- PROJECT 02: MOODWALL -->
-      <article class="rounded-3xl bg-surfaceLight p-7 sm:p-9 space-y-7">
-        <div class="flex flex-col md:flex-row md:items-start justify-between gap-5">
-          <div class="max-w-xl">
-            <span class="inline-block px-3 py-1 rounded-lg bg-tossBlueSoft text-tossBlue text-xs font-bold mb-3">
-              PROJECT 02 · 학부 연구생 4인 팀 · 2026.10 — 2026.12
-            </span>
-            <h3 class="text-2xl sm:text-[26px] font-extrabold tracking-tight text-ink mb-2">MoodWall (무드월)</h3>
-            <p class="text-sm sm:text-[15px] text-body leading-relaxed">
-              전주대 도서관 대형 LED 전광판(2046×768) 연동 실시간 익명 감정 공유 서비스입니다. <strong class="text-ink font-bold">감정 AI 모델을 제외한 백엔드·DB·React 핵심 프론트·현장 배포 전반</strong>을 주도했습니다.
-            </p>
-            <p class="text-xs text-muted mt-2">FastAPI · PostgreSQL 17 · Alembic 10마이그레이션 · 48 pytest · 16 Vitest</p>
-          </div>
-          <div class="flex items-center gap-2 shrink-0 self-start">
-            <a href="https://github.com/eouleoul827/moodwall" target="_blank" class="px-4 py-3 rounded-xl bg-white hover:bg-gray-100 text-body text-sm font-bold transition-colors">
-              GitHub ↗
-            </a>
-            <button onclick="openProjectModal('moodwall', 1)" class="px-5 py-3 rounded-xl bg-tossBlue hover:bg-tossBlueHover text-white text-sm font-bold transition-colors">
-              역할 분담 · 해결과정 보기 →
-            </button>
-          </div>
-        </div>
-
-        <!-- Explicit Team Role Split Bar -->
-        <div class="rounded-2xl bg-white p-4 sm:p-5">
-          <div class="flex flex-wrap items-center justify-between gap-2 text-xs mb-2">
-            <span class="font-extrabold text-tossBlue">본인 주도 · 비머지 43/60 커밋 (추가 코드 95%)</span>
-            <span class="font-semibold text-muted">팀원 분담 · 코드 5%</span>
-          </div>
-          <div class="h-2 w-full rounded-full bg-gray-200 overflow-hidden flex mb-2.5">
-            <div class="bg-tossBlue h-full" style="width:95%"></div>
-          </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-muted">
-            <div><strong class="text-ink">본인 담당</strong> · FastAPI·PG17·OpenAPI 계약·React 3앱 핵심(구름·날씨하늘·QR)·재생엔진·LED 원클릭 배포</div>
-            <div><strong class="text-ink">팀원 분담</strong> · 감정 분류 모델(SLM→Claude Haiku)·3D 마스코트 배경/이스터에그·초기 디자인 시안</div>
-          </div>
-        </div>
-
-        <!-- Real Captured MoodWall LED Display + Student Mobile Phone -->
-        <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
-          <button onclick="openImageModal('assets/moodwall-display-real.png', 'MoodWall — 실제 2046×768 LED 전광판 구동 화면 (/display)')" class="md:col-span-9 text-left group">
-            <div class="led-frame">
-              <img src="assets/moodwall-display-real.png" alt="MoodWall 실제 LED 전광판 화면" />
-            </div>
-            <div class="w-16 h-2 bg-gray-300 mx-auto rounded-b"></div>
-            <div class="w-36 h-1.5 bg-gray-200 mx-auto rounded-full"></div>
-            <div class="mt-3 text-center text-xs font-semibold text-muted group-hover:text-tossBlue">실제 구동 화면 · 2046×768 LED 전광판 (/display)</div>
-          </button>
-
-          <button onclick="openImageModal('assets/moodwall-student-real.png', 'MoodWall — 실제 학생 QR 제출 모바일 화면 (/student)')" class="md:col-span-3 max-w-[180px] mx-auto w-full text-left group">
-            <div class="phone-frame">
-              <div class="phone-inner dark">
-                <div class="ios-bar dark"><span>14:30</span><div class="ios-island"></div><span class="ios-batt"></span></div>
-                <div class="phone-screen-img"><img src="assets/moodwall-student-real.png" alt="MoodWall 학생 제출 화면" /></div>
-                <div class="ios-home dark"></div>
-              </div>
-            </div>
-            <div class="mt-3 text-center text-xs font-semibold text-muted group-hover:text-tossBlue">학생 QR 제출 (/student)</div>
-          </button>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          <div class="rounded-xl bg-white p-4">
-            <div class="text-base font-extrabold text-ink">21.2ms → 1.49ms</div>
-            <div class="text-xs text-muted mt-0.5">1만 건 전광판 스냅샷 조회 93% 단축</div>
-          </div>
-          <div class="rounded-xl bg-white p-4">
-            <div class="text-base font-extrabold text-ink">48 pytest · 99 tests</div>
-            <div class="text-xs text-muted mt-0.5">저속·유실 네트워크 복구 회귀 검증</div>
-          </div>
-          <div class="rounded-xl bg-white p-4">
-            <div class="text-base font-extrabold text-ink">오류 비노출 운영</div>
-            <div class="text-xs text-muted mt-0.5">NovaStar LAN · 비개발자 원클릭 실행</div>
-          </div>
-        </div>
-      </article>
-    </section>
-
-    <!-- 4 Clickable Problem-Solving Rows -->
-    <section id="cases" class="py-12">
-      <div class="flex flex-wrap items-end justify-between gap-2 mb-6">
-        <h2 class="text-2xl sm:text-[28px] font-extrabold tracking-tight text-ink">핵심 문제해결 4가지</h2>
-        <span class="text-xs font-semibold text-muted">항목을 누르면 설계 생각·아키텍처·측정 조건이 열립니다</span>
-      </div>
-
-      <div class="space-y-3">
-        <button onclick="openProjectModal('fellomo', 0)" class="w-full text-left flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-2xl bg-surfaceLight hover:bg-surface p-5 transition-colors group">
-          <div class="flex items-center gap-4">
-            <span class="w-9 h-9 rounded-xl bg-tossBlueSoft text-tossBlue font-extrabold text-sm flex items-center justify-center shrink-0">1</span>
-            <div>
-              <div class="text-[15px] font-bold text-ink group-hover:text-tossBlue transition-colors">다중 인스턴스 WebSocket 누락 · Redis 재연결 충돌 · JWT 회전 불일치 해결</div>
-              <div class="text-xs text-muted mt-0.5">Fellomo · pub/sub 분리, 단일 키 검증, Lua 슬라이딩 윈도우</div>
-            </div>
-          </div>
-          <div class="flex items-center gap-3 sm:pl-0 shrink-0">
-            <span class="px-3 py-1.5 rounded-lg bg-white text-tossBlue text-xs font-bold">534 Jest · 3만 건 검증</span>
-            <span class="text-subtle font-bold group-hover:translate-x-0.5 transition-transform">→</span>
-          </div>
-        </button>
-
-        <button onclick="openProjectModal('fellomo', 1)" class="w-full text-left flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-2xl bg-surfaceLight hover:bg-surface p-5 transition-colors group">
-          <div class="flex items-center gap-4">
-            <span class="w-9 h-9 rounded-xl bg-tossBlueSoft text-tossBlue font-extrabold text-sm flex items-center justify-center shrink-0">2</span>
-            <div>
-              <div class="text-[15px] font-bold text-ink group-hover:text-tossBlue transition-colors">출시 전 10만 건 로컬 실측으로 Kafka 배제 · DB·큐 병목 규명 · 복구 리허설</div>
-              <div class="text-xs text-muted mt-0.5">Fellomo · Outbox·BullMQ 튜닝, 6스키마 로컬 복원, AWS 비용 절감</div>
-            </div>
-          </div>
-          <div class="flex items-center gap-3 sm:pl-0 shrink-0">
-            <span class="px-3 py-1.5 rounded-lg bg-white text-tossBlue text-xs font-bold">큐 5,622ms → 6ms</span>
-            <span class="text-subtle font-bold group-hover:translate-x-0.5 transition-transform">→</span>
-          </div>
-        </button>
-
-        <button onclick="openProjectModal('moodwall', 0)" class="w-full text-left flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-2xl bg-surfaceLight hover:bg-surface p-5 transition-colors group">
-          <div class="flex items-center gap-4">
-            <span class="w-9 h-9 rounded-xl bg-tossBlueSoft text-tossBlue font-extrabold text-sm flex items-center justify-center shrink-0">3</span>
-            <div>
-              <div class="text-[15px] font-bold text-ink group-hover:text-tossBlue transition-colors">대량 데이터(1만 건) 조회 시 전광판 스냅샷 응답 지연 93% 단축</div>
-              <div class="text-xs text-muted mt-0.5">MoodWall · 부분 인덱스 + 2단계 PK 조회 (깊은 OFFSET 한계 문서화)</div>
-            </div>
-          </div>
-          <div class="flex items-center gap-3 sm:pl-0 shrink-0">
-            <span class="px-3 py-1.5 rounded-lg bg-white text-tossBlue text-xs font-bold">21.2ms → 1.49ms (-93%)</span>
-            <span class="text-subtle font-bold group-hover:translate-x-0.5 transition-transform">→</span>
-          </div>
-        </button>
-
-        <button onclick="openProjectModal('moodwall', 1)" class="w-full text-left flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-2xl bg-surfaceLight hover:bg-surface p-5 transition-colors group">
-          <div class="flex items-center gap-4">
-            <span class="w-9 h-9 rounded-xl bg-tossBlueSoft text-tossBlue font-extrabold text-sm flex items-center justify-center shrink-0">4</span>
-            <div>
-              <div class="text-[15px] font-bold text-ink group-hover:text-tossBlue transition-colors">4인 팀 역할 분담·계약 주도 및 교내 저속망·LED 전광판 무중단 운영 구조</div>
-              <div class="text-xs text-muted mt-0.5">MoodWall · OpenAPI 계약 경계, 송출/진단 분리, ACK 캐시, 원클릭 실행기</div>
-            </div>
-          </div>
-          <div class="flex items-center gap-3 sm:pl-0 shrink-0">
-            <span class="px-3 py-1.5 rounded-lg bg-white text-tossBlue text-xs font-bold">코드 95% · 48 pytest</span>
-            <span class="text-subtle font-bold group-hover:translate-x-0.5 transition-transform">→</span>
-          </div>
+          <span class="case-row-go">상세 보기 →</span>
         </button>
       </div>
     </section>
 
-    <!-- 3 Principles -->
-    <section id="principles" class="py-12 pb-20">
-      <h2 class="text-2xl sm:text-[28px] font-extrabold tracking-tight text-ink mb-6">개발할 때 지키는 3가지 기준</h2>
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div class="rounded-2xl bg-surfaceLight p-6">
-          <div class="text-xs font-extrabold text-tossBlue mb-2">01</div>
-          <h3 class="text-base font-extrabold text-ink mb-2">과설계보다 실측 먼저</h3>
-          <p class="text-sm text-body leading-relaxed">유저 0명 단계에 Kafka·샤딩을 미리 넣지 않고, 10만 건 로컬 실측과 비공개 기간 AWS scale-to-zero처럼 단계에 맞는 구조를 선택합니다.</p>
-        </div>
-        <div class="rounded-2xl bg-surfaceLight p-6">
-          <div class="text-xs font-extrabold text-tossBlue mb-2">02</div>
-          <h3 class="text-base font-extrabold text-ink mb-2">AI 하네스 설계 · 직접 검증</h3>
-          <p class="text-sm text-body leading-relaxed">AGENTS.md와 가드 훅으로 변경 경계를 묶고, 실행 계획·부하 실측·자동화 회귀(534 Jest·665 앱·48 pytest)를 통과한 코드만 병합합니다.</p>
-        </div>
-        <div class="rounded-2xl bg-surfaceLight p-6">
-          <div class="text-xs font-extrabold text-tossBlue mb-2">03</div>
-          <h3 class="text-base font-extrabold text-ink mb-2">현장에서 안 깨지는 경계</h3>
-          <p class="text-sm text-body leading-relaxed">신분증 원본 미저장(해시), 공개 전광판 오류 비노출, 6스키마 DB 스냅샷 로컬 복원처럼 사고 지점을 출시 전에 먼저 차단합니다.</p>
-        </div>
+    <!-- 02. MoodWall -->
+    <section id="moodwall" class="proj-section">
+      <div class="proj-head">
+        <h2 class="proj-title">02. MoodWall (무드월)<span class="proj-meta">학부 연구생 4인 팀 · 2026.10–12</span></h2>
+        <a href="https://github.com/eouleoul827/moodwall" target="_blank" rel="noopener" class="proj-ext">github.com/eouleoul827/moodwall ↗</a>
       </div>
+
+      <p class="proj-desc">
+        전주대학교 도서관 대형 LED 전광판(2046×768)에 연동되는 실시간 익명 감정 공유 웹 서비스입니다.
+        학생이 QR로 한 줄 글을 남기면 비동기 검수·감정 분석을 거쳐 전광판에 15초 단독 재생된 뒤 당일 구름과 무드 예보로 쌓입니다.
+      </p>
+
+      <div class="kv-list">
+        <div class="kv-row"><span class="kv-k">내 역할</span><span class="kv-v"><strong>감정 AI 모델·3D 배경 외 전 계층 담당</strong> (비머지 43/60 커밋 · 추가 코드 95%)</span></div>
+        <div class="kv-row"><span class="kv-k">구현</span><span class="kv-v">FastAPI·PG 17·계약 CI, React 3앱 핵심(구름·날씨 하늘·컬러 QR), LED 원클릭 실행기</span></div>
+        <div class="kv-row"><span class="kv-k">검증</span><span class="kv-v"><strong>1만 건 조회 21.2ms → 1.49ms (-93%)</strong> · 백엔드 48 pytest · 프론트 16 Vitest · CI 통과</span></div>
+      </div>
+
+      <div class="shots-label">
+        <span>실제 구동 화면 (feat/weather-sky 병합본)</span>
+        <span>이미지를 누르면 크게 볼 수 있습니다</span>
+      </div>
+      <div class="moodwall-grid">
+        <button type="button" class="shot-btn" onclick="openLightbox('assets/moodwall-display-real.png', 'MoodWall — 대형 LED 전광판 (/display, 2046×768)')">
+          <div class="shot-frame wide-frame"><img src="assets/moodwall-display-real.png" alt="MoodWall 대형 LED 전광판 화면" loading="lazy" /></div>
+          <span class="shot-cap">대형 LED 전광판 (/display, 2046×768)</span>
+        </button>
+        <button type="button" class="shot-btn" onclick="openLightbox('assets/moodwall-student-real.png', 'MoodWall — 학생 QR 제출 화면 (/student)')">
+          <div class="shot-frame student-aspect"><img src="assets/moodwall-student-real.png" alt="MoodWall 학생 QR 제출 화면" loading="lazy" /></div>
+          <span class="shot-cap">학생 제출 (/student)</span>
+        </button>
+      </div>
+
+      <table class="plain-table">
+        <thead>
+          <tr>
+            <th style="width:130px;">MoodWall 역할 분담</th>
+            <th>담당 범위</th>
+            <th style="width:132px;">기여 기준 (Git)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="role-me">본인 담당</span></td>
+            <td><b>백엔드·DB 전체</b>(FastAPI, PG 17, Alembic 10, SSE, Procrastinate 큐), <b>React 3앱 핵심 프론트</b>(구름 모션·날씨 하늘·컬러 QR·학생/운영자·재생엔진), <b>OpenAPI 계약 CI</b>, <b>LED 현장 배포·원클릭 실행기</b></td>
+            <td>비머지 43/60 커밋<br/>(추가 코드 95%)</td>
+          </tr>
+          <tr>
+            <td><b>팀원 분담</b></td>
+            <td><b>감정 분석 AI 모델</b>(초기 SLM 학습, 후반 Claude Haiku 교체, 어휘 사전), <b>3D 제이제이 감정 배경·점프·이스터에그</b>, 초기 UI 시안</td>
+            <td>감정 모델 · 3D 연출<br/>(추가 코드 5%)</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="case-head-label">주요 문제해결 (클릭 시 아키텍처와 상세 과정 열기)</div>
+      <div class="case-list">
+        <button type="button" class="case-row" onclick="openCase(2)">
+          <div>
+            <div class="case-row-title"><span class="case-num">03</span>1만 건 기준 전광판 스냅샷 조회를 21.2ms에서 1.49ms로 단축</div>
+            <div class="case-row-sub">부분 인덱스 + 2단계 PK 조회 (깊은 OFFSET 한계까지 문서에 명시)</div>
+          </div>
+          <span class="case-row-go">상세 보기 →</span>
+        </button>
+        <button type="button" class="case-row" onclick="openCase(3)">
+          <div>
+            <div class="case-row-title"><span class="case-num">04</span>4인 팀 역할 경계(계약 CI)와 교내 저속망·LED 전광판 운영 대응</div>
+            <div class="case-row-sub">송출/진단 분리, ACK 캐시, 슬라이딩 인증, 비개발자 원클릭 실행기</div>
+          </div>
+          <span class="case-row-go">상세 보기 →</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Index -->
+    <section id="cases" class="index-section">
+      <h2>문제해결 기록 전체 목차</h2>
+      <p class="index-sub">각 항목을 누르면 다이어그램, 문제 원인, 판단 기준, 검증 환경, 결과를 확인할 수 있습니다.</p>
+      <table class="index-table">
+        <thead>
+          <tr>
+            <th style="width:48px;">번호</th>
+            <th style="width:92px;">프로젝트</th>
+            <th>내용</th>
+            <th class="hide-sm" style="width:154px;">확인된 수치</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr onclick="openCase(0)">
+            <td class="num">01</td>
+            <td>Fellomo</td>
+            <td>채팅 서버 2대 구성 시 메시지 누락과 Redis 재연결 충돌 해결</td>
+            <td class="res hide-sm">534 Jest · 3만 건</td>
+          </tr>
+          <tr onclick="openCase(1)">
+            <td class="num">02</td>
+            <td>Fellomo</td>
+            <td>출시 전 10만 건 로컬 실측으로 병목 확인 및 백업 복구 리허설</td>
+            <td class="res hide-sm">큐 5,622ms → 6ms</td>
+          </tr>
+          <tr onclick="openCase(2)">
+            <td class="num">03</td>
+            <td>MoodWall</td>
+            <td>1만 건 기준 전광판 스냅샷 조회를 21.2ms에서 1.49ms로 단축</td>
+            <td class="res hide-sm">21.2ms → 1.49ms</td>
+          </tr>
+          <tr onclick="openCase(3)">
+            <td class="num">04</td>
+            <td>MoodWall</td>
+            <td>4인 팀 역할 경계(계약 CI)와 교내 저속망·LED 전광판 운영 대응</td>
+            <td class="res hide-sm">48 pytest · CI 통과</td>
+          </tr>
+        </tbody>
+      </table>
     </section>
   </main>
 
-  <footer class="border-t border-gray-100 bg-surfaceLight">
-    <div class="max-w-4xl mx-auto px-6 py-10 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-      <div>
-        <div class="text-sm font-extrabold text-ink">임철건</div>
-        <p class="text-xs text-muted mt-1">프로젝트 코드와 실측 문서는 면접 자리에서 직접 열어 설명드릴 수 있습니다.</p>
-      </div>
-      <div class="flex items-center gap-2.5 text-xs font-bold">
-        <button onclick="copyEmail()" class="px-4 py-2.5 rounded-xl bg-tossBlue hover:bg-tossBlueHover text-white transition-colors">shfurtjdrhd827@gmail.com</button>
-        <a href="https://github.com/eouleoul827" target="_blank" class="px-4 py-2.5 rounded-xl bg-white text-body hover:bg-gray-100 transition-colors">GitHub ↗</a>
-      </div>
+  <footer>
+    <div class="footer-inner">
+      <span>임철건</span>
+      <span>
+        <a href="mailto:shfurtjdrhd827@gmail.com">shfurtjdrhd827@gmail.com</a>
+        &nbsp;·&nbsp;
+        <a href="https://github.com/eouleoul827" target="_blank" rel="noopener">github.com/eouleoul827</a>
+      </span>
     </div>
   </footer>
 
-  <!-- Detail Modal (Now carries the deep My Thinking + Architecture + Problem/Solution/Test/Result) -->
-  <div id="caseModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/50 backdrop-blur-[2px] p-4" onclick="if(event.target===this) closeModal()">
-    <div class="modal-sheet bg-white rounded-3xl max-w-3xl w-full max-h-[88vh] flex flex-col shadow-2xl overflow-hidden">
-      <div class="px-6 sm:px-8 pt-6 pb-4 flex items-start justify-between gap-4">
-        <div>
-          <div id="modalEyebrow" class="text-xs font-bold text-tossBlue mb-1"></div>
-          <h3 id="modalProjectTitle" class="text-xl font-extrabold text-ink"></h3>
-        </div>
-        <button onclick="closeModal()" class="px-3.5 py-2 rounded-xl bg-surface hover:bg-gray-200 text-body text-xs font-bold transition-colors shrink-0">닫기</button>
+  <!-- Case Detail Modal -->
+  <div id="caseModal" class="modal-backdrop" role="dialog" aria-modal="true" onclick="if(event.target===this) closeCase()">
+    <div class="modal-sheet">
+      <div class="modal-top">
+        <div id="modalCrumb" class="modal-crumb"></div>
+        <button type="button" class="modal-close" onclick="closeCase()">닫기 (ESC)</button>
       </div>
-      <div id="modalTabs" class="px-6 sm:px-8 pb-3 flex flex-wrap gap-2 border-b border-gray-100"></div>
-      <div id="modalBody" class="px-6 sm:px-8 py-6 overflow-y-auto space-y-6 text-sm"></div>
+      <div id="modalBody" class="modal-body"></div>
+      <div class="modal-foot">
+        <button type="button" class="modal-nav-btn" onclick="stepCase(-1)">← 이전 사례</button>
+        <span id="modalCounter" style="color:var(--muted);"></span>
+        <button type="button" class="modal-nav-btn" onclick="stepCase(1)">다음 사례 →</button>
+      </div>
     </div>
   </div>
 
-  <!-- Lightbox Modal -->
-  <div id="imageModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/75 backdrop-blur-sm p-4" onclick="closeImageModal()">
-    <div class="max-w-4xl w-full bg-white rounded-3xl p-4 shadow-2xl" onclick="event.stopPropagation()">
-      <div class="flex items-center justify-between px-1 pb-3">
-        <span id="imageCaption" class="text-xs font-bold text-ink"></span>
-        <button onclick="closeImageModal()" class="text-xs font-bold text-muted hover:text-ink">닫기</button>
-      </div>
-      <img id="imagePreview" src="" alt="" class="w-full max-h-[78vh] object-contain rounded-2xl mx-auto" />
-    </div>
+  <!-- Image Lightbox -->
+  <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+    <img id="lightboxImg" src="" alt="" />
+    <div id="lightboxCap" class="lightbox-cap"></div>
   </div>
 
-  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden bg-ink text-white text-xs font-semibold px-5 py-3 rounded-full shadow-xl">
-    이메일 주소를 복사했어요 · shfurtjdrhd827@gmail.com
-  </div>
+  <div id="toast" class="toast">이메일 주소를 복사했습니다.</div>
 
   <script>
-    const PROJECT_DATA = {
-      fellomo: {
-        eyebrow: 'PROJECT 01 · 1인 전 계층 개발 · 비공개 출시 준비(실사용자 0명)',
-        title: 'Fellomo (펠로모) 해결과정 · 설계 생각',
-        cases: [
-          {
-            tab: '01 · 다중 인스턴스 WS & Redis',
-            title: '다중 인스턴스 WebSocket 누락 · Redis 재연결 충돌 · JWT 회전 불일치 해결',
-            stack: ['NestJS 11', 'Socket.IO', 'ioredis', 'React Native'],
-            thinking: '실시간 채팅은 “로컬 1대에서 잘 된다”와 “인스턴스 2대에서 안 끊긴다” 사이에 큰 간극이 있습니다. 에러가 조용히 묻히는 WS·Redis 재연결 문제를 출시 전에 직접 재현해 막아 두어야 운영 단계에서 당황하지 않는다고 생각했습니다.',
-            svg: `<svg viewBox="0 0 680 172" width="100%" xmlns="http://www.w3.org/2000/svg">
-              <defs><marker id="m1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#4e5968"/></marker></defs>
-              <rect x="14" y="24" width="76" height="40" rx="12" fill="#ffffff" stroke="#d1d6db"/><text x="52" y="48" font-size="10.5" font-weight="700" text-anchor="middle" fill="#191f28">Client A</text>
-              <rect x="14" y="108" width="76" height="40" rx="12" fill="#ffffff" stroke="#d1d6db"/><text x="52" y="132" font-size="10.5" font-weight="700" text-anchor="middle" fill="#191f28">Client B</text>
-              <rect x="146" y="18" width="176" height="52" rx="12" fill="#e8f3ff"/><text x="234" y="40" font-size="11" font-weight="700" text-anchor="middle" fill="#191f28">NestJS Instance 1</text><text x="234" y="56" font-size="9.3" text-anchor="middle" fill="#3182f6">resolveVerifyKey · Lua Limit</text>
-              <rect x="146" y="102" width="176" height="52" rx="12" fill="#e8f3ff"/><text x="234" y="124" font-size="11" font-weight="700" text-anchor="middle" fill="#191f28">NestJS Instance 2</text><text x="234" y="140" font-size="9.3" text-anchor="middle" fill="#3182f6">resolveVerifyKey · Lua Limit</text>
-              <rect x="420" y="16" width="246" height="140" rx="14" fill="#ffffff" stroke="#d1d6db"/><text x="543" y="40" font-size="11.5" font-weight="800" text-anchor="middle" fill="#191f28">Redis (ioredis)</text>
-              <rect x="436" y="52" width="214" height="26" rx="8" fill="#f2f4f6"/><text x="543" y="69" font-size="9.5" font-weight="600" text-anchor="middle" fill="#333d4b">pubClient (메시지 발행 · 일반 명령)</text>
-              <rect x="436" y="84" width="214" height="28" rx="8" fill="#e6fcf5"/><text x="543" y="102" font-size="9.5" font-weight="700" text-anchor="middle" fill="#0ca678">subClient (enableReadyCheck: false)</text>
-              <rect x="436" y="118" width="214" height="26" rx="8" fill="#f2f4f6"/><text x="543" y="135" font-size="9.3" text-anchor="middle" fill="#6b7684">SESSION_EVICT_CHANNEL · Presence</text>
-              <line x1="90" y1="44" x2="142" y2="44" stroke="#4e5968" stroke-width="1.3" marker-end="url(#m1)"/>
-              <line x1="322" y1="44" x2="416" y2="65" stroke="#4e5968" stroke-width="1.3" marker-end="url(#m1)"/><text x="370" y="46" font-size="9.2" font-weight="600" text-anchor="middle" fill="#4e5968">Pub</text>
-              <line x1="420" y1="100" x2="326" y2="128" stroke="#0ca678" stroke-width="1.4" marker-end="url(#m1)"/><text x="372" y="130" font-size="9.2" font-weight="700" text-anchor="middle" fill="#0ca678">Sub 전파</text>
-              <line x1="146" y1="128" x2="94" y2="128" stroke="#4e5968" stroke-width="1.3" marker-end="url(#m1)"/>
-            </svg>`,
-            problems: [
-              '다중 인스턴스 환경에서 기본 Socket.IO emit은 로컬 접속자에게만 전달되어 타 인스턴스 사용자의 채팅·제재 신호가 조용히 누락되었습니다.',
-              'Redis 어댑터 적용 후 재연결 시 ioredis의 ready-check INFO 명령이 자동 재구독된 커넥션과 충돌하며 subscriber 모드 에러가 발생했습니다.',
-              'WebSocket 핸드셰이크 검증에만 activeKid 폴백이 빠져 있어 HTTP API는 통과하는 키 회전 토큰이 채팅에서만 거절되는 불일치가 있었습니다.'
-            ],
-            solutions: [
-              'NestJS IoAdapter를 확장한 RedisIoAdapter로 pubClient와 subClient를 분리하고, 구독 전용 subClient에만 enableReadyCheck: false를 적용해 재연결 충돌을 제거했습니다.',
-              'HTTP와 WebSocket이 같은 순서로 키를 검증하도록 단일 resolveVerifyKey 함수로 통일하고, Redis Pub/Sub 단일 세션 종료와 Lua 슬라이딩 윈도우 Rate Limit을 적용했습니다.',
-              '모바일 네트워크 전환을 고려해 pingInterval 30초, pingTimeout 60초, perMessageDeflate(256B), 1MB 버퍼 제한으로 정책을 맞췄습니다.'
-            ],
-            tests: [
-              '로컬 Node.js / NestJS 11 + PostgreSQL·Redis 환경에서 백엔드 Jest 회귀 스위트 534개 스펙 및 앱 665개 테스트 검증',
-              '로컬 capacity-assessment 스크립트로 읽음 확인 30,000건 전달 검증 통과'
-            ],
-            results: [
-              '인스턴스 경계를 넘어 채팅·제재·단일 세션 종료 이벤트가 일관되게 전파되며, 재연결 에러와 WS 키 회전 거절 버그를 모두 해소했습니다.',
-              '현재 비공개 출시 준비 단계(실사용자 0명)이며 534개 Jest 백엔드 스펙과 로컬 3만 건 읽음 확인 전달 검증을 통과한 상태입니다.'
-            ]
-          },
-          {
-            tab: '02 · 10만 건 부하 실측 & 복구',
-            title: '출시 전 10만 건 로컬 실측으로 Kafka 배제 · DB·큐 병목 규명 · 복구 검증',
-            stack: ['NestJS 11', 'PostgreSQL', 'Redis', 'BullMQ'],
-            thinking: '유저가 0명인 단계에서 Kafka나 DB 샤딩부터 넣는 건 근거 없는 과설계라고 봤습니다. 유명 기술을 붙이는 것보다 “왜 지금은 안 붙이는가”를 10만 건 실측 숫자로 증명하고, 신분증 원본도 서버에 남기지 않는 쪽이 더 단단한 설계라고 판단했습니다.',
-            svg: `<svg viewBox="0 0 680 172" width="100%" xmlns="http://www.w3.org/2000/svg">
-              <defs><marker id="m2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#4e5968"/></marker></defs>
-              <rect x="12" y="8" width="130" height="40" rx="10" fill="#ffffff" stroke="#d1d6db"/><text x="77" y="26" font-size="10" font-weight="700" text-anchor="middle" fill="#191f28">1. 업무 트랜잭션</text><text x="77" y="40" font-size="8.8" text-anchor="middle" fill="#6b7684">채팅·게시글 저장</text>
-              <line x1="142" y1="28" x2="184" y2="28" stroke="#4e5968" stroke-width="1.2" marker-end="url(#m2)"/>
-              <rect x="188" y="8" width="154" height="40" rx="10" fill="#e8f3ff"/><text x="265" y="26" font-size="10" font-weight="700" text-anchor="middle" fill="#191f28">2. DomainOutbox</text><text x="265" y="40" font-size="8.6" text-anchor="middle" fill="#3182f6">Commit Wake + 5s Cron</text>
-              <line x1="342" y1="28" x2="384" y2="28" stroke="#4e5968" stroke-width="1.2" marker-end="url(#m2)"/>
-              <rect x="388" y="8" width="130" height="40" rx="10" fill="#e6fcf5"/><text x="453" y="26" font-size="10" font-weight="700" text-anchor="middle" fill="#191f28">3. BullMQ / WS</text><text x="453" y="40" font-size="8.6" text-anchor="middle" fill="#0ca678">lease_token 중복방지</text>
-              <line x1="518" y1="28" x2="554" y2="28" stroke="#4e5968" stroke-width="1.2" marker-end="url(#m2)"/>
-              <rect x="558" y="8" width="110" height="40" rx="10" fill="#ffffff" stroke="#d1d6db"/><text x="613" y="26" font-size="9.8" font-weight="700" text-anchor="middle" fill="#191f28">Snapshot 복구</text><text x="613" y="40" font-size="8.5" text-anchor="middle" fill="#6b7684">6개 스키마 검증</text>
-              <line x1="12" y1="64" x2="668" y2="64" stroke="#e5e8eb"/>
-              <text x="14" y="86" font-size="10.4" font-weight="800" fill="#191f28">A. 게시글 10만 건 · 동시성 24 피드 COUNT (p95)</text>
-              <text x="14" y="110" font-size="9.5" fill="#6b7684">기준 스키마</text><rect x="108" y="99" width="146" height="14" rx="5" fill="#ffeeee"/><text x="262" y="110" font-size="10" font-weight="700" fill="#f04452">592.7 ms</text>
-              <text x="14" y="134" font-size="9.5" font-weight="700" fill="#0ca678">커버링 인덱스</text><rect x="108" y="123" width="42" height="14" rx="5" fill="#e6fcf5"/><text x="158" y="134" font-size="10" font-weight="700" fill="#0ca678">162.6 ms (-72.6%)</text>
-              <text x="14" y="158" font-size="9.5" fill="#6b7684">인덱스 제거</text><rect x="108" y="147" width="182" height="14" rx="5" fill="#e5e8eb"/><text x="298" y="158" font-size="9.5" fill="#6b7684">843.9 ms</text>
-              <text x="368" y="86" font-size="10.4" font-weight="800" fill="#191f28">B. BullMQ 250ms 작업 · 24/s 대기 p95</text>
-              <text x="368" y="114" font-size="9.5" fill="#6b7684">concurrency 4</text><rect x="456" y="103" width="138" height="15" rx="5" fill="#ffeeee"/><text x="602" y="115" font-size="10" font-weight="700" fill="#f04452">5,622 ms</text><text x="456" y="129" font-size="8.8" fill="#f04452">백로그 69건 누적</text>
-              <text x="368" y="154" font-size="9.5" font-weight="700" fill="#0ca678">concurrency 8</text><rect x="456" y="143" width="10" height="15" rx="5" fill="#e6fcf5"/><text x="474" y="155" font-size="10" font-weight="700" fill="#0ca678">6 ms (백로그 1건 · -99.9%)</text>
-            </svg>`,
-            problems: [
-              'DB 저장 직후 이벤트를 직접 발행하면 커밋 전 미가시성(race)이나 프로세스 종료 시 유실 위험이 있었습니다.',
-              '실사용자 0명 상태에서 Kafka나 샤딩을 미리 도입해야 할지 근거가 없었고, 실제 첫 병목 지점이 계측되지 않은 상태였습니다.',
-              '백업 스냅샷 역시 실제 복원 리허설을 거치지 않아 장애 당일 복구 스크립트가 실패할 위험이 있었습니다.'
-            ],
-            solutions: [
-              'Kafka를 배제하고 동일 트랜잭션 멱등 적재 + 커밋 직후 wake + 5초 Cron 폴백 + lease_token 기반 DomainOutbox를 구현했습니다.',
-              '로컬 격리 PostgreSQL·Redis에서 19개 컴포넌트 용량 시나리오를 실행해 10만 건 피드 조회와 BullMQ 동시성 병목을 계측했습니다.',
-              '실제 DB·Redis 백업 스냅샷을 로컬 격리 컨테이너에 복원하는 리허설을 수행해 구형 검증 스크립트의 오류를 점검했습니다.'
-            ],
-            tests: [
-              '용량 실측(2026-12-05): 로컬 격리 PostgreSQL·Redis, 게시글 10만 건 / 동시성 24, 합성 250ms 작업 초당 24건 유입',
-              '복구 리허설(2026-12-03): 실제 DB·Redis 백업 스냅샷을 운영 자원 비접촉 상태로 로컬 복원 검증'
-            ],
-            results: [
-              '10만 건 COUNT p95는 592.7ms → 커버링 인덱스 실험 시 162.6ms(-72.6%), BullMQ 대기는 5,622ms → 6ms로 안정화됨을 확인해 출시 전 Kafka·샤딩 불필요를 증명했습니다.',
-              '복구 리허설 중 구형 스크립트가 public 스키마만 가정하던 오류를 발견해 실제 6개 스키마용 verify-db-v3.cjs로 사전 교정했습니다.',
-              '커버링 인덱스는 운영 RLS 쓰기 비용을 재기 전까지 마이그레이션에 임의 반영하지 않고 우선 후보로 문서화했습니다.'
-            ]
-          }
+    const CASES = [
+      {
+        id: 'case-1',
+        num: '01',
+        crumb: 'Fellomo · 실시간 채팅 서버',
+        title: '채팅 서버 2대 구성 시 메시지 누락과 Redis 재연결 충돌 해결',
+        meta: 'Fellomo (1인 개발 · 비공개 출시 준비) · NestJS 11, Socket.IO, ioredis, React Native',
+        svg: `<svg viewBox="0 0 680 156" width="100%" xmlns="http://www.w3.org/2000/svg">
+          <defs><marker id="arr1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#374151"/></marker></defs>
+          <rect x="14" y="20" width="78" height="38" rx="6" fill="#ffffff" stroke="#9ca3af" stroke-width="1.2"/>
+          <text x="53" y="43" font-size="10.5" font-weight="700" text-anchor="middle" fill="#111827">Client A</text>
+          <rect x="14" y="98" width="78" height="38" rx="6" fill="#ffffff" stroke="#9ca3af" stroke-width="1.2"/>
+          <text x="53" y="121" font-size="10.5" font-weight="700" text-anchor="middle" fill="#111827">Client B</text>
+          <rect x="146" y="14" width="176" height="50" rx="6" fill="#f9fafb" stroke="#374151" stroke-width="1.2"/>
+          <text x="234" y="36" font-size="10.8" font-weight="700" text-anchor="middle" fill="#111827">NestJS Instance 1</text>
+          <text x="234" y="51" font-size="9.2" text-anchor="middle" fill="#6b7280">resolveVerifyKey · Lua Limit</text>
+          <rect x="146" y="92" width="176" height="50" rx="6" fill="#f9fafb" stroke="#374151" stroke-width="1.2"/>
+          <text x="234" y="114" font-size="10.8" font-weight="700" text-anchor="middle" fill="#111827">NestJS Instance 2</text>
+          <text x="234" y="129" font-size="9.2" text-anchor="middle" fill="#6b7280">resolveVerifyKey · Lua Limit</text>
+          <rect x="418" y="12" width="248" height="132" rx="6" fill="#ffffff" stroke="#374151" stroke-width="1.2"/>
+          <text x="542" y="33" font-size="11" font-weight="800" text-anchor="middle" fill="#111827">Redis (ioredis)</text>
+          <rect x="434" y="44" width="216" height="25" rx="4" fill="#f9fafb" stroke="#e5e7eb"/>
+          <text x="542" y="60" font-size="9.4" text-anchor="middle" fill="#374151">pubClient (발행 · 일반 명령)</text>
+          <rect x="434" y="75" width="216" height="26" rx="4" fill="#eff6ff" stroke="#2563eb"/>
+          <text x="542" y="92" font-size="9.4" font-weight="700" text-anchor="middle" fill="#2563eb">subClient (enableReadyCheck: false)</text>
+          <rect x="434" y="107" width="216" height="25" rx="4" fill="#f9fafb" stroke="#e5e7eb"/>
+          <text x="542" y="123" font-size="9.1" text-anchor="middle" fill="#6b7280">SESSION_EVICT_CHANNEL · Presence</text>
+          <line x1="92" y1="39" x2="142" y2="39" stroke="#374151" stroke-width="1.2" marker-end="url(#arr1)"/>
+          <line x1="322" y1="39" x2="414" y2="56" stroke="#374151" stroke-width="1.2" marker-end="url(#arr1)"/>
+          <text x="368" y="40" font-size="9" fill="#6b7280" text-anchor="middle">Pub</text>
+          <line x1="418" y1="88" x2="326" y2="116" stroke="#2563eb" stroke-width="1.3" marker-end="url(#arr1)"/>
+          <text x="372" y="118" font-size="9" font-weight="700" fill="#2563eb" text-anchor="middle">Sub 전파</text>
+          <line x1="146" y1="117" x2="96" y2="117" stroke="#374151" stroke-width="1.2" marker-end="url(#arr1)"/>
+        </svg>`,
+        problems: [
+          '로컬 서버 1대에서는 잘 되던 Socket.IO 채팅을 다중 인스턴스(PM2 클러스터 등)로 가정해 돌려 보니, 다른 인스턴스에 연결된 사용자에게 채팅·제재 이벤트가 조용히 빠졌습니다.',
+          '<code>@socket.io/redis-adapter</code>를 붙인 뒤 재연결을 테스트하자, ioredis의 기본 ready-check(<code>INFO</code>)가 자동 재구독된 커넥션과 충돌하며 subscriber 모드 에러가 났습니다.',
+          'WebSocket 핸드셰이크 검증에만 <code>activeKid</code> 폴백이 빠져 있어, HTTP API는 통과하는 키 회전 토큰이 채팅에서만 거절되는 불일치도 있었습니다.'
+        ],
+        solutions: [
+          '채팅 쪽 오류는 화면에 바로 안 드러나고 조용히 누락되는 경우가 많아, 출시 전에 직접 재현해서 막아 두는 쪽이 안전하다고 판단했습니다.',
+          'NestJS <code>IoAdapter</code>를 확장한 <strong>RedisIoAdapter</strong>에서 <code>pubClient</code>와 <code>subClient</code>를 분리하고, 구독 전용 커넥션에만 <strong>enableReadyCheck: false</strong>를 적용해 재연결 에러를 없앴습니다.',
+          'HTTP와 WebSocket이 같은 순서로 키를 확인하도록 단일 <strong>resolveVerifyKey</strong> 함수로 합치고, 다른 기기 로그인 시 기존 소켓을 끊는 Redis Pub/Sub과 Lua 슬라이딩 윈도우 Rate Limit을 붙였습니다.',
+          '모바일에서 와이파이·LTE 전환 시 끊김을 줄이기 위해 <code>pingInterval 30s</code>, <code>pingTimeout 60s</code>, <code>perMessageDeflate(256B)</code>, <code>1MB</code> 버퍼 제한으로 맞췄습니다.'
+        ],
+        condition: '<strong>검증 환경</strong> · 로컬 NestJS 11 + PostgreSQL·Redis 환경에서 백엔드 Jest 회귀 테스트 <strong>534개 스펙</strong> 및 앱 <strong>665개 테스트</strong> 실행, 로컬 capacity-assessment 스크립트로 읽음 확인 <strong>30,000건</strong> 전달 확인',
+        results: [
+          '인스턴스가 나뉘어도 채팅·제재·단일 세션 종료 이벤트가 일관되게 전달되고, Redis 재연결 에러와 WS 키 회전 거절 버그가 재현되지 않습니다.',
+          '현재 비공개 출시 준비 단계(실사용자 0명)로, 실운영 트래픽 검증 전 로컬 회귀·전달 테스트까지 마친 상태입니다.'
         ]
       },
-      moodwall: {
-        eyebrow: 'PROJECT 02 · 전주대 학부 연구생 4인 팀 (비머지 43/60 커밋 · 추가 코드 95% 주도)',
-        title: 'MoodWall (무드월) 역할 분담 · 해결과정',
-        cases: [
-          {
-            tab: '01 · 1만 건 SQL & 인덱스 튜닝',
-            title: '대량 데이터(1만 건) 조회 시 전광판 스냅샷 응답 지연 93% 단축 (21.2ms → 1.49ms)',
-            stack: ['FastAPI', 'PostgreSQL 17', 'SQLAlchemy', 'Alembic'],
-            thinking: '데이터가 100건일 때는 어떤 쿼리도 빠르게 보입니다. 10,000건을 직접 넣어 실행 계획을 까보고, 93% 단축한 뒤에도 “깊은 OFFSET은 여전히 O(n)”이라는 한계까지 문서에 남겨두는 게 진짜 검증이라고 생각했습니다.',
-            svg: `<svg viewBox="0 0 680 172" width="100%" xmlns="http://www.w3.org/2000/svg">
-              <defs><marker id="m3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#4e5968"/></marker></defs>
-              <text x="10" y="18" font-size="11" font-weight="800" fill="#f04452">개선 전 (21.215 ms)</text>
-              <rect x="12" y="30" width="70" height="38" rx="10" fill="#ffffff" stroke="#d1d6db"/><text x="47" y="53" font-size="10.2" font-weight="700" text-anchor="middle" fill="#191f28">Display</text>
-              <line x1="82" y1="49" x2="128" y2="49" stroke="#4e5968" stroke-width="1.2" marker-end="url(#m3)"/>
-              <rect x="132" y="30" width="124" height="38" rx="10" fill="#ffffff" stroke="#d1d6db"/><text x="194" y="53" font-size="10.2" font-weight="700" text-anchor="middle" fill="#191f28">FastAPI Server</text>
-              <line x1="256" y1="49" x2="318" y2="49" stroke="#4e5968" stroke-width="1.2" marker-end="url(#m3)"/><text x="287" y="42" font-size="9.2" text-anchor="middle" fill="#f04452">전체 조회</text>
-              <rect x="322" y="27" width="196" height="44" rx="10" fill="#ffeeee"/><text x="420" y="46" font-size="10.4" font-weight="800" text-anchor="middle" fill="#191f28">PostgreSQL Full Scan</text><text x="420" y="61" font-size="9.2" text-anchor="middle" fill="#f04452">10,000행 스캔 + 3,483KB 정렬</text>
-              <line x1="518" y1="49" x2="554" y2="49" stroke="#4e5968" stroke-width="1.2" marker-end="url(#m3)"/>
-              <rect x="558" y="31" width="110" height="36" rx="10" fill="#ffeeee"/><text x="613" y="53" font-size="11.5" font-weight="800" text-anchor="middle" fill="#f04452">21.215 ms</text>
-              <line x1="10" y1="88" x2="670" y2="88" stroke="#e5e8eb"/>
-              <text x="10" y="110" font-size="11" font-weight="800" fill="#0ca678">개선 후 (1.494 ms · -93%)</text>
-              <rect x="12" y="122" width="70" height="38" rx="10" fill="#ffffff" stroke="#d1d6db"/><text x="47" y="145" font-size="10.2" font-weight="700" text-anchor="middle" fill="#191f28">Display</text>
-              <line x1="82" y1="141" x2="128" y2="141" stroke="#4e5968" stroke-width="1.2" marker-end="url(#m3)"/>
-              <rect x="132" y="122" width="124" height="38" rx="10" fill="#ffffff" stroke="#d1d6db"/><text x="194" y="145" font-size="10.2" font-weight="700" text-anchor="middle" fill="#191f28">FastAPI Server</text>
-              <line x1="256" y1="141" x2="296" y2="141" stroke="#4e5968" stroke-width="1.2" marker-end="url(#m3)"/>
-              <rect x="300" y="118" width="130" height="46" rx="10" fill="#e6fcf5"/><text x="365" y="138" font-size="10.2" font-weight="800" text-anchor="middle" fill="#191f28">1. 부분 인덱스</text><text x="365" y="153" font-size="9.2" text-anchor="middle" fill="#0ca678">ID Index Only Scan</text>
-              <line x1="430" y1="141" x2="456" y2="141" stroke="#4e5968" stroke-width="1.2" marker-end="url(#m3)"/>
-              <rect x="460" y="118" width="106" height="46" rx="10" fill="#e8f3ff"/><text x="513" y="138" font-size="10.2" font-weight="800" text-anchor="middle" fill="#191f28">2. PK 조회</text><text x="513" y="153" font-size="9.2" text-anchor="middle" fill="#3182f6">필요한 40행만</text>
-              <line x1="566" y1="141" x2="588" y2="141" stroke="#4e5968" stroke-width="1.2" marker-end="url(#m3)"/>
-              <rect x="592" y="123" width="78" height="36" rx="10" fill="#e6fcf5"/><text x="631" y="145" font-size="11.2" font-weight="800" text-anchor="middle" fill="#0ca678">1.494 ms</text>
-            </svg>`,
-            problems: [
-              '초기 전광판 스냅샷 API는 화면에 40건만 노출하는데도 조건에 맞는 당일 멘션을 전부 읽어 반환했습니다.',
-              '합성 데이터 10,000건을 적재해 실행 계획을 확인하자 Full Scan과 3,483KB 메모리 정렬이 발생하며 21.215ms가 소요되었습니다.'
-            ],
-            solutions: [
-              'EXPLAIN ANALYZE로 병목을 확인한 뒤, 노출 대상 행만 색인하는 부분 인덱스(0003_ambient_order.py, 동적 now() 미사용)를 Alembic 마이그레이션으로 추가했습니다.',
-              '전체 스냅샷 대신 ID Index Only Scan으로 40개 ID만 먼저 뽑고 PK로 본문을 가져오는 2단계 조회로 변경해 정렬과 불필요한 행 로드를 제거했습니다.'
-            ],
-            tests: [
-              '로컬 PostgreSQL 17.8, 격리 테스트 DB(moodwall_review_test), 합성 데이터 10,000건 적재 후 VACUUM ANALYZE 실행',
-              '재현 스크립트(backend/tools/explain_display.py)로 변경 전(10,000행)과 변경 후(offset 0 / 5,000 / 9,960 각 40행) 비교'
-            ],
-            results: [
-              'offset 0 기준 21.215ms → 1.494ms로 약 93% 단축되었고, offset 5,000은 1.652ms, offset 9,960은 2.972ms로 개선되었습니다.',
-              '캐시가 있는 로컬 단일 측정이며 COUNT와 깊은 OFFSET은 여전히 O(n)이라는 한계를 docs/standards-review.md에 명시해 추후 커서 전환 기준을 남겼습니다.'
-            ]
-          },
-          {
-            tab: '02 · 팀 역할 분담 & 무중단 운영',
-            title: '4인 팀 역할 분담·계약 주도 및 교내 저속망·LED 전광판(2046×768) 무중단 운영',
-            stack: ['React 19', 'FastAPI', 'Procrastinate', 'SSE', 'OpenAPI', 'Docker'],
-            thinking: '감정 모델을 제외한 전 계층을 맡다 보니, 팀원이 AI 모델이나 3D 연출을 바꿔도 서비스가 깨지지 않게 OpenAPI·JSON Schema 계약 경계를 먼저 고정했습니다. 도서관 노트북 1대 환경이라 Redis·Celery 대신 PostgreSQL 큐를 고른 결정이 비개발자 운영 부담을 크게 줄였습니다.',
-            svg: `<svg viewBox="0 0 680 202" width="100%" xmlns="http://www.w3.org/2000/svg">
-              <defs>
-                <marker id="m4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#4e5968"/></marker>
-                <marker id="m4b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#3182f6"/></marker>
-              </defs>
-              <rect x="6" y="4" width="440" height="122" rx="14" fill="#e8f3ff" stroke="#3182f6" stroke-width="1.3"/>
-              <rect x="16" y="13" width="224" height="20" rx="6" fill="#3182f6"/>
-              <text x="128" y="26.5" font-size="9.5" font-weight="800" text-anchor="middle" fill="#ffffff">본인 담당 영역 · 비머지 43/60 커밋 (코드 95%)</text>
-              <rect x="16" y="42" width="134" height="74" rx="10" fill="#ffffff"/>
-              <text x="83" y="59" font-size="9.8" font-weight="800" text-anchor="middle" fill="#191f28">React 3앱 핵심 프론트</text>
-              <text x="83" y="74" font-size="8.4" text-anchor="middle" fill="#4e5968">Display 구름·레이아웃·모션</text>
-              <text x="83" y="87" font-size="8.4" text-anchor="middle" fill="#4e5968">날씨 하늘 · 제이제이 컬러 QR</text>
-              <text x="83" y="100" font-size="8.4" text-anchor="middle" fill="#3182f6">Student · Operator · 재생엔진</text>
-              <rect x="159" y="42" width="136" height="74" rx="10" fill="#ffffff"/>
-              <text x="227" y="59" font-size="9.8" font-weight="800" text-anchor="middle" fill="#191f28">백엔드 · DB 전체</text>
-              <text x="227" y="74" font-size="8.4" text-anchor="middle" fill="#4e5968">FastAPI · PG 17 · Alembic 10</text>
-              <text x="227" y="87" font-size="8.4" text-anchor="middle" fill="#4e5968">SSE + 스냅샷 · 슬라이딩 인증</text>
-              <text x="227" y="100" font-size="8.4" text-anchor="middle" fill="#3182f6">Procrastinate 큐 · ACK 캐시</text>
-              <rect x="304" y="42" width="132" height="74" rx="10" fill="#ffffff"/>
-              <text x="370" y="59" font-size="9.8" font-weight="800" text-anchor="middle" fill="#191f28">현장 배포 · 운영</text>
-              <text x="370" y="74" font-size="8.4" text-anchor="middle" fill="#4e5968">2046×768 NovaStar LED</text>
-              <text x="370" y="87" font-size="8.4" text-anchor="middle" fill="#4e5968">Tailscale Funnel 외부 공개</text>
-              <text x="370" y="100" font-size="8.4" text-anchor="middle" fill="#0ca678">비개발자 원클릭 실행기</text>
-              <line x1="446" y1="65" x2="484" y2="65" stroke="#3182f6" stroke-width="1.5" stroke-dasharray="3 2" marker-end="url(#m4b)"/>
-              <text x="465" y="56" font-size="7.8" font-weight="800" text-anchor="middle" fill="#3182f6">계약 CI</text>
-              <text x="465" y="80" font-size="7.5" text-anchor="middle" fill="#6b7684">Schema</text>
-              <rect x="488" y="4" width="186" height="122" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="4 3"/>
-              <rect x="498" y="13" width="146" height="20" rx="6" fill="#f2f4f6"/>
-              <text x="571" y="26.5" font-size="9.3" font-weight="700" text-anchor="middle" fill="#4e5968">팀원 분담 영역 (코드 5%)</text>
-              <rect x="498" y="42" width="166" height="34" rx="8" fill="#f9fafb"/>
-              <text x="581" y="56" font-size="9.2" font-weight="700" text-anchor="middle" fill="#191f28">감정 AI 모델 (팀원)</text>
-              <text x="581" y="69" font-size="8.1" text-anchor="middle" fill="#6b7684">초기 SLM · Claude Haiku · 어휘사전</text>
-              <rect x="498" y="82" width="166" height="34" rx="8" fill="#f9fafb"/>
-              <text x="581" y="96" font-size="9.2" font-weight="700" text-anchor="middle" fill="#191f28">3D 연출 · 초기 시안 (팀원)</text>
-              <text x="581" y="109" font-size="8.1" text-anchor="middle" fill="#6b7684">3D 제이제이 배경·이스터에그·시안</text>
-              <rect x="6" y="140" width="668" height="56" rx="12" fill="#ffffff" stroke="#e5e8eb"/>
-              <text x="20" y="158" font-size="9" font-weight="800" fill="#6b7684">실제 현장 송출 경로 (오류 비노출 분리)</text>
-              <rect x="18" y="166" width="118" height="22" rx="6" fill="#f2f4f6"/><text x="77" y="180.5" font-size="8.6" font-weight="700" text-anchor="middle" fill="#191f28">학생 QR (/student)</text>
-              <line x1="136" y1="177" x2="162" y2="177" stroke="#4e5968" stroke-width="1.2" marker-end="url(#m4)"/>
-              <rect x="166" y="166" width="150" height="22" rx="6" fill="#e8f3ff"/><text x="241" y="180.5" font-size="8.6" font-weight="700" text-anchor="middle" fill="#3182f6">FastAPI + OpenAPI 계약</text>
-              <line x1="316" y1="177" x2="342" y2="177" stroke="#4e5968" stroke-width="1.2" marker-end="url(#m4)"/>
-              <rect x="346" y="166" width="142" height="22" rx="6" fill="#f2f4f6"/><text x="417" y="180.5" font-size="8.6" font-weight="700" text-anchor="middle" fill="#191f28">PG 큐 + AI 검수 Worker</text>
-              <line x1="488" y1="177" x2="514" y2="177" stroke="#4e5968" stroke-width="1.2" marker-end="url(#m4)"/>
-              <rect x="518" y="166" width="144" height="22" rx="6" fill="#e6fcf5"/><text x="590" y="180.5" font-size="8.6" font-weight="700" text-anchor="middle" fill="#0ca678">LED 전광판 (/display)</text>
-            </svg>`,
-            problems: [
-              '도서관 노트북과 교내 와이파이 환경에서 지연·패킷 유실이 생기면 15초 재생 완료 ACK가 유실되거나 세션이 만료되어 대형 공개 LED에 오류 UI가 노출될 위험이 있었습니다.',
-              '4인 협업 중 감정 분석 모델이 초기 SLM → Gemini → Claude Haiku로 두 차례 바뀌면서 프론트·백엔드 계약이 흔들릴 위험이 컸습니다.'
-            ],
-            solutions: [
-              'OpenAPI·JSON Schema 계약과 verify_contracts.py CI 검증을 선제 구축하고, PostgreSQL 기반 Procrastinate 워커로 AI 추론을 격리해 모델 교체 시 API·프론트 변경을 최소화했습니다.',
-              '공개 송출(/display)과 직원 설정·진단(/display/setup) 경로를 분리해 공개 화면 오류 노출을 원천 차단하고, 완료 ACK 캐시·슬라이딩 장치 인증 연장·SSE 단절 시 스냅샷 재동기화를 구현했습니다.',
-              '전주대 실시간 날씨 하늘(WeatherSky), 제이제이 컬러 QR(cute-qr), NovaStar TU15Pro 2046×768 송출과 비개발자 원클릭 실행기·업데이터(ops/display-launcher/)까지 구축했습니다.'
-            ],
-            tests: [
-              '자동화 회귀: 백엔드 48개 pytest 파일(저속·유실 네트워크 복구, 재생 영수증, 진단 API, 날씨 API 포함) + 프론트 16개 Vitest 파일',
-              'Git 전체 브랜치 기여 검증(feat/weather-sky 포함): 비머지 60커밋 중 본인 43커밋(추가 코드 95%), 팀원 감정 모델 교체 시 계약 CI 무결성 검증'
-            ],
-            results: [
-              '저속·패킷 유실 네트워크와 일시정지 복구 시나리오에서도 공개 전광판 오류 노출 없이 15초 단독 재생 및 세션 연장이 유지됩니다.',
-              '감정 모델 교체와 3D 연출 추가가 병행되는 협업 과정에서도 계약 경계와 비동기 워커 덕분에 전광판·학생·운영자 3앱을 안정적으로 통합했습니다.'
-            ]
-          }
+      {
+        id: 'case-2',
+        num: '02',
+        crumb: 'Fellomo · 부하 실측 & 백업 복구',
+        title: '출시 전 10만 건 로컬 실측으로 병목 확인 및 백업 복구 리허설',
+        meta: 'Fellomo (1인 개발 · 비공개 출시 준비) · NestJS 11, PostgreSQL, Redis, BullMQ, AWS',
+        svg: `<svg viewBox="0 0 680 158" width="100%" xmlns="http://www.w3.org/2000/svg">
+          <defs><marker id="arr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#374151"/></marker></defs>
+          <rect x="10" y="6" width="132" height="38" rx="6" fill="#ffffff" stroke="#9ca3af"/>
+          <text x="76" y="23" font-size="9.8" font-weight="700" text-anchor="middle" fill="#111827">1. 업무 트랜잭션</text>
+          <text x="76" y="36" font-size="8.6" text-anchor="middle" fill="#6b7280">채팅·게시글 저장</text>
+          <line x1="142" y1="25" x2="182" y2="25" stroke="#374151" stroke-width="1.2" marker-end="url(#arr2)"/>
+          <rect x="186" y="6" width="154" height="38" rx="6" fill="#eff6ff" stroke="#2563eb"/>
+          <text x="263" y="23" font-size="9.8" font-weight="700" text-anchor="middle" fill="#111827">2. DomainOutbox</text>
+          <text x="263" y="36" font-size="8.6" text-anchor="middle" fill="#2563eb">Commit Wake + 5s Cron</text>
+          <line x1="340" y1="25" x2="380" y2="25" stroke="#374151" stroke-width="1.2" marker-end="url(#arr2)"/>
+          <rect x="384" y="6" width="132" height="38" rx="6" fill="#f9fafb" stroke="#374151"/>
+          <text x="450" y="23" font-size="9.8" font-weight="700" text-anchor="middle" fill="#111827">3. BullMQ / WS</text>
+          <text x="450" y="36" font-size="8.6" text-anchor="middle" fill="#6b7280">lease_token 중복방지</text>
+          <line x1="516" y1="25" x2="552" y2="25" stroke="#374151" stroke-width="1.2" marker-end="url(#arr2)"/>
+          <rect x="556" y="6" width="114" height="38" rx="6" fill="#ffffff" stroke="#9ca3af"/>
+          <text x="613" y="23" font-size="9.8" font-weight="700" text-anchor="middle" fill="#111827">Snapshot 복원</text>
+          <text x="613" y="36" font-size="8.6" text-anchor="middle" fill="#6b7280">6개 스키마 검증</text>
+          <line x1="10" y1="57" x2="670" y2="57" stroke="#e5e7eb"/>
+          <text x="12" y="77" font-size="10.2" font-weight="700" fill="#111827">A. 게시글 10만 건 · 동시성 24 피드 COUNT (p95)</text>
+          <text x="12" y="100" font-size="9.3" fill="#6b7280">기준 스키마</text>
+          <rect x="106" y="90" width="142" height="13" rx="3" fill="#e5e7eb"/>
+          <text x="256" y="100" font-size="9.8" font-weight="700" fill="#374151">592.7 ms</text>
+          <text x="12" y="123" font-size="9.3" font-weight="700" fill="#2563eb">커버링 인덱스</text>
+          <rect x="106" y="113" width="40" height="13" rx="3" fill="#2563eb"/>
+          <text x="154" y="123" font-size="9.8" font-weight="700" fill="#2563eb">162.6 ms (-72.6%)</text>
+          <text x="12" y="146" font-size="9.3" fill="#6b7280">인덱스 제거</text>
+          <rect x="106" y="136" width="178" height="13" rx="3" fill="#f3f4f6" stroke="#d1d5db"/>
+          <text x="292" y="146" font-size="9.3" fill="#6b7280">843.9 ms</text>
+          <text x="368" y="77" font-size="10.2" font-weight="700" fill="#111827">B. BullMQ 250ms 작업 · 24/s 대기 p95</text>
+          <text x="368" y="104" font-size="9.3" fill="#6b7280">concurrency 4</text>
+          <rect x="456" y="94" width="136" height="14" rx="3" fill="#e5e7eb"/>
+          <text x="600" y="105" font-size="9.8" font-weight="700" fill="#374151">5,622 ms</text>
+          <text x="456" y="119" font-size="8.6" fill="#6b7280">백로그 69건 누적</text>
+          <text x="368" y="142" font-size="9.3" font-weight="700" fill="#2563eb">concurrency 8</text>
+          <rect x="456" y="132" width="10" height="14" rx="3" fill="#2563eb"/>
+          <text x="474" y="143" font-size="9.8" font-weight="700" fill="#2563eb">6 ms (백로그 1건 · -99.9%)</text>
+        </svg>`,
+        problems: [
+          'DB 저장 직후 알림·번역 이벤트를 바로 발행하면 커밋 전 타이밍 문제나 프로세스 종료 시 이벤트가 유실될 수 있었습니다.',
+          '실사용자가 0명인 상태에서 Kafka나 DB 샤딩을 미리 붙여야 하는지, 실제 첫 병목이 어디서 생기는지 감으로만 판단하기 어려웠습니다.',
+          '백업 스냅샷 역시 한 번도 직접 복원해 보지 않아 장애 당일 복구 스크립트가 실제로 도는지 확인되지 않은 상태였습니다.'
+        ],
+        solutions: [
+          '초기 단계에 Kafka를 넣는 건 관리 부담만 커진다고 보고, 같은 트랜잭션에 적재한 뒤 커밋 직후 워커를 깨우고 5초 폴백·<code>lease_token</code>으로 중복을 막는 <strong>DomainOutbox</strong>로 구현했습니다.',
+          '로컬 격리 PostgreSQL·Redis에 게시글 10만 건을 채우고 <strong>19개 용량 시나리오</strong>를 돌려 피드 조회와 BullMQ 동시성 병목을 계측했습니다.',
+          '실제 DB·Redis 백업 스냅샷을 로컬 격리 컨테이너에 복원해 보며 스크립트를 점검했고, 비공개 기간에는 AWS ECS를 0대로 내리고 ElastiCache를 단일 노드로 줄여 유휴 비용을 정리했습니다.'
+        ],
+        condition: '<strong>측정·리허설 조건</strong> · 용량 실측(2026-12-05): 로컬 격리 PG·Redis, 게시글 10만 건 / 동시성 24, 합성 250ms 작업 초당 24건 유입 · 복구 리허설(2026-12-03): 운영 자원 비접촉 로컬 스냅샷 복원',
+        results: [
+          '10만 건 피드 COUNT p95는 <strong>592.7ms → 커버링 인덱스 실험 시 162.6ms(-72.6%)</strong>, BullMQ 대기는 concurrency 4→8 조정으로 <strong>5,622ms → 6ms</strong>로 안정화되어 초기 단계 Kafka·샤딩이 불필요함을 확인했습니다.',
+          '복구 리허설 도중 구형 검증 스크립트가 <code>public</code> 스키마만 보던 오류를 찾아내 실제 <strong>6개 스키마용 verify-db-v3.cjs</strong>로 고쳤습니다.',
+          '커버링 인덱스는 운영 RLS 쓰기 비용을 재기 전에 미리 밀어 넣지 않고 우선 후보로만 문서화해 두었습니다.'
+        ]
+      },
+      {
+        id: 'case-3',
+        num: '03',
+        crumb: 'MoodWall · SQL & 인덱스 튜닝',
+        title: '1만 건 기준 전광판 스냅샷 조회를 21.2ms에서 1.49ms로 단축',
+        meta: 'MoodWall (학부 연구생 4인 팀 · 2026.10–12 · github.com/eouleoul827/moodwall) · FastAPI, PostgreSQL 17, Alembic',
+        svg: `<svg viewBox="0 0 680 156" width="100%" xmlns="http://www.w3.org/2000/svg">
+          <defs><marker id="arr3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#374151"/></marker></defs>
+          <text x="10" y="16" font-size="10.4" font-weight="700" fill="#6b7280">개선 전 (21.215 ms)</text>
+          <rect x="12" y="26" width="70" height="36" rx="6" fill="#ffffff" stroke="#9ca3af"/>
+          <text x="47" y="48" font-size="10" font-weight="700" text-anchor="middle" fill="#111827">Display</text>
+          <line x1="82" y1="44" x2="128" y2="44" stroke="#374151" stroke-width="1.2" marker-end="url(#arr3)"/>
+          <rect x="132" y="26" width="122" height="36" rx="6" fill="#ffffff" stroke="#9ca3af"/>
+          <text x="193" y="48" font-size="10" font-weight="700" text-anchor="middle" fill="#111827">FastAPI Server</text>
+          <line x1="254" y1="44" x2="316" y2="44" stroke="#374151" stroke-width="1.2" marker-end="url(#arr3)"/>
+          <text x="285" y="37" font-size="9" text-anchor="middle" fill="#6b7280">전체 조회</text>
+          <rect x="320" y="23" width="200" height="42" rx="6" fill="#f9fafb" stroke="#9ca3af"/>
+          <text x="420" y="41" font-size="10.2" font-weight="700" text-anchor="middle" fill="#111827">PostgreSQL Full Scan</text>
+          <text x="420" y="55" font-size="9" text-anchor="middle" fill="#6b7280">10,000행 스캔 + 3,483KB 정렬</text>
+          <line x1="520" y1="44" x2="554" y2="44" stroke="#374151" stroke-width="1.2" marker-end="url(#arr3)"/>
+          <rect x="558" y="27" width="110" height="34" rx="6" fill="#f3f4f6" stroke="#d1d5db"/>
+          <text x="613" y="48" font-size="11" font-weight="800" text-anchor="middle" fill="#374151">21.215 ms</text>
+          <line x1="10" y1="80" x2="670" y2="80" stroke="#e5e7eb"/>
+          <text x="10" y="100" font-size="10.4" font-weight="700" fill="#2563eb">개선 후 (1.494 ms · -93%)</text>
+          <rect x="12" y="110" width="70" height="36" rx="6" fill="#ffffff" stroke="#9ca3af"/>
+          <text x="47" y="132" font-size="10" font-weight="700" text-anchor="middle" fill="#111827">Display</text>
+          <line x1="82" y1="128" x2="128" y2="128" stroke="#374151" stroke-width="1.2" marker-end="url(#arr3)"/>
+          <rect x="132" y="110" width="122" height="36" rx="6" fill="#ffffff" stroke="#9ca3af"/>
+          <text x="193" y="132" font-size="10" font-weight="700" text-anchor="middle" fill="#111827">FastAPI Server</text>
+          <line x1="254" y1="128" x2="294" y2="128" stroke="#374151" stroke-width="1.2" marker-end="url(#arr3)"/>
+          <rect x="298" y="107" width="132" height="42" rx="6" fill="#eff6ff" stroke="#2563eb"/>
+          <text x="364" y="125" font-size="10" font-weight="700" text-anchor="middle" fill="#111827">1. 부분 인덱스</text>
+          <text x="364" y="139" font-size="9" text-anchor="middle" fill="#2563eb">ID Index Only Scan</text>
+          <line x1="430" y1="128" x2="456" y2="128" stroke="#374151" stroke-width="1.2" marker-end="url(#arr3)"/>
+          <rect x="460" y="107" width="106" height="42" rx="6" fill="#f9fafb" stroke="#374151"/>
+          <text x="513" y="125" font-size="10" font-weight="700" text-anchor="middle" fill="#111827">2. PK 조회</text>
+          <text x="513" y="139" font-size="9" text-anchor="middle" fill="#6b7280">필요한 40행만</text>
+          <line x1="566" y1="128" x2="588" y2="128" stroke="#374151" stroke-width="1.2" marker-end="url(#arr3)"/>
+          <rect x="592" y="111" width="76" height="34" rx="6" fill="#eff6ff" stroke="#2563eb"/>
+          <text x="630" y="132" font-size="10.8" font-weight="800" text-anchor="middle" fill="#2563eb">1.494 ms</text>
+        </svg>`,
+        problems: [
+          '초기 전광판 스냅샷 API는 화면에 40건만 띄우는데도 당일 노출 조건에 맞는 멘션을 전부 읽어 애플리케이션으로 반환하고 있었습니다.',
+          '테스트 데이터가 몇십 건일 때는 티가 안 났지만, 합성 데이터 10,000건을 넣고 <code>EXPLAIN ANALYZE</code>를 확인하자 <strong>Full Scan과 3,483KB 메모리 정렬</strong>이 걸리며 21.215ms가 나왔습니다.',
+          '전광판 heartbeat(10초)와 학생 동시 제출이 겹칠 때 불필요한 정렬·전송이 부담이 될 수 있는 구조였습니다.'
+        ],
+        solutions: [
+          '노출 대상 행만 색인하는 <strong>부분 인덱스(0003_ambient_order.py, 동적 now() 미사용)</strong>를 Alembic 마이그레이션으로 추가했습니다.',
+          '전체 스냅샷 대신 <strong>ID Index Only Scan으로 40개 ID만 먼저 뽑고 PK로 본문을 가져오는 2단계 쿼리</strong>로 바꿔 정렬과 불필요한 행 로드를 없앴습니다.',
+          '개선 뒤에도 한계를 숨기지 않기 위해, 캐시가 있는 로컬 단일 측정이고 <code>COUNT</code>와 깊은 <code>OFFSET</code>은 여전히 <code>O(n)</code>이라는 점을 팀 문서(<code>docs/standards-review.md</code>)에 같이 적어 두었습니다.'
+        ],
+        condition: '<strong>측정 환경</strong> · 로컬 PostgreSQL 17.8 격리 테스트 DB(<code>moodwall_review_test</code>), 합성 데이터 <strong>10,000건</strong> 적재 후 <code>VACUUM ANALYZE</code>, 재현 스크립트 <code>backend/tools/explain_display.py</code>로 변경 전(10,000행) vs 변경 후(offset 0 / 5,000 / 9,960 각 40행) 비교',
+        results: [
+          'offset 0 기준 조회 시간이 <strong>21.215ms → 1.494ms로 약 93% 단축</strong>되었고, offset 5,000은 1.652ms, offset 9,960은 2.972ms로 줄었습니다.',
+          '3,483KB 정렬과 불필요한 9,960행 전송을 제거했고, 추후 데이터가 더 커질 때 커서 페이지네이션으로 넘어가야 할 기준까지 정리했습니다.'
+        ]
+      },
+      {
+        id: 'case-4',
+        num: '04',
+        crumb: 'MoodWall · 팀 역할 분담 & 현장 운영',
+        title: '4인 팀 역할 경계(계약 CI)와 교내 저속망·LED 전광판 운영 대응',
+        meta: 'MoodWall (학부 연구생 4인 팀 · 비머지 43/60 커밋 · 추가 코드 95%) · React 19, FastAPI, Procrastinate, SSE, Docker',
+        svg: `<svg viewBox="0 0 680 198" width="100%" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="arr4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#374151"/></marker>
+            <marker id="arr4b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/></marker>
+          </defs>
+          <rect x="6" y="4" width="440" height="120" rx="8" fill="#f8fafc" stroke="#2563eb" stroke-width="1.3"/>
+          <text x="18" y="22" font-size="9.8" font-weight="800" fill="#2563eb">본인 담당 영역 · 비머지 43/60 커밋 (추가 코드 95%)</text>
+          <rect x="16" y="34" width="134" height="78" rx="6" fill="#ffffff" stroke="#d1d5db"/>
+          <text x="83" y="52" font-size="9.6" font-weight="700" text-anchor="middle" fill="#111827">React 3앱 핵심 프론트</text>
+          <text x="83" y="67" font-size="8.3" text-anchor="middle" fill="#4b5563">Display 구름 레이아웃·모션</text>
+          <text x="83" y="80" font-size="8.3" text-anchor="middle" fill="#4b5563">전주대 날씨 하늘 · 컬러 QR</text>
+          <text x="83" y="93" font-size="8.3" text-anchor="middle" fill="#4b5563">Student · Operator · 재생엔진</text>
+          <rect x="159" y="34" width="136" height="78" rx="6" fill="#ffffff" stroke="#d1d5db"/>
+          <text x="227" y="52" font-size="9.6" font-weight="700" text-anchor="middle" fill="#111827">백엔드 · DB 전체</text>
+          <text x="227" y="67" font-size="8.3" text-anchor="middle" fill="#4b5563">FastAPI · PG 17 · Alembic 10</text>
+          <text x="227" y="80" font-size="8.3" text-anchor="middle" fill="#4b5563">SSE + 스냅샷 · 슬라이딩 인증</text>
+          <text x="227" y="93" font-size="8.3" text-anchor="middle" fill="#4b5563">Procrastinate 큐 · ACK 캐시</text>
+          <rect x="304" y="34" width="132" height="78" rx="6" fill="#ffffff" stroke="#d1d5db"/>
+          <text x="370" y="52" font-size="9.6" font-weight="700" text-anchor="middle" fill="#111827">현장 배포 · 운영</text>
+          <text x="370" y="67" font-size="8.3" text-anchor="middle" fill="#4b5563">2046×768 NovaStar LED</text>
+          <text x="370" y="80" font-size="8.3" text-anchor="middle" fill="#4b5563">Tailscale Funnel 공개 주소</text>
+          <text x="370" y="93" font-size="8.3" text-anchor="middle" fill="#4b5563">비개발자 원클릭 실행기</text>
+          <line x1="446" y1="64" x2="484" y2="64" stroke="#2563eb" stroke-width="1.4" stroke-dasharray="3 2" marker-end="url(#arr4b)"/>
+          <text x="465" y="55" font-size="8" font-weight="700" text-anchor="middle" fill="#2563eb">계약 CI</text>
+          <text x="465" y="78" font-size="7.5" text-anchor="middle" fill="#6b7280">OpenAPI</text>
+          <rect x="488" y="4" width="186" height="120" rx="8" fill="#ffffff" stroke="#9ca3af" stroke-width="1.2" stroke-dasharray="4 3"/>
+          <text x="500" y="22" font-size="9.5" font-weight="700" fill="#4b5563">팀원 분담 영역 (코드 5%)</text>
+          <rect x="498" y="34" width="166" height="36" rx="6" fill="#f9fafb" stroke="#e5e7eb"/>
+          <text x="581" y="49" font-size="9.2" font-weight="700" text-anchor="middle" fill="#111827">감정 분석 AI 모델</text>
+          <text x="581" y="62" font-size="8.1" text-anchor="middle" fill="#6b7280">초기 SLM · Claude Haiku · 어휘사전</text>
+          <rect x="498" y="76" width="166" height="36" rx="6" fill="#f9fafb" stroke="#e5e7eb"/>
+          <text x="581" y="91" font-size="9.2" font-weight="700" text-anchor="middle" fill="#111827">3D 연출 · 초기 시안</text>
+          <text x="581" y="104" font-size="8.1" text-anchor="middle" fill="#6b7280">3D 제이제이 배경·점프·이스터에그</text>
+          <rect x="6" y="138" width="668" height="54" rx="8" fill="#ffffff" stroke="#e5e7eb"/>
+          <text x="18" y="155" font-size="8.9" font-weight="700" fill="#6b7280">실제 송출 경로 (공개 화면 오류 비노출 분리)</text>
+          <rect x="18" y="163" width="118" height="22" rx="4" fill="#f9fafb" stroke="#d1d5db"/>
+          <text x="77" y="177.5" font-size="8.6" font-weight="600" text-anchor="middle" fill="#111827">학생 QR (/student)</text>
+          <line x1="136" y1="174" x2="162" y2="174" stroke="#374151" stroke-width="1.2" marker-end="url(#arr4)"/>
+          <rect x="166" y="163" width="150" height="22" rx="4" fill="#eff6ff" stroke="#2563eb"/>
+          <text x="241" y="177.5" font-size="8.6" font-weight="700" text-anchor="middle" fill="#2563eb">FastAPI + OpenAPI 계약</text>
+          <line x1="316" y1="174" x2="342" y2="174" stroke="#374151" stroke-width="1.2" marker-end="url(#arr4)"/>
+          <rect x="346" y="163" width="142" height="22" rx="4" fill="#f9fafb" stroke="#d1d5db"/>
+          <text x="417" y="177.5" font-size="8.6" font-weight="600" text-anchor="middle" fill="#111827">PG 큐 + AI 검수 Worker</text>
+          <line x1="488" y1="174" x2="514" y2="174" stroke="#374151" stroke-width="1.2" marker-end="url(#arr4)"/>
+          <rect x="518" y="163" width="144" height="22" rx="4" fill="#f9fafb" stroke="#374151"/>
+          <text x="590" y="177.5" font-size="8.6" font-weight="700" text-anchor="middle" fill="#111827">LED 전광판 (/display)</text>
+        </svg>`,
+        problems: [
+          '도서관 노트북과 교내 와이파이 환경에서 지연이나 패킷 유실이 생기면 15초 재생 완료 ACK가 빠지거나 세션이 만료돼, 대형 공개 LED 화면에 오류창이 그대로 노출될 위험이 있었습니다.',
+          '4인 협업 과정에서 감정 분석 모델이 초기 SLM → Gemini → Claude Haiku로 두 번 바뀌면서 프론트·백엔드 입출력이 흔들릴 수 있었습니다.'
+        ],
+        solutions: [
+          '감정 모델을 제외한 전 계층을 맡았기 때문에, 팀원이 AI 모델이나 3D 배경을 바꿔도 서비스가 안 깨지게 <strong>OpenAPI·JSON Schema 계약과 verify_contracts.py CI 검증</strong>을 먼저 고정했습니다.',
+          '도서관 노트북 1대 환경이라 관리할 프로세스를 줄이려고 Redis·Celery 대신 PostgreSQL 기반 <strong>Procrastinate</strong> 워커로 AI 검수를 분리했습니다.',
+          '공개 송출(<code>/display</code>)과 직원 진단(<code>/display/setup</code>) 경로를 나누고, <strong>완료 ACK 캐시·슬라이딩 장치 인증 자동 연장·SSE 단절 시 스냅샷 재동기화</strong>를 구현했습니다.',
+          '전주대 실시간 날씨 하늘(<code>WeatherSky</code>), 제이제이 컬러 QR(<code>cute-qr</code>), NovaStar TU15Pro 2046×768 송출과 비개발자용 원클릭 실행기(<code>ops/display-launcher/</code>)까지 마무리했습니다.'
+        ],
+        condition: '<strong>검증 환경</strong> · 백엔드 <strong>48개 pytest 파일</strong>(저속·유실 네트워크 복구, 재생 영수증, 진단·날씨 API, 보안 포함) + 프론트 <strong>16개 Vitest 파일</strong> + GitHub Actions(<code>frontend</code>, <code>backend</code>, <code>contracts</code>) CI 통과 · Git 전체 브랜치 비머지 60커밋 중 본인 43커밋(추가 코드 95%)',
+        results: [
+          '저속·패킷 유실 네트워크와 일시정지 복구 테스트에서도 공개 화면 오류 노출 없이 15초 단독 재생과 세션 연장이 유지됩니다.',
+          '감정 모델 교체와 3D 배경 추가가 동시에 진행되는 중에도 계약 CI와 비동기 워커 경계 덕분에 전광판·학생·운영자 3앱을 충돌 없이 통합했습니다.'
         ]
       }
-    };
+    ];
 
-    let currentProject = 'fellomo';
-    let currentIndex = 0;
+    let activeIdx = -1;
 
-    function openProjectModal(projKey, caseIdx) {
-      currentProject = projKey;
-      currentIndex = caseIdx || 0;
-      renderModal();
-      const modal = document.getElementById('caseModal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
+    function renderCase(idx) {
+      const c = CASES[idx];
+      document.getElementById('modalCrumb').innerHTML = `<b>${c.num}</b> ${c.crumb}`;
+      document.getElementById('modalCounter').textContent = `${idx + 1} / ${CASES.length}`;
+      document.getElementById('modalBody').innerHTML = `
+        <h2 class="modal-h1">${c.title}</h2>
+        <div class="modal-meta">${c.meta}</div>
+        <div class="diagram-box">${c.svg}</div>
+        <div class="d-sec">
+          <div class="d-sec-title">문제</div>
+          <ul class="d-list">${c.problems.map(x => `<li>${x}</li>`).join('')}</ul>
+        </div>
+        <div class="d-sec">
+          <div class="d-sec-title">해결 과정과 판단</div>
+          <ul class="d-list">${c.solutions.map(x => `<li>${x}</li>`).join('')}</ul>
+        </div>
+        <div class="cond-box">${c.condition}</div>
+        <div class="d-sec">
+          <div class="d-sec-title">결과</div>
+          <ul class="d-list">${c.results.map(x => `<li>${x}</li>`).join('')}</ul>
+        </div>
+      `;
+      document.getElementById('modalBody').scrollTop = 0;
+    }
+
+    function openCase(idx) {
+      activeIdx = idx;
+      renderCase(idx);
+      document.getElementById('caseModal').classList.add('open');
+      document.body.style.overflow = 'hidden';
+      history.replaceState(null, '', '#' + CASES[idx].id);
+    }
+
+    function closeCase() {
+      document.getElementById('caseModal').classList.remove('open');
+      document.body.style.overflow = '';
+      activeIdx = -1;
+      history.replaceState(null, '', window.location.pathname);
+    }
+
+    function stepCase(delta) {
+      if (activeIdx < 0) return;
+      activeIdx = (activeIdx + delta + CASES.length) % CASES.length;
+      renderCase(activeIdx);
+      history.replaceState(null, '', '#' + CASES[activeIdx].id);
+    }
+
+    function openLightbox(src, cap) {
+      document.getElementById('lightboxImg').src = src;
+      document.getElementById('lightboxImg').alt = cap;
+      document.getElementById('lightboxCap').textContent = cap;
+      document.getElementById('lightbox').classList.add('open');
       document.body.style.overflow = 'hidden';
     }
 
-    function renderModal() {
-      const proj = PROJECT_DATA[currentProject];
-      const item = proj.cases[currentIndex];
-      document.getElementById('modalEyebrow').textContent = proj.eyebrow;
-      document.getElementById('modalProjectTitle').textContent = proj.title;
-
-      document.getElementById('modalTabs').innerHTML = proj.cases.map((c, i) => `
-        <button onclick="switchTab(${i})" class="px-3.5 py-2 rounded-xl text-xs font-bold transition-colors ${i === currentIndex ? 'bg-tossBlueSoft text-tossBlue' : 'bg-surfaceLight text-muted hover:text-ink'}">
-          ${c.tab}
-        </button>
-      `).join('');
-
-      document.getElementById('modalBody').innerHTML = `
-        <div>
-          <h4 class="text-lg font-extrabold text-ink leading-snug mb-2.5">${item.title}</h4>
-          <div class="flex flex-wrap gap-1.5">${item.stack.map(s => `<span class="px-2.5 py-1 rounded-lg bg-surfaceLight text-muted text-xs font-semibold">${s}</span>`).join('')}</div>
-        </div>
-
-        <div class="rounded-2xl bg-tossBlueSoft p-5">
-          <div class="text-xs font-extrabold text-tossBlue mb-1.5">내 생각 · 왜 이렇게 판단했는가</div>
-          <p class="text-sm text-ink leading-relaxed">${item.thinking}</p>
-        </div>
-
-        <div class="rounded-2xl bg-surfaceLight p-4">${item.svg}</div>
-
-        <div>
-          <div class="text-sm font-extrabold text-ink mb-2.5">문제 원인</div>
-          <ul class="space-y-2 text-sm text-body list-disc pl-5">${item.problems.map(p => `<li>${p}</li>`).join('')}</ul>
-        </div>
-
-        <div>
-          <div class="text-sm font-extrabold text-ink mb-2.5">해결 과정</div>
-          <ul class="space-y-2 text-sm text-body list-disc pl-5 mb-4">${item.solutions.map(s => `<li>${s}</li>`).join('')}</ul>
-          <div class="rounded-xl bg-surfaceLight p-4">
-            <div class="text-xs font-bold text-muted mb-1.5">검증 환경 및 조건</div>
-            <ul class="space-y-1 text-xs text-body list-disc pl-4">${item.tests.map(t => `<li>${t}</li>`).join('')}</ul>
-          </div>
-        </div>
-
-        <div class="rounded-2xl bg-surfaceLight p-5">
-          <div class="text-sm font-extrabold text-ink mb-2">결과</div>
-          <ul class="space-y-1.5 text-sm text-body list-disc pl-5">${item.results.map(r => `<li>${r}</li>`).join('')}</ul>
-        </div>
-      `;
-    }
-
-    function switchTab(idx) {
-      currentIndex = idx;
-      renderModal();
-    }
-
-    function closeModal() {
-      const modal = document.getElementById('caseModal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-      document.body.style.overflow = '';
-    }
-
-    function openImageModal(src, caption) {
-      document.getElementById('imagePreview').src = src;
-      document.getElementById('imageCaption').textContent = caption;
-      const modal = document.getElementById('imageModal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-
-    function closeImageModal() {
-      const modal = document.getElementById('imageModal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+      document.body.style.overflow = activeIdx >= 0 ? 'hidden' : '';
     }
 
     function copyEmail() {
-      if (navigator.clipboard) {
-        navigator.clipboard.writeText('shfurtjdrhd827@gmail.com').catch(() => {});
-      }
-      const toast = document.getElementById('toast');
-      toast.classList.remove('hidden');
-      setTimeout(() => toast.classList.add('hidden'), 2200);
+      navigator.clipboard?.writeText('shfurtjdrhd827@gmail.com');
+      const t = document.getElementById('toast');
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 1800);
     }
 
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
-        closeModal();
-        closeImageModal();
+        if (document.getElementById('lightbox').classList.contains('open')) closeLightbox();
+        else if (activeIdx >= 0) closeCase();
+      } else if (activeIdx >= 0 && e.key === 'ArrowRight') {
+        stepCase(1);
+      } else if (activeIdx >= 0 && e.key === 'ArrowLeft') {
+        stepCase(-1);
       }
     });
+
+    // Open modal if direct hash link (#case-1 .. #case-4)
+    const initialIdx = CASES.findIndex(c => '#' + c.id === window.location.hash);
+    if (initialIdx >= 0) openCase(initialIdx);
   </script>
 </body>
 </html>
