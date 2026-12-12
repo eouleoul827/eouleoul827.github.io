@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>임철건 — 포트폴리오</title>
-  <meta name="description" content="풀스택 · 백엔드 · 모바일 앱 개발자 임철건의 포트폴리오. Fellomo와 MoodWall의 구현과 검증 기록." />
+  <meta name="description" content="풀스택 · 백엔드 · 모바일 앱 개발자 임철건의 포트폴리오. Fellomo와 MoodWall의 아키텍처, 구현, 검증 기록." />
   <meta property="og:title" content="임철건 — 포트폴리오" />
   <meta property="og:description" content="NestJS · FastAPI · React · React Native · PostgreSQL · Redis 개발 및 문제해결 기록" />
   <meta property="og:type" content="website" />
@@ -231,13 +231,8 @@
       transition: background 0.14s ease;
     }
 
-    .proj-entry:hover {
-      background: var(--soft);
-    }
-
-    .proj-entry:hover .entry-cta {
-      text-decoration: underline;
-    }
+    .proj-entry:hover { background: var(--soft); }
+    .proj-entry:hover .entry-cta { text-decoration: underline; }
 
     .entry-num {
       font-size: 12.5px;
@@ -274,22 +269,10 @@
       font-size: 13.5px;
     }
 
-    .entry-cta {
-      color: var(--accent);
-      font-weight: 700;
-    }
+    .entry-cta { color: var(--accent); font-weight: 700; }
+    .entry-ext { color: var(--muted); font-size: 13px; }
+    .entry-ext:hover { color: var(--ink); text-decoration: underline; }
 
-    .entry-ext {
-      color: var(--muted);
-      font-size: 13px;
-    }
-
-    .entry-ext:hover {
-      color: var(--ink);
-      text-decoration: underline;
-    }
-
-    /* Clean thumbnail previews on Home */
     .thumb-pair {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -303,10 +286,7 @@
       background: #ffffff;
     }
 
-    .thumb-frame.phone {
-      aspect-ratio: 9 / 17.5;
-    }
-
+    .thumb-frame.phone { aspect-ratio: 9 / 17.5; }
     .thumb-frame img {
       width: 100%;
       height: 100%;
@@ -314,11 +294,7 @@
       object-position: top center;
       display: block;
     }
-
-    .thumb-wide img {
-      height: auto;
-      object-fit: contain;
-    }
+    .thumb-wide img { height: auto; object-fit: contain; }
 
     /* ==================== PROJECT DETAIL VIEW ==================== */
     .detail-back-bar {
@@ -340,12 +316,7 @@
     }
 
     .back-btn:hover { color: var(--ink); }
-
-    .detail-ext {
-      color: var(--accent);
-      font-weight: 600;
-    }
-
+    .detail-ext { color: var(--accent); font-weight: 600; }
     .detail-ext:hover { text-decoration: underline; }
 
     .detail-title {
@@ -385,7 +356,7 @@
 
     .kv-row {
       display: grid;
-      grid-template-columns: 80px 1fr;
+      grid-template-columns: 84px 1fr;
       gap: 12px;
       line-height: 1.62;
     }
@@ -394,9 +365,22 @@
     .kv-v { color: var(--body); }
     .kv-v strong { color: var(--ink); font-weight: 700; }
 
-    .sub-block {
-      margin-bottom: 42px;
+    /* Quick TOC inside project detail page */
+    .toc-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+      padding: 12px 0;
+      margin-bottom: 32px;
+      border-bottom: 1px solid var(--line);
+      font-size: 13.2px;
+      color: var(--muted);
     }
+
+    .toc-strip a:hover { color: var(--accent); text-decoration: underline; }
+    .toc-strip b { color: var(--ink); font-weight: 700; margin-right: 4px; }
+
+    .sub-block { margin-bottom: 44px; }
 
     .sub-block-head {
       display: flex;
@@ -413,10 +397,7 @@
       color: var(--ink);
     }
 
-    .sub-block-head span {
-      font-size: 12.5px;
-      color: var(--muted);
-    }
+    .sub-block-head span { font-size: 12.5px; color: var(--muted); }
 
     /* Screenshots inside detail page */
     .phone-grid {
@@ -460,16 +441,8 @@
       display: block;
     }
 
-    .shot-frame.wide-frame img {
-      height: auto;
-      object-fit: contain;
-    }
-
-    .shot-cap {
-      font-size: 12px;
-      color: var(--muted);
-      text-align: center;
-    }
+    .shot-frame.wide-frame img { height: auto; object-fit: contain; }
+    .shot-cap { font-size: 12px; color: var(--muted); text-align: center; }
 
     /* Diagram box (Tree + Architecture) */
     .diagram-box {
@@ -481,15 +454,40 @@
     }
 
     .diagram-note {
-      font-size: 12.5px;
+      font-size: 12.6px;
       color: var(--muted);
       margin-top: 8px;
+      line-height: 1.58;
     }
+
+    /* Domain module table (plain hairline) */
+    .plain-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+
+    .plain-table th, .plain-table td {
+      text-align: left;
+      padding: 10px 12px;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+
+    .plain-table th {
+      background: var(--soft);
+      font-size: 12.2px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .plain-table td b { color: var(--ink); font-weight: 700; }
 
     /* Case articles inside project detail page */
     .case-article {
-      padding-top: 32px;
-      margin-top: 32px;
+      padding-top: 34px;
+      margin-top: 34px;
       border-top: 1px solid var(--line);
       scroll-margin-top: 68px;
     }
@@ -565,11 +563,7 @@
       font-size: 14px;
     }
 
-    .switch-link {
-      font-weight: 700;
-      color: var(--accent);
-    }
-
+    .switch-link { font-weight: 700; color: var(--accent); }
     .switch-link:hover { text-decoration: underline; }
 
     /* Footer */
@@ -711,7 +705,7 @@
       <section aria-label="프로젝트 목록">
         <div class="section-head">
           <h2>프로젝트</h2>
-          <span>프로젝트를 클릭하면 규모·역할 분담·문제해결 상세로 이동합니다</span>
+          <span>프로젝트를 클릭하면 아키텍처·규모·문제해결 상세로 이동합니다</span>
         </div>
 
         <div class="proj-cards">
@@ -720,13 +714,13 @@
             <div>
               <div class="entry-num">01 · 1인 전 계층 개발 · 2026.08– (2027.02 배포 예정)</div>
               <h3 class="entry-title">Fellomo (펠로모)</h3>
-              <div class="entry-sub">NestJS 11 · React Native (Expo) · React 18 · PostgreSQL · Redis · Socket.IO</div>
+              <div class="entry-sub">NestJS 11 · React Native (Expo) · React 18 · PostgreSQL · Redis · Socket.IO · AWS</div>
               <p class="entry-desc">
                 한국 대학 외국인 유학생이 자기 모국어로 글을 쓰고 읽는 7개 언어 자동번역 캠퍼스 커뮤니티입니다.
-                앱·서버·관리자 웹·인프라 비용 정리까지 혼자 구현하고 부하 실측과 복구 리허설을 거쳤습니다.
+                앱·서버·실시간 채팅·LLM 번역/검수 통제·인증 보안·관리자 웹까지 전 계층을 혼자 설계하고 검증했습니다.
               </p>
               <div class="entry-footer">
-                <span class="entry-cta">프로젝트 상세 · 문제해결 보기 →</span>
+                <span class="entry-cta">아키텍처 · 문제해결 4건 보기 →</span>
               </div>
             </div>
             <div class="thumb-pair">
@@ -746,7 +740,7 @@
                 감정 AI 모델과 3D 배경을 제외한 백엔드·DB·React 프론트 핵심·현장 배포를 담당했습니다.
               </p>
               <div class="entry-footer">
-                <span class="entry-cta">프로젝트 상세 · 역할 구조도 보기 →</span>
+                <span class="entry-cta">역할 구조도 · 문제해결 2건 보기 →</span>
                 <a href="https://github.com/eouleoul827/moodwall" target="_blank" rel="noopener" class="entry-ext" onclick="event.stopPropagation()">GitHub ↗</a>
               </div>
             </div>
@@ -768,20 +762,108 @@
       </div>
 
       <h1 class="detail-title">Fellomo (펠로모)</h1>
-      <div class="detail-subtitle">1인 전 계층 개발 · 2026.08– (2027.02 배포 예정) · NestJS 11, React Native, React 18, PostgreSQL, Redis, Socket.IO</div>
+      <div class="detail-subtitle">1인 전 계층 개발 · 2026.08– (2027.02 배포 예정) · NestJS 11, React Native 0.86, React 18, PostgreSQL, Redis, BullMQ, Socket.IO, AWS</div>
       <p class="detail-intro">
-        한국 대학 외국인 유학생이 자기 모국어로 글을 쓰고 읽는 <strong>7개 언어 자동번역 캠퍼스 커뮤니티</strong>입니다.
-        기획부터 React Native(iOS·Android) 앱, NestJS 11 서버, React 관리자 웹, AWS 배포·비용 정리까지 혼자 구현했습니다.
+        한국 대학 외국인 유학생이 자기 모국어(한국어·영어·중국어·베트남어·우즈베크어·몽골어·미얀마어)로 글을 쓰고 읽는 <strong>7개 언어 자동번역 캠퍼스 커뮤니티 플랫폼</strong>입니다.
+        단순 게시판이 아니라 <strong>실시간 채팅 클러스터링, LLM 번역 무결성·예산 통제, 자동 콘텐츠 검수, 무평문 신분증 인증·RLS 보안, Android/iOS 단일 앱과 관리자 웹</strong>까지 전 계층을 1인으로 설계·구현·검증했습니다.
       </p>
 
       <div class="kv-block">
-        <div class="kv-row"><span class="kv-k">규모</span><span class="kv-v">24개 도메인 모듈 · 49개 엔티티 · 313개 마이그레이션</span></div>
-        <div class="kv-row"><span class="kv-k">테스트</span><span class="kv-v">백엔드 Jest 534개 스펙 · 앱 665개 테스트 · i18n/tsc 검증</span></div>
-        <div class="kv-row"><span class="kv-k">실측</span><span class="kv-v"><strong>BullMQ 대기 5,622ms → 6ms</strong> · 10만 건 피드 COUNT <strong>592.7 → 162.6ms</strong></span></div>
-        <div class="kv-row"><span class="kv-k">보안·운영</span><span class="kv-v">신분증 원본 미저장(해시), 6개 스키마 백업 로컬 복원, 배포 전 AWS scale-to-zero</span></div>
+        <div class="kv-row"><span class="kv-k">전체 규모</span><span class="kv-v"><strong>백엔드 24개 도메인 모듈 · 50개 엔티티 · 315개 DB 마이그레이션</strong> · 모바일 <strong>62개 화면(7개 언어)</strong> · 관리자 웹 20페이지</span></div>
+        <div class="kv-row"><span class="kv-k">자동화 검증</span><span class="kv-v"><strong>백엔드 Jest 534개 스펙 + 앱 665개 테스트</strong> · 빌드 전 <code>check:i18n</code> / <code>check:release</code> / 링크·알림 복구 게이트</span></div>
+        <div class="kv-row"><span class="kv-k">LLM·검수</span><span class="kv-v">BullMQ 사전번역(피드 진입 LLM 호출 0회) · 3층위 출력언어 가드(<strong>uz 20/20</strong>) · <code>BigInt</code> 금액 검증 · Redis Lua 예산/킬스위치</span></div>
+        <div class="kv-row"><span class="kv-k">보안·실측</span><span class="kv-v">Refresh Family Lua(<code>rtIndex</code> O(1)) · PostgreSQL RLS · 신분증 해시 · <strong>BullMQ 5,622ms → 6ms</strong> · 10만 건 COUNT <strong>592.7 → 162.6ms</strong></span></div>
       </div>
 
-      <section class="sub-block">
+      <nav class="toc-strip" aria-label="Fellomo 상세 목차">
+        <a href="#fellomo-arch"><b>구조</b> 전체 아키텍처</a>
+        <a href="#fellomo-screens"><b>화면</b> 앱 4화면</a>
+        <a href="#case-1"><b>01</b> 실시간 채팅 클러스터</a>
+        <a href="#case-2"><b>02</b> LLM 번역 무결성·예산 통제</a>
+        <a href="#case-3"><b>03</b> 인증·보안·앱 경계</a>
+        <a href="#case-4"><b>04</b> 10만 건 실측·복구 리허설</a>
+      </nav>
+
+      <!-- SYSTEM ARCHITECTURE TREE/LAYER DIAGRAM -->
+      <section id="fellomo-arch" class="sub-block" style="scroll-margin-top:68px;">
+        <div class="sub-block-head">
+          <h3>전체 시스템 아키텍처 (1인 전 계층 설계)</h3>
+          <span>3개 클라이언트/서버 영역 · 24개 도메인 모듈</span>
+        </div>
+        <div class="diagram-box">
+          <svg viewBox="0 0 740 286" width="100%" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="fa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#374151"/>
+              </marker>
+            </defs>
+
+            <!-- Layer 1: Clients -->
+            <text x="12" y="16" font-size="9.5" font-weight="700" fill="#6b7280">CLIENTS</text>
+            <rect x="12" y="24" width="440" height="44" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+            <text x="232" y="42" font-size="10.4" font-weight="800" text-anchor="middle" fill="#111827">Mobile App · React Native 0.86 (Expo SDK 57 · iOS / Android)</text>
+            <text x="232" y="57" font-size="8.6" text-anchor="middle" fill="#2563eb">62개 화면 · 7개 언어(ko·en·zh·vi·uz·mn·my) · TanStack Query · Socket.IO · 앱 665테스트</text>
+
+            <rect x="468" y="24" width="260" height="44" rx="6" fill="#f9fafb" stroke="#9ca3af" stroke-width="1.2"/>
+            <text x="598" y="42" font-size="10.2" font-weight="700" text-anchor="middle" fill="#111827">Admin Web · React 18 (Vite)</text>
+            <text x="598" y="57" font-size="8.6" text-anchor="middle" fill="#6b7280">운영 20페이지 · 신고 조사 · 인증 심사 · 제재</text>
+
+            <!-- Arrows down -->
+            <line x1="232" y1="68" x2="232" y2="92" stroke="#374151" stroke-width="1.2" marker-end="url(#fa)"/>
+            <line x1="598" y1="68" x2="598" y2="92" stroke="#374151" stroke-width="1.2" marker-end="url(#fa)"/>
+            <text x="296" y="83" font-size="8.2" fill="#6b7280">HTTP (JWT kid) + WebSocket</text>
+
+            <!-- Layer 2: NestJS Backend -->
+            <rect x="12" y="96" width="716" height="92" rx="8" fill="#ffffff" stroke="#374151" stroke-width="1.3"/>
+            <text x="24" y="114" font-size="10" font-weight="800" fill="#111827">NestJS 11 Backend · 24개 도메인 모듈 · 534개 Jest 스펙</text>
+
+            <rect x="24" y="123" width="166" height="54" rx="5" fill="#f9fafb" stroke="#d1d5db"/>
+            <text x="107" y="139" font-size="9.2" font-weight="800" text-anchor="middle" fill="#111827">인증 · 보안 계층</text>
+            <text x="107" y="153" font-size="8" text-anchor="middle" fill="#4b5563">JWT kid 회전 · Refresh Lua</text>
+            <text x="107" y="166" font-size="8" text-anchor="middle" fill="#4b5563">OCR+Liveness · RLS · 멱등키</text>
+
+            <rect x="200" y="123" width="166" height="54" rx="5" fill="#eff6ff" stroke="#93c5fd"/>
+            <text x="283" y="139" font-size="9.2" font-weight="800" text-anchor="middle" fill="#111827">실시간 채팅 · 알림</text>
+            <text x="283" y="153" font-size="8" text-anchor="middle" fill="#2563eb">Socket.IO · RedisIoAdapter</text>
+            <text x="283" y="166" font-size="8" text-anchor="middle" fill="#4b5563">단일 세션 · Lua Limit · Push</text>
+
+            <rect x="376" y="123" width="174" height="54" rx="5" fill="#eff6ff" stroke="#93c5fd"/>
+            <text x="463" y="139" font-size="9.2" font-weight="800" text-anchor="middle" fill="#111827">LLM 번역 · 자동 검수</text>
+            <text x="463" y="153" font-size="8" text-anchor="middle" fill="#2563eb">7개 언어 사전번역 · 언어/금액 가드</text>
+            <text x="463" y="166" font-size="8" text-anchor="middle" fill="#4b5563">Lua 예산·킬스위치 · 2단계 검수</text>
+
+            <rect x="560" y="123" width="156" height="54" rx="5" fill="#f9fafb" stroke="#d1d5db"/>
+            <text x="638" y="139" font-size="9.2" font-weight="800" text-anchor="middle" fill="#111827">커뮤니티 · 캠퍼스</text>
+            <text x="638" y="153" font-size="8" text-anchor="middle" fill="#4b5563">게시글 · 신고조사 · 시간표</text>
+            <text x="638" y="166" font-size="8" text-anchor="middle" fill="#4b5563">오늘의 한국어 · 법적 고지</text>
+
+            <!-- Arrows down to Data/Infra -->
+            <line x1="150" y1="188" x2="150" y2="212" stroke="#374151" stroke-width="1.2" marker-end="url(#fa)"/>
+            <line x1="370" y1="188" x2="370" y2="212" stroke="#374151" stroke-width="1.2" marker-end="url(#fa)"/>
+            <line x1="600" y1="188" x2="600" y2="212" stroke="#374151" stroke-width="1.2" marker-end="url(#fa)"/>
+
+            <!-- Layer 3: Data & Infra -->
+            <rect x="12" y="216" width="236" height="62" rx="6" fill="#ffffff" stroke="#9ca3af"/>
+            <text x="130" y="235" font-size="9.6" font-weight="800" text-anchor="middle" fill="#111827">PostgreSQL (50 엔티티 · 315 마이그레이션)</text>
+            <text x="130" y="250" font-size="8.2" text-anchor="middle" fill="#4b5563">AsyncLocalStorage RLS · DomainOutbox</text>
+            <text x="130" y="264" font-size="8.2" text-anchor="middle" fill="#6b7280">6개 스키마 스냅샷 복원(verify-db-v3.cjs)</text>
+
+            <rect x="260" y="216" width="232" height="62" rx="6" fill="#ffffff" stroke="#9ca3af"/>
+            <text x="376" y="235" font-size="9.6" font-weight="800" text-anchor="middle" fill="#111827">Redis (ioredis · BullMQ)</text>
+            <text x="376" y="250" font-size="8.2" text-anchor="middle" fill="#4b5563">Pub/Sub 분리 · 90일 번역 캐시 · Single-flight</text>
+            <text x="376" y="264" font-size="8.2" text-anchor="middle" fill="#6b7280">rtIndex · Lua 예산/Rate Limit · 비동기 워커</text>
+
+            <rect x="504" y="216" width="224" height="62" rx="6" fill="#ffffff" stroke="#9ca3af"/>
+            <text x="616" y="235" font-size="9.6" font-weight="800" text-anchor="middle" fill="#111827">External · AWS · Ops</text>
+            <text x="616" y="250" font-size="8.2" text-anchor="middle" fill="#4b5563">Gemini · Cloud Vision OCR · Expo Push</text>
+            <text x="616" y="264" font-size="8.2" text-anchor="middle" fill="#6b7280">S3 · Sentry · 배포 전 ECS scale-to-zero</text>
+          </svg>
+        </div>
+        <p class="diagram-note">단일 저장소 토이 프로젝트가 아니라 백엔드(`24모듈`) · Android/iOS 앱(`62화면`) · 관리자 웹(`20페이지`)을 통합 브랜치(`release/2026-11-17`)와 자동 검증 게이트로 묶어 관리하고 있습니다.</p>
+      </section>
+
+      <!-- REAL APP SCREENS -->
+      <section id="fellomo-screens" class="sub-block" style="scroll-margin-top:68px;">
         <div class="sub-block-head">
           <h3>앱 실제 화면</h3>
           <span>이미지를 누르면 크게 볼 수 있습니다</span>
@@ -806,12 +888,14 @@
         </div>
       </section>
 
+      <!-- 4 DEEP ENGINEERING CASES -->
       <section class="sub-block">
         <div class="sub-block-head">
           <h3>문제해결 과정</h3>
-          <span>실제로 재현해 고친 이슈 2건</span>
+          <span>실시간 · LLM 통제 · 보안/앱 경계 · 부하/복구 4건</span>
         </div>
 
+        <!-- CASE 01 -->
         <article id="case-1" class="case-article">
           <div class="case-kicker">문제해결 01 · 실시간 채팅 서버</div>
           <h4 class="case-h4">채팅 서버 2대 구성 시 메시지 누락과 Redis 재연결 충돌 해결</h4>
@@ -878,8 +962,135 @@
           </div>
         </article>
 
+        <!-- CASE 02 (NEW: LLM TRANSLATION INTEGRITY + BUDGET CONTROL) -->
         <article id="case-2" class="case-article">
-          <div class="case-kicker">문제해결 02 · 부하 실측 &amp; 백업 복구</div>
+          <div class="case-kicker">문제해결 02 · LLM 번역 품질 &amp; 비용 통제</div>
+          <h4 class="case-h4">7개 언어 LLM 번역의 언어 이탈·금액 변조 차단 및 Redis Lua 예산 통제</h4>
+
+          <div class="diagram-box">
+            <svg viewBox="0 0 700 116" width="100%" xmlns="http://www.w3.org/2000/svg">
+              <defs><marker id="arrL" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#374151"/></marker></defs>
+              <rect x="6" y="14" width="118" height="58" rx="6" fill="#ffffff" stroke="#9ca3af"/>
+              <text x="65" y="36" font-size="9.5" font-weight="700" text-anchor="middle" fill="#111827">1. 캐시 · 락</text>
+              <text x="65" y="51" font-size="8.2" text-anchor="middle" fill="#6b7280">Redis 90일 캐시</text>
+              <text x="65" y="63" font-size="8.2" text-anchor="middle" fill="#6b7280">Single-flight 락</text>
+              <line x1="124" y1="43" x2="148" y2="43" stroke="#374151" stroke-width="1.2" marker-end="url(#arrL)"/>
+
+              <rect x="152" y="14" width="154" height="58" rx="6" fill="#eff6ff" stroke="#2563eb"/>
+              <text x="229" y="36" font-size="9.5" font-weight="800" text-anchor="middle" fill="#2563eb">2. Lua 예산 예약</text>
+              <text x="229" y="51" font-size="8.2" text-anchor="middle" fill="#374151">RPM 120 · 일 1만 · 동시 8</text>
+              <text x="229" y="63" font-size="8.2" text-anchor="middle" fill="#374151">심사 30% 예약 · 킬스위치</text>
+              <line x1="306" y1="43" x2="330" y2="43" stroke="#374151" stroke-width="1.2" marker-end="url(#arrL)"/>
+
+              <rect x="334" y="14" width="112" height="58" rx="6" fill="#f9fafb" stroke="#374151"/>
+              <text x="390" y="36" font-size="9.5" font-weight="700" text-anchor="middle" fill="#111827">3. BullMQ 번역</text>
+              <text x="390" y="51" font-size="8.2" text-anchor="middle" fill="#6b7280">비동기 사전번역</text>
+              <text x="390" y="63" font-size="8.2" text-anchor="middle" fill="#6b7280">피드 진입 호출 0</text>
+              <line x1="446" y1="43" x2="470" y2="43" stroke="#374151" stroke-width="1.2" marker-end="url(#arrL)"/>
+
+              <rect x="474" y="14" width="218" height="58" rx="6" fill="#eff6ff" stroke="#2563eb"/>
+              <text x="583" y="36" font-size="9.5" font-weight="800" text-anchor="middle" fill="#2563eb">4. 출력 무결성 가드</text>
+              <text x="583" y="51" font-size="8.2" text-anchor="middle" fill="#374151">3층위 언어 이탈 검출 (uz 20/20)</text>
+              <text x="583" y="63" font-size="8.2" text-anchor="middle" fill="#374151">BigInt 금액(VND)·고유명사 검증</text>
+
+              <path d="M 583 72 L 583 98 L 390 98 L 390 76" fill="none" stroke="#6b7280" stroke-width="1.1" stroke-dasharray="3 2" marker-end="url(#arrL)"/>
+              <text x="486" y="93" font-size="8.2" text-anchor="middle" fill="#6b7280">오류 검출 시 즉시 폴백 대신 1회 재시도 (조용한 오염 방지)</text>
+            </svg>
+          </div>
+
+          <div class="d-sec">
+            <div class="d-sec-title">문제</div>
+            <ul class="d-list">
+              <li>짧고 구어적인 한국어 입력(예: <code>"장학금 됐다며? ㅊㅋㅊㅋ"</code>)을 <code>ko→uz</code>로 5회 테스트하자, 경량 모델(Flash-Lite)이 1/5에서 우즈베크어 대신 <strong>영어 문장</strong>을 출력하고 1/5에서 없는 단어를 지어냈습니다. 번역이 안 된 게 아니라 그럴듯한 오역이 나가 사용자가 결함을 눈치채지 못하는 점이 가장 위험했습니다.</li>
+              <li>베트남어 금액 표현(<code>triệu / nghìn / tỷ đồng</code>)이나 연락처·고유명사가 번역 과정에서 숫자가 틀어지거나 훼손될 위험이 있었고, 다국어 요청이 몰리면 LLM 과금 폭주나 핵심 검수(모더레이션) 작업이 밀릴 수 있었습니다.</li>
+            </ul>
+          </div>
+
+          <div class="d-sec">
+            <div class="d-sec-title">해결 과정과 판단</div>
+            <ul class="d-list">
+              <li><strong>출력 언어 이탈 검출(<code>output-language-guard.ts</code>)</strong>: 정상 번역을 버리는 오탐이 더 비싸다는 원칙을 세우고, ① 필수 문자체계(<code>ko·zh·mn·my</code>) 스크립트 검사 → ② 라틴 타깃(<code>en·vi·uz</code>) 비라틴 출력 차단 → ③ 라틴 간 감지의 3층위로 분리했습니다. 초기 <code>uz↔en</code> 오판율 75%를 감지 보강으로 고쳐 <strong>uz 재현 20/20 · 영어 오탐 0/20</strong>을 확인했고, 검출 시 1회 재시도 후 폴백하게 설계했습니다.</li>
+              <li><strong>금액·팩트 무결성 검증(<code>translation-money-integrity.ts</code>)</strong>: 베트남어 금액 단위를 <code>BigInt</code> 정수로 정규화해 금액 변조를 검사하고, <code>đồng nghiệp</code>(동료) 같은 동음이의어와 URL·코드블록은 예외 처리해 오탐을 막았습니다.</li>
+              <li><strong>Redis Lua 예산·킬스위치 통제(<code>gemini-budget.ts</code>)</strong>: <code>RESERVE_GEMINI_CALL</code> Lua 스크립트로 RPM(120)·일일 한도(10,000)·동시성(8)을 원자적으로 제한하고, 일반 번역이 일일 한도를 다 쓰지 못하게 <strong>중요 심사(모더레이션)용 30% 예약 풀</strong>과 <code>gemini:budget:disabled</code> 긴급 킬스위치, 실패 호출 미환불 원칙을 넣었습니다.</li>
+              <li><strong>비용·지연 분리</strong>: 글 작성 직후 BullMQ 비동기 사전번역과 Redis 90일 캐시·Single-flight 락을 적용해 피드 진입 시 실시간 LLM 호출을 0회로 낮추고, 자동 검수(<code>src/moderation/</code>)도 로컬 1차 필터 → 비동기 큐 → Dead Letter·복구 사이클로 분리했습니다.</li>
+            </ul>
+          </div>
+
+          <div class="cond-box">
+            <strong>검증 근거</strong> · <code>src/translation/</code>(140+ 파일) 및 <code>src/moderation/</code>(80+ 파일) 단위·계약 회귀 스펙(언어 이탈, 금액 무결성, 고유명사 정책, 예산 클럭·킬스위치, 백오프 재시도, Dead Letter 복구) 전량 Jest 통과
+          </div>
+
+          <div class="d-sec">
+            <div class="d-sec-title">결과</div>
+            <ul class="d-list">
+              <li>LLM이 엉뚱한 언어나 잘못된 금액을 내놓는 조용한 오염을 코드 계층에서 차단하고, 번역 트래픽이 몰려도 핵심 검수 쿼터(30%)와 과금 상한이 보장됩니다.</li>
+              <li>피드 조회 시 실시간 LLM 대기 없이 캐시된 번역을 즉시 반환하는 구조를 완성했습니다.</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- CASE 03 (NEW: AUTH/SECURITY LUA + RLS + 62-SCREEN APP BOUNDARY) -->
+        <article id="case-3" class="case-article">
+          <div class="case-kicker">문제해결 03 · 인증·보안 &amp; 모바일 앱 경계</div>
+          <h4 class="case-h4">Redis O(keyspace) 블로킹 제거, Refresh Family Lua 원자화 및 62화면 앱-서버 경계 검증</h4>
+
+          <div class="diagram-box">
+            <svg viewBox="0 0 700 124" width="100%" xmlns="http://www.w3.org/2000/svg">
+              <defs><marker id="arrA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#374151"/></marker></defs>
+              <rect x="6" y="10" width="154" height="50" rx="6" fill="#ffffff" stroke="#9ca3af"/>
+              <text x="83" y="30" font-size="9.4" font-weight="700" text-anchor="middle" fill="#111827">RN App (62화면 · 7언어)</text>
+              <text x="83" y="45" font-size="8.1" text-anchor="middle" fill="#6b7280">SecureStore · App Integrity</text>
+              <line x1="160" y1="35" x2="188" y2="35" stroke="#374151" stroke-width="1.2" marker-end="url(#arrA)"/>
+
+              <rect x="192" y="10" width="230" height="50" rx="6" fill="#eff6ff" stroke="#2563eb"/>
+              <text x="307" y="30" font-size="9.4" font-weight="800" text-anchor="middle" fill="#2563eb">Refresh Token Family (Redis Lua)</text>
+              <text x="307" y="45" font-size="8.1" text-anchor="middle" fill="#374151">rtIndex:{uid} Set · 쓰기 전 검증 · 5분 Replay Grace</text>
+              <line x1="422" y1="35" x2="450" y2="35" stroke="#374151" stroke-width="1.2" marker-end="url(#arrA)"/>
+
+              <rect x="454" y="10" width="238" height="50" rx="6" fill="#f9fafb" stroke="#374151"/>
+              <text x="573" y="30" font-size="9.4" font-weight="700" text-anchor="middle" fill="#111827">DB · 신원 보안 계층</text>
+              <text x="573" y="45" font-size="8.1" text-anchor="middle" fill="#6b7280">AsyncLocalStorage RLS · OCR 무평문 HMAC-SHA256</text>
+
+              <rect x="6" y="74" width="686" height="40" rx="6" fill="#f9fafb" stroke="#e5e7eb"/>
+              <text x="20" y="91" font-size="8.8" font-weight="700" fill="#111827">빌드 전 앱-서버 경계 자동 게이트 (665개 앱 테스트)</text>
+              <text x="20" y="105" font-size="8.2" fill="#4b5563">check:i18n (7개 언어 키 누락 차단) · auth-cold-start-socket · notification-recovery · account-flow-races · link-safety · check:release</text>
+            </svg>
+          </div>
+
+          <div class="d-sec">
+            <div class="d-sec-title">문제</div>
+            <ul class="d-list">
+              <li>기존 세션 회수 로직이 로그인·비밀번호 변경마다 <code>KEYS refresh:{uid}:*</code>를 호출해, 키가 늘어나면 전체 Redis 클라이언트를 <code>O(keyspace)</code>로 멈추게 하는 구조적 결함이 있었습니다.</li>
+              <li>Redis Lua 스크립트는 중간 실패 시 자동 롤백이 되지 않아, 손상된 JSON이나 비정상 타임스탬프가 들어오면 세션 상태가 반쪽만 갱신될 위험이 있었습니다.</li>
+              <li>모바일 앱(62개 화면 · 7개 언어)에서는 콜드 스타트 직후 소켓 인증 경합, 푸시 알림 딥링크 복구 실패, 특정 언어(미얀마어·우즈베크어 등) 번역 키 누락이 앱-서버 경계에서 반복적으로 발생했습니다.</li>
+            </ul>
+          </div>
+
+          <div class="d-sec">
+            <div class="d-sec-title">해결 과정과 판단</div>
+            <ul class="d-list">
+              <li><strong>Redis <code>KEYS</code> 제거 &amp; Refresh Family 원자화(<code>refresh-family.ts</code>)</strong>: 사용자별 활성 토큰 Set <code>rtIndex:{uid}</code>로 전환해 전체 키 스캔을 없애고, 기존 레코드 이전용 <code>backfill-refresh-index.ts</code>를 함께 작성했습니다. Lua 내부에서는 첫 쓰기 전에 모든 키 타입·JSON·<code>validEpoch</code>를 검증하고, <code>DEL</code> 전에 terminal state를 먼저 기록하며, 모바일 네트워크 재전송을 고려해 5분 replay grace와 탈취 시 패밀리 전체 회수·비밀번호 변경 시 전 기기 푸시 토큰 회수를 묶었습니다.</li>
+              <li><strong>데이터·신원 보호</strong>: 요청 컨텍스트를 <code>AsyncLocalStorage</code>로 묶어 PostgreSQL RLS를 강제하고, 유학생 신분증 인증은 Cloud Vision OCR과 Gemini Liveness를 병렬 검증한 뒤 원본 이미지를 저장하지 않고 <code>HMAC-SHA256</code> 해시만 보관하도록 설계했습니다.</li>
+              <li><strong>앱-서버 경계 품질 게이트</strong>: React Native 0.86 / Expo SDK 57 단일 코드베이스(62개 화면)에 <code>check:i18n</code>, <code>check:release</code>, <code>auth-cold-start-socket</code>, <code>notification-recovery</code>, <code>account-flow-races</code>, <code>link-safety</code>, <code>app-attest</code> 등 665개 자동화 테스트를 묶어 배포 전 회귀를 걸러냈습니다.</li>
+            </ul>
+          </div>
+
+          <div class="cond-box">
+            <strong>검증 환경</strong> · 백엔드 인증·보안 Jest 스펙(<code>refresh-observation</code>, <code>refresh-recovery</code>, <code>session-evict-on-password-change</code>, <code>revoke-all-push-devices</code>) + Android/iOS 앱 <strong>665개 자동화 테스트</strong> 및 <code>check:i18n</code> · <code>check:release</code> 통과
+          </div>
+
+          <div class="d-sec">
+            <div class="d-sec-title">결과</div>
+            <ul class="d-list">
+              <li>세션 회수 시 Redis 전체 블로킹 요인을 제거하고, 동시 리프레시·재전송·토큰 탈취 시나리오를 원자적으로 처리하는 인증 구조를 확보했습니다.</li>
+              <li>7개 언어 번역 키 누락이나 콜드 스타트·푸시 딥링크 깨짐이 수동 QA에 의존하지 않고 빌드 전 자동 게이트에서 차단됩니다.</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- CASE 04 (LOAD TEST & BACKUP RESTORE) -->
+        <article id="case-4" class="case-article">
+          <div class="case-kicker">문제해결 04 · 부하 실측 &amp; 백업 복구</div>
           <h4 class="case-h4">출시 전 10만 건 로컬 실측으로 병목 확인 및 백업 복구 리허설</h4>
 
           <div class="diagram-box">
@@ -1008,25 +1219,14 @@
         </div>
         <div class="diagram-box">
           <svg viewBox="0 0 740 246" width="100%" xmlns="http://www.w3.org/2000/svg">
-            <!-- Root Node -->
             <rect x="230" y="6" width="280" height="36" rx="6" fill="#111827"/>
             <text x="370" y="28" font-size="11.5" font-weight="700" text-anchor="middle" fill="#ffffff">MoodWall · 학부 연구생 4인 팀 (60커밋)</text>
-
-            <!-- Level 1 Tree Connectors -->
             <path d="M 370 42 L 370 58 M 242 58 L 608 58 M 242 58 L 242 74 M 608 58 L 608 74" fill="none" stroke="#9ca3af" stroke-width="1.3"/>
-
-            <!-- Level 1 Left: Me -->
             <rect x="114" y="74" width="256" height="34" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
             <text x="242" y="95" font-size="11" font-weight="800" text-anchor="middle" fill="#2563eb">본인 담당 · 43커밋 (추가 코드 95%)</text>
-
-            <!-- Level 1 Right: Teammates -->
             <rect x="506" y="74" width="204" height="34" rx="6" fill="#f9fafb" stroke="#9ca3af" stroke-width="1.2"/>
             <text x="608" y="95" font-size="11" font-weight="700" text-anchor="middle" fill="#4b5563">팀원 분담 · 추가 코드 5%</text>
-
-            <!-- Level 2 Left Tree Connectors (4 leaves) -->
             <path d="M 242 108 L 242 126 M 62 126 L 422 126 M 62 126 L 62 142 M 182 126 L 182 142 M 302 126 L 302 142 M 422 126 L 422 142" fill="none" stroke="#2563eb" stroke-width="1.2"/>
-
-            <!-- Leaf 1: React 3앱 -->
             <rect x="6" y="142" width="112" height="94" rx="6" fill="#ffffff" stroke="#93c5fd" stroke-width="1.2"/>
             <text x="62" y="161" font-size="10" font-weight="800" text-anchor="middle" fill="#111827">React 3앱 핵심</text>
             <line x1="18" y1="169" x2="106" y2="169" stroke="#e5e7eb"/>
@@ -1034,8 +1234,6 @@
             <text x="62" y="199" font-size="8.7" text-anchor="middle" fill="#4b5563">전주대 날씨 하늘</text>
             <text x="62" y="213" font-size="8.7" text-anchor="middle" fill="#4b5563">컬러 QR · 재생엔진</text>
             <text x="62" y="227" font-size="8.7" text-anchor="middle" fill="#4b5563">Student · Operator</text>
-
-            <!-- Leaf 2: 백엔드·DB -->
             <rect x="126" y="142" width="112" height="94" rx="6" fill="#ffffff" stroke="#93c5fd" stroke-width="1.2"/>
             <text x="182" y="161" font-size="10" font-weight="800" text-anchor="middle" fill="#111827">백엔드 · DB 전체</text>
             <line x1="138" y1="169" x2="226" y2="169" stroke="#e5e7eb"/>
@@ -1043,8 +1241,6 @@
             <text x="182" y="199" font-size="8.7" text-anchor="middle" fill="#4b5563">Alembic · 부분 인덱스</text>
             <text x="182" y="213" font-size="8.7" text-anchor="middle" fill="#4b5563">Procrastinate 큐</text>
             <text x="182" y="227" font-size="8.7" text-anchor="middle" fill="#4b5563">SSE · ACK · 인증</text>
-
-            <!-- Leaf 3: 계약·CI -->
             <rect x="246" y="142" width="112" height="94" rx="6" fill="#ffffff" stroke="#93c5fd" stroke-width="1.2"/>
             <text x="302" y="161" font-size="10" font-weight="800" text-anchor="middle" fill="#111827">계약 · 테스트 CI</text>
             <line x1="258" y1="169" x2="346" y2="169" stroke="#e5e7eb"/>
@@ -1052,8 +1248,6 @@
             <text x="302" y="199" font-size="8.7" text-anchor="middle" fill="#4b5563">verify_contracts.py</text>
             <text x="302" y="213" font-size="8.7" text-anchor="middle" fill="#4b5563">48 pytest · 16 Vitest</text>
             <text x="302" y="227" font-size="8.7" text-anchor="middle" fill="#4b5563">GitHub Actions</text>
-
-            <!-- Leaf 4: 현장 배포 -->
             <rect x="366" y="142" width="112" height="94" rx="6" fill="#ffffff" stroke="#93c5fd" stroke-width="1.2"/>
             <text x="422" y="161" font-size="10" font-weight="800" text-anchor="middle" fill="#111827">LED 현장 운영</text>
             <line x1="378" y1="169" x2="466" y2="169" stroke="#e5e7eb"/>
@@ -1061,19 +1255,13 @@
             <text x="422" y="199" font-size="8.7" text-anchor="middle" fill="#4b5563">NovaStar TU15Pro</text>
             <text x="422" y="213" font-size="8.7" text-anchor="middle" fill="#4b5563">Tailscale Funnel</text>
             <text x="422" y="227" font-size="8.7" text-anchor="middle" fill="#4b5563">원클릭 실행기</text>
-
-            <!-- Level 2 Right Tree Connectors (2 leaves) -->
             <path d="M 608 108 L 608 126 M 548 126 L 668 126 M 548 126 L 548 142 M 668 126 L 668 142" fill="none" stroke="#9ca3af" stroke-width="1.2"/>
-
-            <!-- Leaf 5: 감정 AI 모델 -->
             <rect x="492" y="142" width="112" height="94" rx="6" fill="#f9fafb" stroke="#d1d5db" stroke-width="1.2"/>
             <text x="548" y="161" font-size="10" font-weight="700" text-anchor="middle" fill="#111827">감정 AI 모델</text>
             <line x1="504" y1="169" x2="592" y2="169" stroke="#e5e7eb"/>
             <text x="548" y="185" font-size="8.7" text-anchor="middle" fill="#6b7280">초기 SLM 학습</text>
             <text x="548" y="199" font-size="8.7" text-anchor="middle" fill="#6b7280">Claude Haiku 교체</text>
             <text x="548" y="213" font-size="8.7" text-anchor="middle" fill="#6b7280">감정 어휘 사전</text>
-
-            <!-- Leaf 6: 3D 연출 -->
             <rect x="612" y="142" width="112" height="94" rx="6" fill="#f9fafb" stroke="#d1d5db" stroke-width="1.2"/>
             <text x="668" y="161" font-size="10" font-weight="700" text-anchor="middle" fill="#111827">3D 연출 · 시안</text>
             <line x1="624" y1="169" x2="712" y2="169" stroke="#e5e7eb"/>
@@ -1091,8 +1279,8 @@
           <span>DB 성능 튜닝과 현장 운영 대응 2건</span>
         </div>
 
-        <article id="case-3" class="case-article">
-          <div class="case-kicker">문제해결 03 · SQL &amp; 인덱스 튜닝</div>
+        <article id="case-5" class="case-article">
+          <div class="case-kicker">문제해결 05 · SQL &amp; 인덱스 튜닝</div>
           <h4 class="case-h4">1만 건 기준 전광판 스냅샷 조회를 21.2ms에서 1.49ms로 단축</h4>
 
           <div class="diagram-box">
@@ -1164,8 +1352,8 @@
           </div>
         </article>
 
-        <article id="case-4" class="case-article">
-          <div class="case-kicker">문제해결 04 · 계약 CI &amp; 현장 운영</div>
+        <article id="case-6" class="case-article">
+          <div class="case-kicker">문제해결 06 · 계약 CI &amp; 현장 운영</div>
           <h4 class="case-h4">교내 저속망·LED 전광판 운영 대응 및 계약 경계 분리</h4>
 
           <div class="diagram-box">
@@ -1175,17 +1363,14 @@
               <text x="70" y="39" font-size="10" font-weight="700" text-anchor="middle" fill="#111827">학생 QR</text>
               <text x="70" y="55" font-size="8.6" text-anchor="middle" fill="#6b7280">/student 제출</text>
               <line x1="132" y1="45" x2="164" y2="45" stroke="#374151" stroke-width="1.2" marker-end="url(#arr4)"/>
-
               <rect x="168" y="16" width="150" height="58" rx="6" fill="#eff6ff" stroke="#2563eb"/>
               <text x="243" y="39" font-size="10" font-weight="700" text-anchor="middle" fill="#2563eb">FastAPI + OpenAPI</text>
               <text x="243" y="55" font-size="8.6" text-anchor="middle" fill="#374151">verify_contracts.py CI</text>
               <line x1="318" y1="45" x2="350" y2="45" stroke="#374151" stroke-width="1.2" marker-end="url(#arr4)"/>
-
               <rect x="354" y="16" width="144" height="58" rx="6" fill="#f9fafb" stroke="#374151"/>
               <text x="426" y="39" font-size="10" font-weight="700" text-anchor="middle" fill="#111827">PG 큐 · AI 워커</text>
               <text x="426" y="55" font-size="8.6" text-anchor="middle" fill="#6b7280">Procrastinate 비동기</text>
               <line x1="498" y1="45" x2="530" y2="45" stroke="#374151" stroke-width="1.2" marker-end="url(#arr4)"/>
-
               <rect x="534" y="16" width="138" height="58" rx="6" fill="#ffffff" stroke="#374151"/>
               <text x="603" y="39" font-size="10" font-weight="700" text-anchor="middle" fill="#111827">LED (/display)</text>
               <text x="603" y="55" font-size="8.6" text-anchor="middle" fill="#6b7280">ACK 캐시 · 오류 비노출</text>
@@ -1283,11 +1468,17 @@
 
     function syncFromHash() {
       const h = (window.location.hash || '').replace(/^#/, '');
-      if (h === 'fellomo') showView('fellomo', null, false);
-      else if (h === 'moodwall') showView('moodwall', null, false);
-      else if (h === 'case-1' || h === 'case-2') showView('fellomo', h, false);
-      else if (h === 'case-3' || h === 'case-4') showView('moodwall', h, false);
-      else showView('home', null, false);
+      if (h === 'fellomo' || h === 'fellomo-arch' || h === 'fellomo-screens') {
+        showView('fellomo', h === 'fellomo' ? null : h, false);
+      } else if (h === 'moodwall') {
+        showView('moodwall', null, false);
+      } else if (h === 'case-1' || h === 'case-2' || h === 'case-3' || h === 'case-4') {
+        showView('fellomo', h, false);
+      } else if (h === 'case-5' || h === 'case-6') {
+        showView('moodwall', h, false);
+      } else {
+        showView('home', null, false);
+      }
     }
 
     function openLightbox(src, cap) {
