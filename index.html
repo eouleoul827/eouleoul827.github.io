@@ -273,6 +273,48 @@
     .entry-ext { color: var(--muted); font-size: 13px; }
     .entry-ext:hover { color: var(--ink); text-decoration: underline; }
 
+    /* Subtle single-line link strip on Home to Workflow view */
+    .workflow-strip {
+      margin-top: 26px;
+      padding: 15px 16px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--soft);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      width: 100%;
+      text-align: left;
+      transition: border-color 0.14s ease, background 0.14s ease;
+    }
+
+    .workflow-strip:hover {
+      border-color: var(--line-dark);
+      background: #f3f4f6;
+    }
+
+    .workflow-strip-title {
+      font-size: 14.2px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 2px;
+    }
+
+    .workflow-strip-sub {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .workflow-strip-go {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--accent);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
     .thumb-pair {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -686,6 +728,7 @@
         <button type="button" id="nav-home" class="active" onclick="navigate('home')">개요</button>
         <button type="button" id="nav-fellomo" onclick="navigate('fellomo')">Fellomo</button>
         <button type="button" id="nav-moodwall" onclick="navigate('moodwall')">MoodWall</button>
+        <button type="button" id="nav-workflow" onclick="navigate('workflow')">개발 방식</button>
         <a href="https://github.com/eouleoul827" target="_blank" rel="noopener">GitHub ↗</a>
       </nav>
     </div>
@@ -787,6 +830,14 @@
             </div>
           </article>
         </div>
+
+        <button type="button" class="workflow-strip" onclick="navigate('workflow')">
+          <div>
+            <div class="workflow-strip-title">개발 · AI 도구 활용 방식 (앞단 가드 · 뒷단 검증)</div>
+            <div class="workflow-strip-sub">AI 제안만 믿고 일을 두 번 한 시행착오 이후, Claude Code·Codex를 훅·격리 worktree·검증 게이트 안에서 쓰는 기준을 정리했습니다.</div>
+          </div>
+          <span class="workflow-strip-go">자세히 보기 →</span>
+        </button>
       </section>
     </div>
   </main>
@@ -839,8 +890,8 @@
             단순 직역을 넘어 구어체·언어유희·한국 특유 표현(전세, 초성 추임새, 날짜 표기)까지 의미가 뒤틀리지 않는지 직접 대조하며 번역 품질을 다듬었습니다. 또한 익명 커뮤니티 특성상 경계심이 생기면 진솔한 고민을 꺼내기 어렵기 때문에, <strong>"나와 같은 처지의 인증된 재학생·유학생"</strong>이라는 믿음의 장치를 두어 동질감과 심리적 편안함을 주고자 인증 절차를 까다롭게 고민했습니다.
           </li>
           <li>
-            <strong>다 만들어 둔 신분증 OCR·휴대폰 본인인증을 현장의 목소리를 듣고 과감히 바꿨다</strong>
-            초기에는 외국인등록증·주민등록증 카메라 OCR 인식과 휴대폰 본인인증까지 실제로 인증사 연동·구현·실측을 마쳤습니다. 하지만 완성 후 학교 <strong>국제교류과 담당자</strong>와 이야기해 보니, <strong>외국인등록증은 입국 후 2달 뒤에야 나오고 한국 본인 명의 휴대폰이 없는 유학생도 있으며</strong>, 주민등록증은 뒷자리를 가려도 수집 자체가 법적으로 불가하다는 점을 확인했습니다. 여기에 신분증과 재학증명서를 이중으로 받으면 가입 이탈률만 높아진다고 판단해, 구현해 둔 신분증·휴대폰 인증 경로와 테이블을 과감히 삭제(<code>bf236eb</code>, <code>phase266</code>)하고 <strong>이메일 + 재학증명서 기반 학교 인증</strong>으로 전환했습니다.
+            <strong>AI 제안만 믿고 현장·법령 확인을 뒤로 미뤄 일을 두 번 한 시행착오</strong>
+            초기에는 AI가 제안한 흐름을 그대로 믿고 외국인등록증·주민등록증 카메라 OCR 인식과 휴대폰 본인인증까지 인증사 연동·구현·실측을 마쳤습니다. 하지만 다 만든 뒤에야 학교 <strong>국제교류과 담당자</strong>와 법령을 확인하면서, <strong>외국인등록증은 입국 후 2달 뒤에야 발급되고 한국 본인 명의 휴대폰이 없는 유학생도 있으며</strong>, 주민등록증은 뒷자리를 가려도 수집 자체가 법적으로 불가하다는 점을 알게 됐습니다. 신분증과 재학증명서를 이중으로 받으면 가입 이탈률만 높아진다고 판단해 구현해 둔 경로·테이블을 과감히 삭제(<code>bf236eb</code>, <code>phase266</code>)하고 <strong>이메일 + 재학증명서 기반 학교 인증</strong>으로 전환했습니다. 원래는 코드를 짜기 전에 국제교류과와 법적 제약부터 확인했어야 했는데, 기획 단계의 꼼꼼함이 부족해 일을 두 번 겪으며 <strong>“현장 확인과 정책 판단은 절대 AI에 넘기지 않는다”</strong>는 기준이 생겼습니다.
           </li>
           <li>
             <strong>2027년 2월 배포 후 실제 유학생들이 많이 들어와 편하게 쓰는 공간이 되는 것이 목표다</strong>
@@ -1536,7 +1587,168 @@
 
       <div class="detail-switch">
         <button type="button" class="switch-link" onclick="navigate('fellomo')">← 이전 프로젝트: Fellomo</button>
-        <button type="button" class="back-btn" onclick="navigate('home')">프로젝트 목록으로</button>
+        <button type="button" class="switch-link" onclick="navigate('workflow')">개발 · AI 활용 방식 보기 →</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- ==================== VIEW 4: ENGINEERING & AI WORKFLOW ==================== -->
+  <main id="view-workflow" class="view">
+    <div class="wrap">
+      <div class="detail-back-bar">
+        <button type="button" class="back-btn" onclick="navigate('home')">← 프로젝트 목록으로</button>
+        <span style="color:var(--muted);">개발 · AI 활용 방식</span>
+      </div>
+
+      <h1 class="detail-title">개발 · AI 도구 활용 방식</h1>
+      <div class="detail-subtitle">앞단 설계 · 자동 가드레일(Hook) · 뒷단 검증 게이트 &amp; 시행착오 회고</div>
+      <p class="detail-intro">
+        2026년 8월부터 <strong>Claude Code</strong>(코드 구현·테스트)와 <strong>Codex</strong>(화면 색상·글꼴·배치 다듬기)를 적극 활용해 개발 속도를 높였습니다.
+        다만 도구에 그대로 맡겼다가 기획 재작업·인코딩 손실·오보고 같은 사고를 직접 겪은 뒤부터는, 코드 작성 자체보다 <strong>앞단(현장 확인·규칙·계약)과 뒷단(자동 훅·검증 게이트·실측)을 통제하는 구조</strong>를 먼저 만드는 쪽으로 작업 방식을 바꿨습니다.
+      </p>
+
+      <!-- Workflow Pipeline Diagram -->
+      <section class="sub-block">
+        <div class="sub-block-head">
+          <h3>실제 작업 파이프라인 (앞단 통제 → 도구 실행 → 뒷단 검증)</h3>
+          <span>C:/dev 워크스페이스 규칙 · 훅 · 통합 게이트 기준</span>
+        </div>
+        <div class="diagram-box">
+          <svg viewBox="0 0 740 162" width="100%" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="wf" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#374151"/>
+              </marker>
+            </defs>
+
+            <!-- Step 1 -->
+            <rect x="8" y="14" width="166" height="92" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.3"/>
+            <text x="91" y="34" font-size="9.6" font-weight="800" text-anchor="middle" fill="#2563eb">1. 앞단 설계 · 규칙</text>
+            <text x="91" y="51" font-size="8.2" text-anchor="middle" fill="#111827">현장·법령 확인 선행</text>
+            <text x="91" y="65" font-size="8.1" text-anchor="middle" fill="#4b5563">CLAUDE.md · AGENTS.md</text>
+            <text x="91" y="79" font-size="8.1" text-anchor="middle" fill="#4b5563">격리 worktree · OpenAPI 계약</text>
+            <text x="91" y="93" font-size="7.9" text-anchor="middle" fill="#6b7280">통합 브랜치 직접 수정 금지</text>
+
+            <line x1="174" y1="60" x2="196" y2="60" stroke="#374151" stroke-width="1.2" marker-end="url(#wf)"/>
+
+            <!-- Step 2 -->
+            <rect x="200" y="14" width="152" height="92" rx="6" fill="#f9fafb" stroke="#9ca3af" stroke-width="1.2"/>
+            <text x="276" y="34" font-size="9.6" font-weight="800" text-anchor="middle" fill="#111827">2. AI 도구 분업</text>
+            <text x="276" y="53" font-size="8.2" text-anchor="middle" fill="#374151">Claude Code</text>
+            <text x="276" y="66" font-size="7.9" text-anchor="middle" fill="#6b7280">백엔드·앱 로직·테스트 구현</text>
+            <text x="276" y="83" font-size="8.2" text-anchor="middle" fill="#374151">Codex</text>
+            <text x="276" y="96" font-size="7.9" text-anchor="middle" fill="#6b7280">화면 색상·글꼴·배치 다듬기</text>
+
+            <line x1="352" y1="60" x2="374" y2="60" stroke="#374151" stroke-width="1.2" marker-end="url(#wf)"/>
+
+            <!-- Step 3 -->
+            <rect x="378" y="14" width="166" height="92" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.3"/>
+            <text x="461" y="34" font-size="9.6" font-weight="800" text-anchor="middle" fill="#2563eb">3. 실행 시점 훅 (4종)</text>
+            <text x="461" y="51" font-size="8.1" text-anchor="middle" fill="#111827">PreToolUse: CP949·AWS 차단</text>
+            <text x="461" y="65" font-size="8.1" text-anchor="middle" fill="#4b5563">junction 링크 원본 삭제 방지</text>
+            <text x="461" y="79" font-size="8.1" text-anchor="middle" fill="#4b5563">PostToolUse: 7언어 계약 검사</text>
+            <text x="461" y="93" font-size="8.1" text-anchor="middle" fill="#4b5563">Stop: tsc --noEmit 통과 강제</text>
+
+            <line x1="544" y1="60" x2="566" y2="60" stroke="#374151" stroke-width="1.2" marker-end="url(#wf)"/>
+
+            <!-- Step 4 -->
+            <rect x="570" y="14" width="162" height="92" rx="6" fill="#ffffff" stroke="#374151" stroke-width="1.3"/>
+            <text x="651" y="34" font-size="9.6" font-weight="800" text-anchor="middle" fill="#111827">4. 뒷단 관문 · 실측</text>
+            <text x="651" y="51" font-size="8.1" text-anchor="middle" fill="#374151">gate.cjs (diff·any·enum)</text>
+            <text x="651" y="65" font-size="8.1" text-anchor="middle" fill="#4b5563">egress 차단(외부망·AWS 격리)</text>
+            <text x="651" y="79" font-size="8.1" text-anchor="middle" fill="#4b5563">534 Jest · 665 앱 · 48 pytest</text>
+            <text x="651" y="93" font-size="8.1" text-anchor="middle" fill="#4b5563">10만 건 실측 · 6스키마 복원</text>
+
+            <!-- Bottom feedback bar -->
+            <rect x="8" y="118" width="724" height="32" rx="5" fill="#f9fafb" stroke="#e5e7eb"/>
+            <text x="370" y="138" font-size="8.4" font-weight="600" text-anchor="middle" fill="#374151">사고·버그 발생 시: 재현 → 원인 특정 → 수정 → 회귀 테스트 또는 훅에 영구 고정 (확인 등급 CONFIRMED / SUSPECTED / UNVERIFIED 분리)</text>
+          </svg>
+        </div>
+        <p class="diagram-note">실제 프로젝트 워크스페이스의 <code>CLAUDE.md</code>, <code>AGENTS.md</code>, <code>.claude/hooks/</code>(단위 테스트 포함), <code>backend/scripts/gate.cjs</code> 구성을 그대로 정리한 흐름입니다.</p>
+      </section>
+
+      <!-- Block 1: Mistakes that shaped the rules -->
+      <section class="sub-block">
+        <div class="sub-block-head">
+          <h3>1. 시행착오에서 직접 만든 기준</h3>
+          <span>AI를 그대로 믿었다가 겪은 실제 사고 3건</span>
+        </div>
+        <ul class="intent-list">
+          <li>
+            <strong>기획 단계에서 AI 말만 믿고 일을 두 번 한 경험 (Fellomo 인증 피벗)</strong>
+            익명 커뮤니티 신뢰를 높이려 AI가 제안한 외국인등록증·주민등록증 OCR과 휴대폰 본인인증 흐름을 그대로 구현·실측까지 끝냈습니다. 하지만 뒤늦게 학교 국제교류과와 법령을 확인하며 <strong>외국인등록증 2달 발급 지연 · 한국 휴대폰 미개통 · 주민등록증 수집 불가 · 이중 인증 이탈률</strong>을 알게 돼 결국 코드를 폐기(<code>bf236eb</code>, <code>phase266</code>)하고 재학증명서 인증으로 다시 만들었습니다. 기획 단계의 꼼꼼함과 현장 확인은 AI가 대신해 주지 않는다는 점을 뼈저리게 배웠고, 이후 기능을 구현하기 전에 현장·법적 제약부터 확인하는 순서로 고쳤습니다.
+          </li>
+          <li>
+            <strong>PowerShell 인코딩 손실(CP949)과 junction 링크 원본 삭제 위험 → 훅으로 원천 차단</strong>
+            개발 도중 PowerShell로 소스 파일을 다루다 한글 UTF-8이 CP949로 깨지는 손실 사고를 겪었고, <code>node_modules</code>를 junction 링크로 공유하는 격리 worktree에서 <code>npm ci</code>나 <code>git worktree remove</code>를 치면 원본 폴더까지 지워지는 위험도 확인했습니다. 말로만 주의하는 대신 Claude Code <code>PreToolUse</code> 훅(<code>ps-content-guard.mjs</code>, <code>bash-guards.mjs</code>)으로 해당 명령 형태와 프로덕션 AWS CLI 직접 호출을 도구 실행 직전에 막고, 각 훅 자체에도 단위 테스트(<code>*.test.mjs</code>)를 붙였습니다.
+          </li>
+          <li>
+            <strong>에이전트가 주석만 보고 “안전”이라 오보고한 사례 → 확인 등급 분리 규칙</strong>
+            보안 점검 중 서브에이전트가 주석만 읽고 안전하다고 보고한 항목이 실제로는 무력화된 가드였던 일이 있었습니다. 그 뒤부터 <code>CLAUDE.md</code>에 도구 실행 결과로 직접 확인한 것(<code>CONFIRMED</code>), 코드만 읽고 추론한 것(<code>SUSPECTED</code>), 전달받은 내용(<code>UNVERIFIED</code>)을 섞지 않고, <strong>한 일(tsc·단위테스트·실DB·배포 여부)과 안 한 일을 반드시 나눠 적는 규칙</strong>을 고정했습니다.
+          </li>
+        </ul>
+      </section>
+
+      <!-- Block 2: Front-end guardrails & Back-end gates -->
+      <section class="sub-block">
+        <div class="sub-block-head">
+          <h3>2. 앞단 가드레일과 뒷단 검증 게이트</h3>
+          <span>코드 생성보다 경계·검증·비용 통제에 집중한 영역</span>
+        </div>
+        <table class="plain-table">
+          <thead>
+            <tr>
+              <th style="width:136px;">단계</th>
+              <th style="width:186px;">실제 적용 장치</th>
+              <th>무엇을 막고 검증하는가</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>브랜치 · 작업 격리</b></td>
+              <td><code>AGENTS.md</code><br/><code>release/2026-11-17</code></td>
+              <td>통합 브랜치 직접 수정 금지. 주제별 <code>fix/&lt;주제&gt;-&lt;날짜&gt;</code> 격리 worktree에서 작업하고, 앱·서버 3저장소 동기화 및 검증 통과 후에만 <code>--no-ff</code>로 통합합니다.</td>
+            </tr>
+            <tr>
+              <td><b>편집 · 종료 훅</b></td>
+              <td><code>post-edit-guards.mjs</code><br/><code>stop-tsc-gate.mjs</code></td>
+              <td>파일 저장 직후 미지원 문자 유입과 7개 언어 로케일 계약(<code>check-locale-contract.cjs</code>) 깨짐을 차단하고, 턴 종료 직전 수정 저장소에 <code>tsc --noEmit --incremental</code>을 자동 실행(세션 락·여유 메모리 확인 포함)합니다.</td>
+            </tr>
+            <tr>
+              <td><b>통합 검증 관문</b></td>
+              <td><code>scripts/gate.cjs</code><br/><code>gate-egress-guard.cjs</code></td>
+              <td>기준 커밋 대비 추가 줄의 새 <code>any</code>·주석·큰 파일 상한·enum drift를 검사하고, 테스트 실행 중 외부 네트워크(<code>net</code>·<code>dns</code>·<code>tcp_wrap</code>)나 AWS로 요청이 새지 않도록 런타임 egress 차단을 건 상태에서 Jest·node 테스트를 돌립니다.</td>
+            </tr>
+            <tr>
+              <td><b>계약 · 테스트 CI</b></td>
+              <td><code>verify_contracts.py</code><br/>자동화 테스트 스위트</td>
+              <td>MoodWall 4인 팀에서 감정 모델이 2번 교체되는 동안 OpenAPI·JSON Schema 계약 CI로 경계를 고정했고, Fellomo 백엔드 534 Jest·앱 665 테스트·MoodWall 48 pytest·16 Vitest로 회귀를 확인합니다.</td>
+            </tr>
+            <tr>
+              <td><b>사전 실측 · 입구 통제</b></td>
+              <td>10만 건 용량 실험<br/><code>RESERVE_GEMINI_CALL</code></td>
+              <td>실측 없이 Kafka·샤딩을 붙이지 않고 로컬 10만 건 19개 시나리오와 6스키마 복원(<code>verify-db-v3.cjs</code>)으로 병목을 먼저 확인했습니다. LLM은 비용 0원 로컬 사전과 Redis Lua(RPM·일일 한도·심사 30% 예약 풀·킬스위치)로 입구에서 통제합니다.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- Block 3: Debugging / RCA habit -->
+      <section class="sub-block">
+        <div class="sub-block-head">
+          <h3>3. 버그를 잡는 순서 (추측 대신 재현과 고정)</h3>
+          <span>증상 → 재현 → 원인 특정 → 수정 → 회귀 테스트</span>
+        </div>
+        <ul class="d-list">
+          <li><strong>감으로 고치지 않고 먼저 재현합니다</strong>: 채팅 서버 2대 재연결 시 <code>ioredis</code>의 <code>INFO</code> ready-check 충돌, 우즈베크어 <code>ko→uz</code> 영어 이탈(75% 오판), ViPlex 구형 Chromium 80 <code>aspect-ratio</code> 무한 리사이즈, 2046×768 LED 1초 시계 리렌더링 끊김 모두 로컬·실기에서 증상을 먼저 재현한 뒤 원인을 좁혔습니다.</li>
+          <li><strong>수치와 함께 조건·한계를 남깁니다</strong>: MoodWall 1만 건 조회(<code>21.215ms → 1.494ms</code>)는 깊은 <code>OFFSET</code>이 여전히 <code>O(n)</code>이라는 한계를 팀 문서에 남겼고, Fellomo 커버링 인덱스(<code>592.7 → 162.6ms</code>)도 운영 RLS 쓰기 비용 확인 전까지 바로 반영하지 않고 후보로 보류했습니다.</li>
+          <li><strong>한 번 고친 버그는 회귀 테스트나 훅으로 닫습니다</strong>: 7개 언어 번역 누락(<code>check:i18n</code>), 콜드스타트 소켓 경합, 6개 스키마 복원 오류(<code>verify-db-v3.cjs</code>)처럼 같은 결함이 다시 들어오지 않도록 자동 검사에 편입했습니다.</li>
+        </ul>
+      </section>
+
+      <div class="detail-switch">
+        <button type="button" class="switch-link" onclick="navigate('fellomo')">← Fellomo 상세 보기</button>
+        <button type="button" class="switch-link" onclick="navigate('moodwall')">MoodWall 상세 보기 →</button>
       </div>
     </div>
   </main>
@@ -1561,7 +1773,7 @@
   <div id="toast" class="toast">이메일 주소를 복사했습니다.</div>
 
   <script>
-    const VIEWS = ['home', 'fellomo', 'moodwall'];
+    const VIEWS = ['home', 'fellomo', 'moodwall', 'workflow'];
 
     function showView(viewName, scrollTargetId, pushHash) {
       const target = VIEWS.includes(viewName) ? viewName : 'home';
@@ -1601,6 +1813,8 @@
         showView('fellomo', h, false);
       } else if (h === 'case-5' || h === 'case-6') {
         showView('moodwall', h, false);
+      } else if (h === 'workflow') {
+        showView('workflow', null, false);
       } else {
         showView('home', null, false);
       }
