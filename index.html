@@ -503,11 +503,16 @@
       line-height: 1.68;
     }
 
-    .intent-list li strong {
+    .intent-list li > strong:first-child {
       color: var(--ink);
       font-weight: 700;
       display: block;
       margin-bottom: 2px;
+    }
+
+    .intent-list li strong {
+      color: var(--ink);
+      font-weight: 700;
     }
 
     .intent-lead {
