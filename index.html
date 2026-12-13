@@ -1270,24 +1270,26 @@
       <section id="moodwall-why" class="sub-block" style="scroll-margin-top:68px;">
         <div class="sub-block-head">
           <h3>왜 만들었고, 어떤 생각으로 설계했는지</h3>
-          <span>기획 의도 · 현장 운영 및 협업 판단</span>
+          <span>기획 의도 · 4인 팀 협업 · LED 현장 경험</span>
         </div>
         <p class="intent-lead">
-          전주대학교 도서관 로비의 대형 LED 전광판(2046×768)이 일방적인 공지판으로만 쓰이는 점이 아쉬웠습니다.
-          지나가던 학생이 QR 하나로 지금 기분이나 응원의 한 줄을 남기면, 그 감정이 구름과 실시간 캠퍼스 날씨로 공간 전체에 쌓이는 참여형 전광판을 만들고자 학부 연구생 4인 팀으로 진행했습니다.
+          기존 도서관 대형 전광판은 시험기간 24시간 운영 안내나 학교 홍보영상만 반복해서 띄우는 일방적인 공간이었습니다.
+          이 화면을 <strong>학생들과의 상호작용을 통해 함께 채워 나가는 참여형 공간</strong>으로 바꾸면 좋겠다고 생각해 학부 연구생 4인 팀으로 프로젝트를 시작했습니다.
         </p>
         <ul class="intent-list">
           <li>
-            <strong>공공장소 대형 화면에 에러창이나 부적절한 글이 뜨면 서비스가 끝난다</strong>
-            모든 입력은 비동기 AI 검수를 거치게 하고, 공개 송출 화면(<code>/display</code>)과 직원 진단·설정 화면(<code>/display/setup</code>)을 아예 분리해 교내 와이파이가 흔들려도 공개 화면엔 오류창이 절대 노출되지 않게 설계했습니다.
+            <strong>4학년 2명 · 1학년 2명 팀에서 빈틈을 메우며 호흡을 맞췄다</strong>
+            원래는 1학년 2명이 프론트 배치·구성을, 다른 4학년 1명이 감정 AI 모델과 3D 제이제이를, 제가 백엔드·DB·서버·배포 전체를 맡았습니다.
+            진행하면서 프론트 디테일이 아쉽다고 느껴 1학년 팀원들이 잡은 기본 배치 위에 구름 크기·색 대비·날씨/시간대별 하늘 변화·제이제이 컬러 QR 같은 디테일을 함께 아이디어를 맞추며 직접 보완했습니다. 학교 전광판인 만큼 마스코트 제이제이(JJ)를 활용해 친근하고 귀여운 톤으로 방향을 맞췄습니다.
           </li>
           <li>
-            <strong>실제로 이걸 켜고 끄는 사람은 개발자가 아니다</strong>
-            도서관 노트북 1대 환경에서 담당자가 매번 터미널을 열 수 없다고 봤습니다. 관리할 프로세스를 줄이려고 별도 Redis 없이 PostgreSQL 큐(<code>Procrastinate</code>)를 택했고, 비개발자도 쓸 수 있는 원클릭 실행기까지 마무리했습니다.
+            <strong>로컬 모니터와 실제 대형 LED(ViPlex) 현장은 완전히 달랐다</strong>
+            로컬에서 볼 땐 괜찮았지만 실제 2046×768 대형 전광판에 올려 보니 글씨 크기와 배경·구름 대비가 부족해 현장에서 다시 다듬어야 했습니다.
+            HDMI 연결이 안 돼 <strong>NovaStar TU15Pro(ViPlex Express 웹 위젯 · 구형 Chromium 80~86)</strong> 방식으로 띄우면서 구형 브라우저 호환성·QR 무한 리사이즈·1초 시계 리렌더링으로 인한 구름 끊김(렉)까지 직접 원인을 찾아 고쳤습니다.
           </li>
           <li>
-            <strong>팀원이 AI 모델과 3D 연출을 마음껏 바꿀 수 있게 경계를 먼저 고정한다</strong>
-            협업 중 감정 모델이 SLM → Gemini → Claude Haiku로 두 번 바뀌고 3D 배경도 병렬로 추가됐습니다. 서로 작업이 깨지지 않도록 OpenAPI·JSON Schema 계약 CI를 중심에 두어 통합 충돌을 막았습니다.
+            <strong>공공장소 화면 안정성과 비개발자 운영을 최우선으로 잡았다</strong>
+            대형 공개 화면에 오류창이 뜨지 않도록 송출(<code>/display</code>)과 직원 설정(<code>/display/setup</code>)을 분리했고, 도서관 담당자도 쉽게 켜고 끌 수 있게 PostgreSQL 큐(<code>Procrastinate</code>)와 원클릭 실행기·서버 전용 모드(<code>-LaptopDisplay Off</code>)까지 마무리했습니다.
           </li>
         </ul>
       </section>
@@ -1313,62 +1315,86 @@
       <section id="moodwall-roles" class="sub-block" style="scroll-margin-top:68px;">
         <div class="sub-block-head">
           <h3>4인 팀 역할 분담 구조</h3>
-          <span>Git 전체 브랜치 비머지 60커밋 기준</span>
+          <span>4학년 2명 · 1학년 2명 · Git 비머지 60커밋 기준</span>
         </div>
         <div class="diagram-box">
-          <svg viewBox="0 0 740 246" width="100%" xmlns="http://www.w3.org/2000/svg">
-            <rect x="230" y="6" width="280" height="36" rx="6" fill="#111827"/>
-            <text x="370" y="28" font-size="11.5" font-weight="700" text-anchor="middle" fill="#ffffff">MoodWall · 학부 연구생 4인 팀 (60커밋)</text>
-            <path d="M 370 42 L 370 58 M 242 58 L 608 58 M 242 58 L 242 74 M 608 58 L 608 74" fill="none" stroke="#9ca3af" stroke-width="1.3"/>
-            <rect x="114" y="74" width="256" height="34" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
-            <text x="242" y="95" font-size="11" font-weight="800" text-anchor="middle" fill="#2563eb">본인 담당 · 43커밋 (추가 코드 95%)</text>
-            <rect x="506" y="74" width="204" height="34" rx="6" fill="#f9fafb" stroke="#9ca3af" stroke-width="1.2"/>
-            <text x="608" y="95" font-size="11" font-weight="700" text-anchor="middle" fill="#4b5563">팀원 분담 · 추가 코드 5%</text>
-            <path d="M 242 108 L 242 126 M 62 126 L 422 126 M 62 126 L 62 142 M 182 126 L 182 142 M 302 126 L 302 142 M 422 126 L 422 142" fill="none" stroke="#2563eb" stroke-width="1.2"/>
-            <rect x="6" y="142" width="112" height="94" rx="6" fill="#ffffff" stroke="#93c5fd" stroke-width="1.2"/>
-            <text x="62" y="161" font-size="10" font-weight="800" text-anchor="middle" fill="#111827">React 3앱 핵심</text>
-            <line x1="18" y1="169" x2="106" y2="169" stroke="#e5e7eb"/>
-            <text x="62" y="185" font-size="8.7" text-anchor="middle" fill="#4b5563">구름 모션·레이아웃</text>
-            <text x="62" y="199" font-size="8.7" text-anchor="middle" fill="#4b5563">전주대 날씨 하늘</text>
-            <text x="62" y="213" font-size="8.7" text-anchor="middle" fill="#4b5563">컬러 QR · 재생엔진</text>
-            <text x="62" y="227" font-size="8.7" text-anchor="middle" fill="#4b5563">Student · Operator</text>
-            <rect x="126" y="142" width="112" height="94" rx="6" fill="#ffffff" stroke="#93c5fd" stroke-width="1.2"/>
-            <text x="182" y="161" font-size="10" font-weight="800" text-anchor="middle" fill="#111827">백엔드 · DB 전체</text>
-            <line x1="138" y1="169" x2="226" y2="169" stroke="#e5e7eb"/>
-            <text x="182" y="185" font-size="8.7" text-anchor="middle" fill="#4b5563">FastAPI · PG 17</text>
-            <text x="182" y="199" font-size="8.7" text-anchor="middle" fill="#4b5563">Alembic · 부분 인덱스</text>
-            <text x="182" y="213" font-size="8.7" text-anchor="middle" fill="#4b5563">Procrastinate 큐</text>
-            <text x="182" y="227" font-size="8.7" text-anchor="middle" fill="#4b5563">SSE · ACK · 인증</text>
-            <rect x="246" y="142" width="112" height="94" rx="6" fill="#ffffff" stroke="#93c5fd" stroke-width="1.2"/>
-            <text x="302" y="161" font-size="10" font-weight="800" text-anchor="middle" fill="#111827">계약 · 테스트 CI</text>
-            <line x1="258" y1="169" x2="346" y2="169" stroke="#e5e7eb"/>
-            <text x="302" y="185" font-size="8.7" text-anchor="middle" fill="#4b5563">OpenAPI 스키마</text>
-            <text x="302" y="199" font-size="8.7" text-anchor="middle" fill="#4b5563">verify_contracts.py</text>
-            <text x="302" y="213" font-size="8.7" text-anchor="middle" fill="#4b5563">48 pytest · 16 Vitest</text>
-            <text x="302" y="227" font-size="8.7" text-anchor="middle" fill="#4b5563">GitHub Actions</text>
-            <rect x="366" y="142" width="112" height="94" rx="6" fill="#ffffff" stroke="#93c5fd" stroke-width="1.2"/>
-            <text x="422" y="161" font-size="10" font-weight="800" text-anchor="middle" fill="#111827">LED 현장 운영</text>
-            <line x1="378" y1="169" x2="466" y2="169" stroke="#e5e7eb"/>
-            <text x="422" y="185" font-size="8.7" text-anchor="middle" fill="#4b5563">2046×768 LED 송출</text>
-            <text x="422" y="199" font-size="8.7" text-anchor="middle" fill="#4b5563">NovaStar TU15Pro</text>
-            <text x="422" y="213" font-size="8.7" text-anchor="middle" fill="#4b5563">Tailscale Funnel</text>
-            <text x="422" y="227" font-size="8.7" text-anchor="middle" fill="#4b5563">원클릭 실행기</text>
-            <path d="M 608 108 L 608 126 M 548 126 L 668 126 M 548 126 L 548 142 M 668 126 L 668 142" fill="none" stroke="#9ca3af" stroke-width="1.2"/>
-            <rect x="492" y="142" width="112" height="94" rx="6" fill="#f9fafb" stroke="#d1d5db" stroke-width="1.2"/>
-            <text x="548" y="161" font-size="10" font-weight="700" text-anchor="middle" fill="#111827">감정 AI 모델</text>
-            <line x1="504" y1="169" x2="592" y2="169" stroke="#e5e7eb"/>
-            <text x="548" y="185" font-size="8.7" text-anchor="middle" fill="#6b7280">초기 SLM 학습</text>
-            <text x="548" y="199" font-size="8.7" text-anchor="middle" fill="#6b7280">Claude Haiku 교체</text>
-            <text x="548" y="213" font-size="8.7" text-anchor="middle" fill="#6b7280">감정 어휘 사전</text>
-            <rect x="612" y="142" width="112" height="94" rx="6" fill="#f9fafb" stroke="#d1d5db" stroke-width="1.2"/>
-            <text x="668" y="161" font-size="10" font-weight="700" text-anchor="middle" fill="#111827">3D 연출 · 시안</text>
-            <line x1="624" y1="169" x2="712" y2="169" stroke="#e5e7eb"/>
-            <text x="668" y="185" font-size="8.7" text-anchor="middle" fill="#6b7280">3D 제이제이 배경</text>
-            <text x="668" y="199" font-size="8.7" text-anchor="middle" fill="#6b7280">점프 · 이스터에그</text>
-            <text x="668" y="213" font-size="8.7" text-anchor="middle" fill="#6b7280">초기 UI 시안</text>
+          <svg viewBox="0 0 740 248" width="100%" xmlns="http://www.w3.org/2000/svg">
+            <!-- Root -->
+            <rect x="206" y="6" width="328" height="34" rx="6" fill="#111827"/>
+            <text x="370" y="27" font-size="11.2" font-weight="700" text-anchor="middle" fill="#ffffff">MoodWall · 학부 연구생 4인 팀 (4학년 2 · 1학년 2)</text>
+
+            <!-- Level 1 connectors (3 branches) -->
+            <path d="M 370 40 L 370 56 M 242 56 L 672 56 M 242 56 L 242 72 M 548 56 L 548 72 M 672 56 L 672 72" fill="none" stroke="#9ca3af" stroke-width="1.3"/>
+
+            <!-- Level 1 Branch 1: Me -->
+            <rect x="114" y="72" width="256" height="34" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+            <text x="242" y="93" font-size="10.8" font-weight="800" text-anchor="middle" fill="#2563eb">본인 (4학년) · 43/60커밋 (코드 95%)</text>
+
+            <!-- Level 1 Branch 2: Senior teammate -->
+            <rect x="492" y="72" width="112" height="34" rx="6" fill="#f9fafb" stroke="#9ca3af" stroke-width="1.2"/>
+            <text x="548" y="93" font-size="10.2" font-weight="700" text-anchor="middle" fill="#4b5563">4학년 팀원 (1명)</text>
+
+            <!-- Level 1 Branch 3: Freshman teammates -->
+            <rect x="614" y="72" width="116" height="34" rx="6" fill="#f9fafb" stroke="#9ca3af" stroke-width="1.2"/>
+            <text x="672" y="93" font-size="10.2" font-weight="700" text-anchor="middle" fill="#4b5563">1학년 팀원 (2명)</text>
+
+            <!-- Level 2 Left connectors (4 leaves under Me) -->
+            <path d="M 242 106 L 242 124 M 62 124 L 422 124 M 62 124 L 62 140 M 182 124 L 182 140 M 302 124 L 302 140 M 422 124 L 422 140" fill="none" stroke="#2563eb" stroke-width="1.2"/>
+
+            <rect x="6" y="140" width="112" height="98" rx="6" fill="#ffffff" stroke="#93c5fd" stroke-width="1.2"/>
+            <text x="62" y="159" font-size="9.8" font-weight="800" text-anchor="middle" fill="#111827">백엔드 · DB 전체</text>
+            <line x1="18" y1="167" x2="106" y2="167" stroke="#e5e7eb"/>
+            <text x="62" y="183" font-size="8.6" text-anchor="middle" fill="#4b5563">FastAPI · PG 17</text>
+            <text x="62" y="197" font-size="8.6" text-anchor="middle" fill="#4b5563">Alembic · 부분 인덱스</text>
+            <text x="62" y="211" font-size="8.6" text-anchor="middle" fill="#4b5563">Procrastinate 큐</text>
+            <text x="62" y="225" font-size="8.6" text-anchor="middle" fill="#4b5563">SSE · ACK · 인증</text>
+
+            <rect x="126" y="140" width="112" height="98" rx="6" fill="#ffffff" stroke="#93c5fd" stroke-width="1.2"/>
+            <text x="182" y="159" font-size="9.8" font-weight="800" text-anchor="middle" fill="#111827">프론트 디테일·최적화</text>
+            <line x1="138" y1="167" x2="226" y2="167" stroke="#e5e7eb"/>
+            <text x="182" y="183" font-size="8.6" text-anchor="middle" fill="#4b5563">구름 크기·대비·끊김</text>
+            <text x="182" y="197" font-size="8.6" text-anchor="middle" fill="#4b5563">전주대 날씨·시간 하늘</text>
+            <text x="182" y="211" font-size="8.6" text-anchor="middle" fill="#4b5563">제이제이 컬러 QR</text>
+            <text x="182" y="225" font-size="8.6" text-anchor="middle" fill="#4b5563">3앱 통합 · 재생엔진</text>
+
+            <rect x="246" y="140" width="112" height="98" rx="6" fill="#ffffff" stroke="#93c5fd" stroke-width="1.2"/>
+            <text x="302" y="159" font-size="9.8" font-weight="800" text-anchor="middle" fill="#111827">계약 · 테스트 CI</text>
+            <line x1="258" y1="167" x2="346" y2="167" stroke="#e5e7eb"/>
+            <text x="302" y="183" font-size="8.6" text-anchor="middle" fill="#4b5563">OpenAPI 스키마</text>
+            <text x="302" y="197" font-size="8.6" text-anchor="middle" fill="#4b5563">verify_contracts.py</text>
+            <text x="302" y="211" font-size="8.6" text-anchor="middle" fill="#4b5563">48 pytest · 16 Vitest</text>
+            <text x="302" y="225" font-size="8.6" text-anchor="middle" fill="#4b5563">GitHub Actions</text>
+
+            <rect x="366" y="140" width="112" height="98" rx="6" fill="#ffffff" stroke="#93c5fd" stroke-width="1.2"/>
+            <text x="422" y="159" font-size="9.8" font-weight="800" text-anchor="middle" fill="#111827">ViPlex · LED 운영</text>
+            <line x1="378" y1="167" x2="466" y2="167" stroke="#e5e7eb"/>
+            <text x="422" y="183" font-size="8.6" text-anchor="middle" fill="#4b5563">NovaStar TU15Pro</text>
+            <text x="422" y="197" font-size="8.6" text-anchor="middle" fill="#4b5563">Chrome 80 호환</text>
+            <text x="422" y="211" font-size="8.6" text-anchor="middle" fill="#4b5563">Tailscale Funnel</text>
+            <text x="422" y="225" font-size="8.6" text-anchor="middle" fill="#4b5563">원클릭 실행기</text>
+
+            <!-- Level 2 Right connectors -->
+            <line x1="548" y1="106" x2="548" y2="140" stroke="#9ca3af" stroke-width="1.2"/>
+            <line x1="672" y1="106" x2="672" y2="140" stroke="#9ca3af" stroke-width="1.2"/>
+
+            <rect x="492" y="140" width="112" height="98" rx="6" fill="#f9fafb" stroke="#d1d5db" stroke-width="1.2"/>
+            <text x="548" y="159" font-size="9.8" font-weight="700" text-anchor="middle" fill="#111827">감정 모델 · 3D</text>
+            <line x1="504" y1="167" x2="592" y2="167" stroke="#e5e7eb"/>
+            <text x="548" y="183" font-size="8.6" text-anchor="middle" fill="#6b7280">초기 SLM · Claude</text>
+            <text x="548" y="197" font-size="8.6" text-anchor="middle" fill="#6b7280">감정 어휘 사전</text>
+            <text x="548" y="211" font-size="8.6" text-anchor="middle" fill="#6b7280">3D 제이제이 배경</text>
+            <text x="548" y="225" font-size="8.6" text-anchor="middle" fill="#6b7280">점프 · 이스터에그</text>
+
+            <rect x="614" y="140" width="116" height="98" rx="6" fill="#f9fafb" stroke="#d1d5db" stroke-width="1.2"/>
+            <text x="672" y="159" font-size="9.8" font-weight="700" text-anchor="middle" fill="#111827">프론트 기본 구성</text>
+            <line x1="626" y1="167" x2="718" y2="167" stroke="#e5e7eb"/>
+            <text x="672" y="183" font-size="8.6" text-anchor="middle" fill="#6b7280">초기 UI 시안</text>
+            <text x="672" y="197" font-size="8.6" text-anchor="middle" fill="#6b7280">화면 기본 배치</text>
+            <text x="672" y="211" font-size="8.6" text-anchor="middle" fill="#6b7280">디테일 아이디어</text>
+            <text x="672" y="225" font-size="8.6" text-anchor="middle" fill="#6b7280">함께 피드백</text>
           </svg>
         </div>
-        <p class="diagram-note">감정 AI 모델 교체(SLM → Gemini → Claude Haiku)와 3D 연출 작업이 병렬로 진행돼도 깨지지 않도록 OpenAPI·JSON Schema 계약을 경계로 묶었습니다.</p>
+        <p class="diagram-note">1학년 팀원들이 잡은 기본 배치 위에 프론트 디테일·LED 현장 최적화를 보완하고, 감정 모델 교체(SLM → Gemini → Claude Haiku)에도 깨지지 않도록 OpenAPI 계약 CI로 경계를 고정했습니다.</p>
       </section>
 
       <section class="sub-block">
@@ -1451,8 +1477,8 @@
         </article>
 
         <article id="case-6" class="case-article">
-          <div class="case-kicker">문제해결 06 · 계약 CI &amp; 현장 운영</div>
-          <h4 class="case-h4">교내 저속망·LED 전광판 운영 대응 및 계약 경계 분리</h4>
+          <div class="case-kicker">문제해결 06 · ViPlex LED 현장 · 구름 끊김 최적화 &amp; 계약 CI</div>
+          <h4 class="case-h4">ViPlex 구형 브라우저·구름 끊김(렉) 해결과 교내 저속망 LED 운영 대응</h4>
 
           <div class="diagram-box">
             <svg viewBox="0 0 680 96" width="100%" xmlns="http://www.w3.org/2000/svg">
@@ -1470,38 +1496,38 @@
               <text x="426" y="55" font-size="8.6" text-anchor="middle" fill="#6b7280">Procrastinate 비동기</text>
               <line x1="498" y1="45" x2="530" y2="45" stroke="#374151" stroke-width="1.2" marker-end="url(#arr4)"/>
               <rect x="534" y="16" width="138" height="58" rx="6" fill="#ffffff" stroke="#374151"/>
-              <text x="603" y="39" font-size="10" font-weight="700" text-anchor="middle" fill="#111827">LED (/display)</text>
-              <text x="603" y="55" font-size="8.6" text-anchor="middle" fill="#6b7280">ACK 캐시 · 오류 비노출</text>
+              <text x="603" y="39" font-size="10" font-weight="700" text-anchor="middle" fill="#111827">ViPlex LED (/display)</text>
+              <text x="603" y="55" font-size="8.6" text-anchor="middle" fill="#6b7280">Chrome 80 · 2초 compositor</text>
             </svg>
           </div>
 
           <div class="d-sec">
             <div class="d-sec-title">문제</div>
             <ul class="d-list">
-              <li>도서관 노트북과 교내 와이파이 환경에서 지연이나 패킷 유실이 생기면 15초 재생 완료 ACK가 빠지거나 세션이 만료돼, 대형 공개 LED 화면에 오류창이 그대로 노출될 위험이 있었습니다.</li>
-              <li>4인 협업 과정에서 감정 분석 모델이 초기 SLM → Gemini → Claude Haiku로 두 번 바뀌면서 프론트·백엔드 입출력이 흔들릴 수 있었습니다.</li>
+              <li>도서관 LED는 HDMI 직결이 안 돼 <strong>NovaStar TU15Pro(ViPlex Express 웹 위젯)</strong>으로 띄워야 했는데, 내장 브라우저가 구형 Chromium(80~86)이라 최신 JS/CSS가 깨지고 <code>aspect-ratio</code> 미지원으로 QR 박스가 무한 리사이즈됐습니다.</li>
+              <li>실제 2046×768 전광판에서는 1초 시계 갱신마다 구름 필드가 다시 그려지고 CSS 반복 애니메이션이 메인 스레드 스타일 계산을 일으켜 <strong>구름 움직임에 끊김(렉)</strong>이 발생했고, 글씨 크기·구름 대비도 현장에서 다시 잡아야 했습니다.</li>
+              <li>교내 와이파이 지연·패킷 유실 시 15초 재생 ACK가 빠지거나 세션이 만료돼 공개 화면에 오류창이 뜰 위험과, 4인 협업 중 감정 모델이 두 번 바뀌는(SLM → Gemini → Claude Haiku) 연동 리스크가 있었습니다.</li>
             </ul>
           </div>
 
           <div class="d-sec">
             <div class="d-sec-title">해결 과정과 판단</div>
             <ul class="d-list">
-              <li>감정 모델을 제외한 전 계층을 맡았기 때문에, 팀원이 AI 모델이나 3D 배경을 바꿔도 서비스가 안 깨지게 <strong>OpenAPI·JSON Schema 계약과 verify_contracts.py CI 검증</strong>을 먼저 고정했습니다.</li>
-              <li>도서관 노트북 1대 환경이라 관리할 프로세스를 줄이려고 Redis·Celery 대신 PostgreSQL 기반 <strong>Procrastinate</strong> 워커로 AI 검수를 분리했습니다.</li>
-              <li>공개 송출(<code>/display</code>)과 직원 진단(<code>/display/setup</code>) 경로를 나누고, <strong>완료 ACK 캐시·슬라이딩 장치 인증 자동 연장·SSE 단절 시 스냅샷 재동기화</strong>를 구현했습니다.</li>
-              <li>전주대 실시간 날씨 하늘(<code>WeatherSky</code>), 제이제이 컬러 QR(<code>cute-qr</code>), NovaStar TU15Pro 2046×768 송출과 비개발자용 원클릭 실행기(<code>ops/display-launcher/</code>)까지 마무리했습니다.</li>
+              <li><strong>ViPlex 구형 브라우저 대응</strong>: <code>es2020/chrome80</code> 빌드·폴리필(<code>Object.hasOwn</code>, <code>at</code>, <code>Intl.Segmenter</code> 폴백)과 <code>@supports</code> 폴백을 추가하고, 키보드 없는 플레이어용 <code>/display/setup#code=</code> 페어링 및 노트북 창이 등록을 뺏지 않게 <code>-LaptopDisplay Off</code> 서버 전용 모드를 만들었습니다.</li>
+              <li><strong>전광판 구름 끊김(렉) &amp; 시인성 개선</strong>: 매 프레임 JS 구름 이동을 <strong>2초 단위 compositor 애니메이션(<code>transform·opacity</code>)</strong>으로 바꾸고, 1초 시계 갱신 시 구름을 다시 안 그리게 <code>memo</code> 처리했습니다. 날씨 효과도 Web Animations로 옮겨 메인 스레드 부하를 줄이고(6배 감속 비 <strong>848 → 구름 30개 동시 188ms/s</strong>), 2046×768 기준 글씨 크기·배경 대비·휘도 검증 컬러 QR(<code>jsQR·ZXing</code> 판독 확인)을 다듬었습니다.</li>
+              <li><strong>계약 CI &amp; 저속망 복구</strong>: OpenAPI·JSON Schema <code>verify_contracts.py</code> CI로 팀원 모델·3D 변경 경계를 고정하고, PostgreSQL <code>Procrastinate</code> 워커, 공개/설정 경로 분리, 완료 ACK 캐시, 슬라이딩 장치 인증, 비개발자용 원클릭 실행기까지 구축했습니다.</li>
             </ul>
           </div>
 
           <div class="cond-box">
-            <strong>검증 환경</strong> · 백엔드 <strong>48개 pytest 파일</strong>(저속·유실 네트워크 복구, 재생 영수증, 진단·날씨 API, 보안 포함) + 프론트 <strong>16개 Vitest 파일</strong> + GitHub Actions(<code>frontend</code>, <code>backend</code>, <code>contracts</code>) CI 통과 · Git 전체 브랜치 비머지 60커밋 중 본인 43커밋(추가 코드 95%)
+            <strong>검증 환경</strong> · 실제 도서관 <strong>NovaStar TU15Pro 2046×768 LED 패널</strong>에서 페어링·QR·15초 재생·구름 흐름 실기 확인 · 백엔드 <strong>48개 pytest</strong> + 프론트 <strong>16개 Vitest</strong> + GitHub Actions(<code>frontend</code>, <code>backend</code>, <code>contracts</code>) CI 통과
           </div>
 
           <div class="d-sec">
             <div class="d-sec-title">결과</div>
             <ul class="d-list">
-              <li>저속·패킷 유실 네트워크와 일시정지 복구 테스트에서도 공개 화면 오류 노출 없이 15초 단독 재생과 세션 연장이 유지됩니다.</li>
-              <li>감정 모델 교체와 3D 배경 추가가 동시에 진행되는 중에도 계약 CI와 비동기 워커 경계 덕분에 전광판·학생·운영자 3앱을 충돌 없이 통합했습니다.</li>
+              <li>ViPlex 구형 Chromium 환경과 저속·패킷 유실 네트워크에서도 공개 화면 오류 노출 없이 구름 흐름·15초 단독 재생·QR 스캔이 안정적으로 유지됩니다.</li>
+              <li>4인 팀(4학년 2·1학년 2)이 감정 모델 교체와 3D·UI 작업을 병렬 진행하면서도 계약 CI와 역할 분담으로 충돌 없이 통합했습니다.</li>
             </ul>
           </div>
         </article>
