@@ -448,6 +448,22 @@
       gap: 14px;
     }
 
+    .admin-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-top: 18px;
+    }
+
+    .shot-group-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .shot-group-label.spaced { margin-top: 22px; }
+
     .moodwall-grid {
       display: grid;
       grid-template-columns: 1fr 164px;
@@ -714,6 +730,7 @@
       .meta-grid { grid-template-columns: 1fr; gap: 22px; }
       .proj-entry { grid-template-columns: 1fr; gap: 18px; padding: 24px 6px; }
       .phone-grid { grid-template-columns: repeat(2, 1fr); }
+      .admin-grid { grid-template-columns: 1fr; }
       .moodwall-grid { grid-template-columns: 1fr; }
       .shot-frame.student-aspect { max-width: 220px; }
       .nav { gap: 12px; font-size: 12.5px; }
@@ -866,12 +883,13 @@
 
       <nav class="toc-strip" aria-label="Fellomo 상세 목차">
         <a href="#fellomo-why"><b>기획·회고</b> 왜 만들었나</a>
+        <a href="#fellomo-screens"><b>실물 화면</b> 앱 4 · 관리자 웹 2</a>
         <a href="#fellomo-arch"><b>구조</b> 전체 아키텍처</a>
-        <a href="#fellomo-screens"><b>화면</b> 앱 4화면</a>
-        <a href="#case-1"><b>01</b> 실시간 채팅 서버</a>
-        <a href="#case-2"><b>02</b> 번역 오역·예산 관리</a>
-        <a href="#case-3"><b>03</b> 인증·보안·앱 테스트</a>
-        <a href="#case-4"><b>04</b> 10만 건 실측·복구</a>
+        <a href="#fellomo-tradeoffs"><b>판단</b> 안 쓴 기술과 이유</a>
+        <a href="#case-1"><b>01</b> 채팅 서버</a>
+        <a href="#case-2"><b>02</b> 번역·예산</a>
+        <a href="#case-3"><b>03</b> 인증·앱 검사</a>
+        <a href="#case-4"><b>04</b> 10만 건 실측</a>
       </nav>
 
       <!-- WHY & DESIGN THINKING -->
@@ -901,11 +919,51 @@
         </ul>
       </section>
 
+      <!-- REAL APP & ADMIN SCREENS (BEFORE ARCHITECTURE FOR IMMEDIATE VISUAL PROOF) -->
+      <section id="fellomo-screens" class="sub-block" style="scroll-margin-top:68px;">
+        <div class="sub-block-head">
+          <h3>실제 화면 (모바일 앱 · 관리자 웹)</h3>
+          <span>눌러서 크게 볼 수 있습니다 · 로컬 예시 데이터 기준</span>
+        </div>
+
+        <div class="shot-group-label">모바일 앱 · React Native 62개 화면(7개 언어) 중 핵심 4화면</div>
+        <div class="phone-grid">
+          <button type="button" class="shot-btn" onclick="openLightbox('assets/fellomo-home-1117.png', 'Fellomo 앱 — 홈 (오늘의 할 일 · 오늘의 한국어 · 게시판)')">
+            <div class="shot-frame phone-aspect"><img src="assets/fellomo-home-1117.png" alt="Fellomo 홈 화면" /></div>
+            <span class="shot-cap">홈</span>
+          </button>
+          <button type="button" class="shot-btn" onclick="openLightbox('assets/fellomo-translation-1117.png', 'Fellomo 앱 — 7개 언어 자동번역 상세 (원문 보기 토글 · 번역 잔량 표시)')">
+            <div class="shot-frame phone-aspect"><img src="assets/fellomo-translation-1117.png" alt="Fellomo 7개 언어 자동번역 화면" /></div>
+            <span class="shot-cap">7개 언어 자동번역</span>
+          </button>
+          <button type="button" class="shot-btn" onclick="openLightbox('assets/fellomo-chat-1117.png', 'Fellomo 앱 — 실시간 다국어 그룹 채팅')">
+            <div class="shot-frame phone-aspect"><img src="assets/fellomo-chat-1117.png" alt="Fellomo 실시간 채팅 화면" /></div>
+            <span class="shot-cap">실시간 채팅</span>
+          </button>
+          <button type="button" class="shot-btn" onclick="openLightbox('assets/fellomo-timetable-1117.png', 'Fellomo 앱 — 강의 시간표 및 개인 일정')">
+            <div class="shot-frame phone-aspect"><img src="assets/fellomo-timetable-1117.png" alt="Fellomo 시간표 화면" /></div>
+            <span class="shot-cap">시간표 · 일정</span>
+          </button>
+        </div>
+
+        <div class="shot-group-label spaced">관리자 웹 · React 18 운영 도구 20페이지 중 2화면 (AI 비용 통계 · 콘텐츠/신고 검토)</div>
+        <div class="admin-grid">
+          <button type="button" class="shot-btn" onclick="openLightbox('assets/fellomo-admin-cost.png', 'Fellomo 관리자 웹 — AI 비용·품질 통계 (Flash / Flash-Lite / Embedding 추이 · 캐시 절감)')">
+            <div class="shot-frame wide-frame"><img src="assets/fellomo-admin-cost.png" alt="Fellomo 관리자 웹 AI 비용 통계" /></div>
+            <span class="shot-cap">AI 비용 · 품질 통계 (로컬 예시 데이터)</span>
+          </button>
+          <button type="button" class="shot-btn" onclick="openLightbox('assets/fellomo-admin-queue.png', 'Fellomo 관리자 웹 — 콘텐츠·신고 검토 대기열 (AI 판정 · 이의제기 · 이미지 미분석 처리)')">
+            <div class="shot-frame wide-frame"><img src="assets/fellomo-admin-queue.png" alt="Fellomo 관리자 웹 콘텐츠 검토" /></div>
+            <span class="shot-cap">콘텐츠 · 신고 검토 대기열 (로컬 예시 데이터)</span>
+          </button>
+        </div>
+      </section>
+
       <!-- SYSTEM ARCHITECTURE TREE/LAYER DIAGRAM -->
       <section id="fellomo-arch" class="sub-block" style="scroll-margin-top:68px;">
         <div class="sub-block-head">
-          <h3>전체 시스템 아키텍처 (1인 전 계층 설계)</h3>
-          <span>3개 클라이언트/서버 영역 · 24개 도메인 모듈</span>
+          <h3>전체 시스템 구조</h3>
+          <span>앱 · 관리자 웹 · NestJS 24모듈 · PG · Redis · AWS</span>
         </div>
         <div class="diagram-box">
           <svg viewBox="0 0 740 286" width="100%" xmlns="http://www.w3.org/2000/svg">
@@ -923,7 +981,7 @@
 
             <rect x="468" y="24" width="260" height="44" rx="6" fill="#f9fafb" stroke="#9ca3af" stroke-width="1.2"/>
             <text x="598" y="42" font-size="10.2" font-weight="700" text-anchor="middle" fill="#111827">Admin Web · React 18 (Vite)</text>
-            <text x="598" y="57" font-size="8.6" text-anchor="middle" fill="#6b7280">운영 20페이지 · 신고 조사 · 인증 심사 · 제재</text>
+            <text x="598" y="57" font-size="8.6" text-anchor="middle" fill="#6b7280">운영 20페이지 · AI 비용 통계 · 신고 검토 · 인증 심사</text>
 
             <!-- Arrows down -->
             <line x1="232" y1="68" x2="232" y2="92" stroke="#374151" stroke-width="1.2" marker-end="url(#fa)"/>
@@ -976,33 +1034,46 @@
             <text x="616" y="264" font-size="8.2" text-anchor="middle" fill="#6b7280">S3 · Sentry · 배포 전 ECS scale-to-zero</text>
           </svg>
         </div>
-        <p class="diagram-note">단일 저장소 토이 프로젝트가 아니라 백엔드(24모듈) · Android/iOS 앱(62화면) · 관리자 웹(20페이지)을 통합 브랜치(<code>release/2026-11-17</code>)와 자동 검증 게이트로 묶어 관리하고 있습니다.</p>
+        <p class="diagram-note">백엔드(24모듈), Android/iOS 앱(62화면), 관리자 웹(20페이지)을 통합 브랜치(<code>release/2026-11-17</code>)와 자동 검증 스크립트로 묶어 관리합니다.</p>
       </section>
 
-      <!-- REAL APP SCREENS -->
-      <section id="fellomo-screens" class="sub-block" style="scroll-margin-top:68px;">
+      <!-- TRADEOFF / WHAT I CHOSE NOT TO BUILD OR REMOVED -->
+      <section id="fellomo-tradeoffs" class="sub-block" style="scroll-margin-top:68px;">
         <div class="sub-block-head">
-          <h3>앱 실제 화면</h3>
-          <span>이미지를 누르면 크게 볼 수 있습니다</span>
+          <h3>일부러 안 쓰거나 버린 판단</h3>
+          <span>구현보다 제약과 비용을 보고 결정한 4가지</span>
         </div>
-        <div class="phone-grid">
-          <button type="button" class="shot-btn" onclick="openLightbox('assets/fellomo-home-1117.png', 'Fellomo — 홈 화면 (LineIcon 탭바 · 오늘의 할 일 · 오늘의 한국어)')">
-            <div class="shot-frame phone-aspect"><img src="assets/fellomo-home-1117.png" alt="Fellomo 홈 화면" /></div>
-            <span class="shot-cap">홈</span>
-          </button>
-          <button type="button" class="shot-btn" onclick="openLightbox('assets/fellomo-chat-1117.png', 'Fellomo — 7개 언어 실시간 그룹 채팅 (번역 토글)')">
-            <div class="shot-frame phone-aspect"><img src="assets/fellomo-chat-1117.png" alt="Fellomo 실시간 채팅" /></div>
-            <span class="shot-cap">실시간 채팅</span>
-          </button>
-          <button type="button" class="shot-btn" onclick="openLightbox('assets/fellomo-community-1117.png', 'Fellomo — 게시판 허브')">
-            <div class="shot-frame phone-aspect"><img src="assets/fellomo-community-1117.png" alt="Fellomo 게시판 허브" /></div>
-            <span class="shot-cap">게시판 허브</span>
-          </button>
-          <button type="button" class="shot-btn" onclick="openLightbox('assets/fellomo-postlist-1117.png', 'Fellomo — 자유게시판 번역 피드')">
-            <div class="shot-frame phone-aspect"><img src="assets/fellomo-postlist-1117.png" alt="Fellomo 자유게시판" /></div>
-            <span class="shot-cap">자유 피드</span>
-          </button>
-        </div>
+        <table class="plain-table">
+          <thead>
+            <tr>
+              <th style="width:176px;">검토·구현했던 선택지</th>
+              <th style="width:118px;">최종 결정</th>
+              <th>이유와 대체 방식</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>신분증 OCR · 휴대폰 본인인증</b></td>
+              <td>구현 후 폐기</td>
+              <td>국제교류과 확인 뒤 외국인등록증 2달 지연·한국 휴대폰 미개통·주민등록증 수집 불가 규정을 확인해 삭제하고, <b>이메일 + 재학증명서 인증</b>으로 바꿨습니다.</td>
+            </tr>
+            <tr>
+              <td><b>Kafka · DB 샤딩</b></td>
+              <td>도입 보류</td>
+              <td>로컬 10만 건 19개 시나리오 실측에서 브로커 병목이 없어 초기 운영 부담을 덜고 <b>PostgreSQL DomainOutbox</b>로 유지했습니다.</td>
+            </tr>
+            <tr>
+              <td><b>피드 커버링 인덱스</b></td>
+              <td>후보로 보류</td>
+              <td>10만 건 COUNT를 72.6% 줄이는 건 확인했지만, 운영 PostgreSQL RLS 쓰기 비용을 재기 전에 미리 넣지 않고 문서 후보로만 남겼습니다.</td>
+            </tr>
+            <tr>
+              <td><b>자체 번역 모델(NMT) 호스팅</b></td>
+              <td>도입 보류</td>
+              <td>초기 트래픽에서 GPU 서버 상시 비용이 더 커서, <b>Flash/Flash-Lite 언어별 분기 + 비용 0원 로컬 추임새 사전</b>으로 비용을 낮췄습니다.</td>
+            </tr>
+          </tbody>
+        </table>
       </section>
 
       <!-- 4 DEEP ENGINEERING CASES -->
@@ -1806,7 +1877,7 @@
 
     function syncFromHash() {
       const h = (window.location.hash || '').replace(/^#/, '');
-      if (h === 'fellomo' || h === 'fellomo-why' || h === 'fellomo-arch' || h === 'fellomo-screens') {
+      if (h === 'fellomo' || h === 'fellomo-why' || h === 'fellomo-arch' || h === 'fellomo-screens' || h === 'fellomo-tradeoffs') {
         showView('fellomo', h === 'fellomo' ? null : h, false);
       } else if (h === 'moodwall' || h === 'moodwall-why' || h === 'moodwall-screens' || h === 'moodwall-roles') {
         showView('moodwall', h === 'moodwall' ? null : h, false);
