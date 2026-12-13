@@ -809,8 +809,8 @@
       <div class="kv-block">
         <div class="kv-row"><span class="kv-k">전체 규모</span><span class="kv-v"><strong>백엔드 24개 도메인 모듈 · 50개 엔티티 · 315개 DB 마이그레이션</strong> · 모바일 <strong>62개 화면(7개 언어)</strong> · 관리자 웹 20페이지</span></div>
         <div class="kv-row"><span class="kv-k">자동화 검증</span><span class="kv-v"><strong>백엔드 Jest 534개 스펙 + 앱 665개 테스트</strong> · 빌드 전 <code>check:i18n</code> / <code>check:release</code> / 링크·알림 복구 게이트</span></div>
-        <div class="kv-row"><span class="kv-k">LLM·검수</span><span class="kv-v">BullMQ 사전번역(피드 진입 LLM 호출 0회) · 3층위 출력언어 가드(<strong>uz 20/20</strong>) · <code>BigInt</code> 금액 검증 · Redis Lua 예산/킬스위치</span></div>
-        <div class="kv-row"><span class="kv-k">보안·실측</span><span class="kv-v">Refresh Family Lua(<code>rtIndex</code> O(1)) · PostgreSQL RLS · 신분증 해시 · <strong>BullMQ 5,622ms → 6ms</strong> · 10만 건 COUNT <strong>592.7 → 162.6ms</strong></span></div>
+        <div class="kv-row"><span class="kv-k">번역·검수</span><span class="kv-v">BullMQ 사전번역 + 비용 0원 로컬 추임새 사전 · 3층위 언어 가드(<strong>uz 20/20</strong>) · 금액/전세/날짜 감사 · Redis Lua 예산/킬스위치</span></div>
+        <div class="kv-row"><span class="kv-k">인증·실측</span><span class="kv-v">재학증명서 기반 학교 인증 전환(<code>bf236eb</code>) · Refresh Family Lua(<code>rtIndex</code> O(1)) · RLS · <strong>BullMQ 5,622ms → 6ms</strong></span></div>
       </div>
 
       <nav class="toc-strip" aria-label="Fellomo 상세 목차">
@@ -827,28 +827,24 @@
       <section id="fellomo-why" class="sub-block" style="scroll-margin-top:68px;">
         <div class="sub-block-head">
           <h3>왜 만들었고, 어떤 생각으로 설계했는지</h3>
-          <span>기획 의도 · 제품 정책 판단</span>
+          <span>기획 계기 · 번역/신뢰 기준 · 현장 피벗 시행착오</span>
         </div>
         <p class="intent-lead">
-          캠퍼스 주변의 외국인 유학생들이 학교 공지·알바·생활 정보에 접근하기 어렵고, 언어 장벽 때문에 다른 학생들과 자연스럽게 섞이지 못하는 문제를 가까이서 보며 시작했습니다.
-          단순히 번역 버튼을 붙인 게시판이 아니라, <strong>각자 자기 모국어로 쓰면 상대방 화면에서는 그 사람의 모국어로 자연스럽게 읽히는 커뮤니티</strong>를 목표로 2026년 8월부터 1인으로 기획·개발했습니다.
+          지방 대학에 외국인 유학생이 늘고 있는 상황에서, 도서관에서 일하던 지인에게 <strong>중국인 유학생이 도서관 출입에 필요한 기본 앱의 존재 자체를 몰라 도움을 요청하고, 앞으로도 모르는 걸 물어봐도 되는지 연락처를 건넸다</strong>는 이야기를 들었습니다.
+          한국 학생에겐 너무 당연한 정보조차 편하게 물어볼 사람이 없는 정보 비대칭과 소통 단절을 실감했고, 학교 유학생들이 한곳에 모여 편하게 묻고 교류하는 커뮤니티를 만들고 싶어 2026년 8월부터 1인으로 시작했습니다.
         </p>
         <ul class="intent-list">
           <li>
-            <strong>언어 장벽을 없애려다 로딩이 느려지면 아무도 안 쓴다</strong>
-            피드를 열 때마다 번역 API를 기다리게 하면 커뮤니티 경험이 끊긴다고 봤습니다. 그래서 글 작성 시점에 백그라운드로 미리 번역해 두고, 읽을 때는 캐시에서 바로 뜨게 구조를 잡았습니다.
+            <strong>제일 신경 쓴 두 가지 — 말의 뉘앙스까지 살리는 번역과, 안심하고 말할 수 있는 신원 신뢰</strong>
+            단순 직역을 넘어 구어체·언어유희·한국 특유 표현(전세, 초성 추임새, 날짜 표기)까지 의미가 뒤틀리지 않는지 직접 대조하며 번역 품질을 다듬었습니다. 또한 익명 커뮤니티 특성상 경계심이 생기면 진솔한 고민을 꺼내기 어렵기 때문에, <strong>"나와 같은 처지의 인증된 재학생·유학생"</strong>이라는 믿음의 장치를 두어 동질감과 심리적 편안함을 주고자 인증 절차를 까다롭게 고민했습니다.
           </li>
           <li>
-            <strong>번역이 안 되는 것보다 '틀린 줄 모르고 읽는 것'이 더 위험하다</strong>
-            알바 시급·장학금 공지·연락처가 엉뚱한 언어나 잘못된 숫자로 나가면 실제 피해로 이어집니다. 경량 모델에서 언어 이탈을 직접 확인한 뒤, 출력 언어 가드·금액 무결성 검증·자동 검수까지 코드로 막기로 결정했습니다.
+            <strong>다 만들어 둔 신분증 OCR·휴대폰 본인인증을 현장의 목소리를 듣고 과감히 바꿨다</strong>
+            초기에는 외국인등록증·주민등록증 카메라 OCR 인식과 휴대폰 본인인증까지 실제로 인증사 연동·구현·실측을 마쳤습니다. 하지만 완성 후 학교 <strong>국제교류과 담당자</strong>와 이야기해 보니, <strong>외국인등록증은 입국 후 2달 뒤에야 나오고 한국 본인 명의 휴대폰이 없는 유학생도 있으며</strong>, 주민등록증은 뒷자리를 가려도 수집 자체가 법적으로 불가하다는 점을 확인했습니다. 여기에 신분증과 재학증명서를 이중으로 받으면 가입 이탈률만 높아진다고 판단해, 구현해 둔 신분증·휴대폰 인증 경로와 테이블을 과감히 삭제(<code>bf236eb</code>, <code>phase266</code>)하고 <strong>이메일 + 재학증명서 기반 학교 인증</strong>으로 전환했습니다.
           </li>
           <li>
-            <strong>신뢰를 위한 인증은 필요하지만, 민감한 원본은 서버에 남기지 않는다</strong>
-            유학생 신분증 원본을 저장하는 건 보안·운영 리스크가 너무 크다고 판단했습니다. OCR·위변조 검증 직후 원본을 폐기하고 단방향 해시(<code>HMAC-SHA256</code>)만 남기는 정책을 택했습니다.
-          </li>
-          <li>
-            <strong>혼자 만든다고 '일단 되는 수준'에서 끝내지 않는다</strong>
-            2027.02 배포 전이지만 기능을 더 늘리기보다, 7개 언어 누락·푸시 복구·10만 건 부하·백업 복원처럼 실제 운영 첫날 깨질 지점을 먼저 검증하는 쪽에 시간을 썼습니다.
+            <strong>2027년 2월 배포 후 실제 유학생들이 많이 들어와 편하게 쓰는 공간이 되는 것이 목표다</strong>
+            개강 시점에 맞춰 공개 배포를 준비하고 있으며, 실제 유학생들이 많이 유입되어 서로 생활 정보를 묻고 어울리는 살아 있는 커뮤니티로 굴려 보고 싶습니다.
           </li>
         </ul>
       </section>
@@ -889,7 +885,7 @@
             <rect x="24" y="123" width="166" height="54" rx="5" fill="#f9fafb" stroke="#d1d5db"/>
             <text x="107" y="139" font-size="9.2" font-weight="800" text-anchor="middle" fill="#111827">인증 · 보안 계층</text>
             <text x="107" y="153" font-size="8" text-anchor="middle" fill="#4b5563">JWT kid 회전 · Refresh Lua</text>
-            <text x="107" y="166" font-size="8" text-anchor="middle" fill="#4b5563">OCR+Liveness · RLS · 멱등키</text>
+            <text x="107" y="166" font-size="8" text-anchor="middle" fill="#4b5563">재학증명서 심사 · RLS · 멱등키</text>
 
             <rect x="200" y="123" width="166" height="54" rx="5" fill="#eff6ff" stroke="#93c5fd"/>
             <text x="283" y="139" font-size="9.2" font-weight="800" text-anchor="middle" fill="#111827">실시간 채팅 · 알림</text>
@@ -924,7 +920,7 @@
 
             <rect x="504" y="216" width="224" height="62" rx="6" fill="#ffffff" stroke="#9ca3af"/>
             <text x="616" y="235" font-size="9.6" font-weight="800" text-anchor="middle" fill="#111827">External · AWS · Ops</text>
-            <text x="616" y="250" font-size="8.2" text-anchor="middle" fill="#4b5563">Gemini · Cloud Vision OCR · Expo Push</text>
+            <text x="616" y="250" font-size="8.2" text-anchor="middle" fill="#4b5563">Gemini · Claude · Expo Push</text>
             <text x="616" y="264" font-size="8.2" text-anchor="middle" fill="#6b7280">S3 · Sentry · 배포 전 ECS scale-to-zero</text>
           </svg>
         </div>
@@ -1078,10 +1074,10 @@
           <div class="d-sec">
             <div class="d-sec-title">해결 과정과 판단</div>
             <ul class="d-list">
-              <li><strong>출력 언어 이탈 검출(<code>output-language-guard.ts</code>)</strong>: 정상 번역을 버리는 오탐이 더 비싸다는 원칙을 세우고, ① 필수 문자체계(<code>ko·zh·mn·my</code>) 스크립트 검사 → ② 라틴 타깃(<code>en·vi·uz</code>) 비라틴 출력 차단 → ③ 라틴 간 감지의 3층위로 분리했습니다. 초기 <code>uz↔en</code> 오판율 75%를 감지 보강으로 고쳐 <strong>uz 재현 20/20 · 영어 오탐 0/20</strong>을 확인했고, 검출 시 1회 재시도 후 폴백하게 설계했습니다.</li>
-              <li><strong>금액·팩트 무결성 검증(<code>translation-money-integrity.ts</code>)</strong>: 베트남어 금액 단위를 <code>BigInt</code> 정수로 정규화해 금액 변조를 검사하고, <code>đồng nghiệp</code>(동료) 같은 동음이의어와 URL·코드블록은 예외 처리해 오탐을 막았습니다.</li>
-              <li><strong>Redis Lua 예산·킬스위치 통제(<code>gemini-budget.ts</code>)</strong>: <code>RESERVE_GEMINI_CALL</code> Lua 스크립트로 RPM(120)·일일 한도(10,000)·동시성(8)을 원자적으로 제한하고, 일반 번역이 일일 한도를 다 쓰지 못하게 <strong>중요 심사(모더레이션)용 30% 예약 풀</strong>과 <code>gemini:budget:disabled</code> 긴급 킬스위치, 실패 호출 미환불 원칙을 넣었습니다.</li>
-              <li><strong>비용·지연 분리</strong>: 글 작성 직후 BullMQ 비동기 사전번역과 Redis 90일 캐시·Single-flight 락을 적용해 피드 진입 시 실시간 LLM 호출을 0회로 낮추고, 자동 검수(<code>src/moderation/</code>)도 로컬 1차 필터 → 비동기 큐 → Dead Letter·복구 사이클로 분리했습니다.</li>
+              <li><strong>언어학적 감사 &amp; 3층위 출력 언어 가드(<code>output-language-guard.ts</code>)</strong>: 실제 운영 프롬프트로 약 90회 언어 감사를 돌려 베트남 <code>9/3</code> 날짜 순서 뒤집힘·<code>전세</code>의 월세 오역·<code>카톡 ID</code>의 전화번호 오역·중국어 완료/제출 행동 차이를 검출해 대조 예문·글로서리로 보완했습니다. 또한 오탐이 더 비싸다는 원칙으로 3층위 언어 이탈 가드를 두고 초기 <code>uz↔en</code> 오판율 75%를 <strong>uz 재현 20/20 · 영어 오탐 0/20</strong>으로 개선했습니다.</li>
+              <li><strong>비용 0원 로컬 추임새 사전(<code>translation-local.ts</code> · <code>fillers.ts</code>) &amp; 금액 무결성</strong>: 채팅에서 볼륨이 큰 추임새(<code>ㅋㅋㅋ</code>, <code>ㅊㅋ</code>, <code>ㄱㅅ</code>, <code>kkkkk</code> 등)는 LLM 호출 없이 7개 언어 로컬 사전으로 즉시 매핑해 비용 0원으로 처리하고(초성 오독 차단), 베트남어 금액 단위는 <code>BigInt</code> 정규화(<code>translation-money-integrity.ts</code>)로 검증했습니다.</li>
+              <li><strong>모델 티어링 &amp; Redis Lua 예산 통제(<code>gemini-budget.ts</code>)</strong>: 게시글 <code>ko·zh</code>는 Flash, 나머지 및 채팅은 저비용 Flash-Lite로 나누고, <code>RESERVE_GEMINI_CALL</code> Lua로 RPM(120)·일일 한도(10,000)·동시성(8)·<strong>심사(모더레이션)용 30% 예약 풀</strong>·긴급 킬스위치를 원자 통제했습니다. 자체 NMT 모델 호스팅은 검토 후 현 단계 운영 비용·한계로 명시적으로 보류했습니다.</li>
+              <li><strong>지연 분리</strong>: 글 작성 직후 콘텐츠 검토 → 통과 글만 BullMQ 비동기 사전번역(원문 수정 시 이전 번역 덮어쓰기 방지 조건부 갱신) + Redis 90일 캐시·Single-flight 락으로 피드 진입 시 실시간 LLM 호출을 0회로 낮췄습니다.</li>
             </ul>
           </div>
 
@@ -1117,8 +1113,8 @@
               <line x1="422" y1="35" x2="450" y2="35" stroke="#374151" stroke-width="1.2" marker-end="url(#arrA)"/>
 
               <rect x="454" y="10" width="238" height="50" rx="6" fill="#f9fafb" stroke="#374151"/>
-              <text x="573" y="30" font-size="9.4" font-weight="700" text-anchor="middle" fill="#111827">DB · 신원 보안 계층</text>
-              <text x="573" y="45" font-size="8.1" text-anchor="middle" fill="#6b7280">AsyncLocalStorage RLS · OCR 무평문 HMAC-SHA256</text>
+              <text x="573" y="30" font-size="9.4" font-weight="700" text-anchor="middle" fill="#111827">DB · 학교 인증 전환</text>
+              <text x="573" y="45" font-size="8.1" text-anchor="middle" fill="#6b7280">AsyncLocalStorage RLS · 재학증명서 심사</text>
 
               <rect x="6" y="74" width="686" height="40" rx="6" fill="#f9fafb" stroke="#e5e7eb"/>
               <text x="20" y="91" font-size="8.8" font-weight="700" fill="#111827">빌드 전 앱-서버 경계 자동 게이트 (665개 앱 테스트)</text>
@@ -1139,7 +1135,7 @@
             <div class="d-sec-title">해결 과정과 판단</div>
             <ul class="d-list">
               <li><strong>Redis <code>KEYS</code> 제거 &amp; Refresh Family 원자화(<code>refresh-family.ts</code>)</strong>: 사용자별 활성 토큰 Set <code>rtIndex:{uid}</code>로 전환해 전체 키 스캔을 없애고, 기존 레코드 이전용 <code>backfill-refresh-index.ts</code>를 함께 작성했습니다. Lua 내부에서는 첫 쓰기 전에 모든 키 타입·JSON·<code>validEpoch</code>를 검증하고, <code>DEL</code> 전에 terminal state를 먼저 기록하며, 모바일 네트워크 재전송을 고려해 5분 replay grace와 탈취 시 패밀리 전체 회수·비밀번호 변경 시 전 기기 푸시 토큰 회수를 묶었습니다.</li>
-              <li><strong>데이터·신원 보호</strong>: 요청 컨텍스트를 <code>AsyncLocalStorage</code>로 묶어 PostgreSQL RLS를 강제하고, 유학생 신분증 인증은 Cloud Vision OCR과 Gemini Liveness를 병렬 검증한 뒤 원본 이미지를 저장하지 않고 <code>HMAC-SHA256</code> 해시만 보관하도록 설계했습니다.</li>
+              <li><strong>현장 피벗(신분증 OCR·휴대폰 본인인증 폐기 → 재학증명서 전환) &amp; RLS</strong>: 외국인등록증·주민등록증 OCR과 휴대폰 본인인증을 실제 구현·실측했으나, 국제교류과 확인(발급 2달 소요·한국 휴대폰 미개통·주민등록증 수집 불가·이탈률) 후 해당 경로·테이블을 과감히 제거(<code>bf236eb</code>, <code>phase266</code>)하고 이메일 가입 + <strong>재학증명서 기반 학교 서류 심사</strong>(<code>school-document-text.service.ts</code> + 운영자 검토)로 전환했습니다. 데이터 격리는 <code>AsyncLocalStorage</code> 기반 PostgreSQL RLS로 강제했습니다.</li>
               <li><strong>앱-서버 경계 품질 게이트</strong>: React Native 0.86 / Expo SDK 57 단일 코드베이스(62개 화면)에 <code>check:i18n</code>, <code>check:release</code>, <code>auth-cold-start-socket</code>, <code>notification-recovery</code>, <code>account-flow-races</code>, <code>link-safety</code>, <code>app-attest</code> 등 665개 자동화 테스트를 묶어 배포 전 회귀를 걸러냈습니다.</li>
             </ul>
           </div>
