@@ -39,6 +39,7 @@
       line-height: 1.7;
       -webkit-font-smoothing: antialiased;
       word-break: keep-all;
+      overflow-x: hidden;
     }
 
     code {
@@ -727,13 +728,20 @@
     .toast.show { opacity: 1; }
 
     @media (max-width: 720px) {
+      .wrap { padding: 0 18px; }
+      .topbar-inner { padding: 0 16px; gap: 10px; }
       .meta-grid { grid-template-columns: 1fr; gap: 22px; }
+      .meta-row { flex-wrap: wrap; gap: 4px 10px; }
+      .section-head, .sub-block-head { flex-wrap: wrap; gap: 4px 12px; }
       .proj-entry { grid-template-columns: 1fr; gap: 18px; padding: 24px 6px; }
+      .workflow-strip { flex-direction: column; align-items: flex-start; gap: 10px; }
+      .kv-row { grid-template-columns: 72px 1fr; gap: 8px; }
       .phone-grid { grid-template-columns: repeat(2, 1fr); }
       .admin-grid { grid-template-columns: 1fr; }
       .moodwall-grid { grid-template-columns: 1fr; }
       .shot-frame.student-aspect { max-width: 220px; }
-      .nav { gap: 12px; font-size: 12.5px; }
+      .plain-table { display: block; overflow-x: auto; }
+      .nav { gap: 10px; font-size: 12.2px; }
     }
   </style>
 </head>
@@ -885,7 +893,7 @@
         <a href="#fellomo-why"><b>기획·회고</b> 왜 만들었나</a>
         <a href="#fellomo-screens"><b>실물 화면</b> 앱 4 · 관리자 웹 2</a>
         <a href="#fellomo-arch"><b>구조</b> 전체 아키텍처</a>
-        <a href="#fellomo-backend"><b>백엔드 설계</b> 모더레이션 · 보안 방어</a>
+        <a href="#fellomo-backend"><b>보안·검수</b> 모더레이션 · 방어</a>
         <a href="#fellomo-tradeoffs"><b>판단</b> 안 쓴 기술과 이유</a>
         <a href="#case-1"><b>01</b> 채팅 서버</a>
         <a href="#case-2"><b>02</b> 번역·예산</a>
@@ -1133,7 +1141,7 @@
             <tr>
               <td><b>신분증 OCR · 휴대폰 본인인증</b></td>
               <td>구현 후 폐기</td>
-              <td>국제교류과 담당자 직접 면담 뒤 외국인등록증 2달 지연·한국 휴대폰 미개통·주민등록증 수집 불가 규정을 확인해 삭제하고, <b>이메일 + 재학증명서 인증</b>으로 바꿨습니다.</td>
+              <td>국제교류과 직접 면담으로 현장 제약(입국 2달 지연·휴대폰 미개통·법령 불가)을 확인해 삭제하고, <b>이메일 + 재학증명서 인증</b>으로 전환했습니다.</td>
             </tr>
             <tr>
               <td><b>Kafka · DB 샤딩</b></td>
@@ -1338,7 +1346,7 @@
             <ul class="d-list">
               <li>사용자별 활성 토큰 목록을 <code>rtIndex:{uid}</code> Set으로 따로 관리해 <code>KEYS</code> 전체 스캔을 없애고, 기존 키를 옮기는 스크립트(<code>backfill-refresh-index.ts</code>)도 함께 만들었습니다.</li>
               <li>Refresh Lua(<code>refresh-family.ts</code>)에서는 첫 쓰기 전에 키 타입·JSON·만료 시각을 먼저 검사하고, 모바일 네트워크 재전송을 고려해 5분 유예(replay grace)와 비밀번호 변경 시 전 기기 푸시 토큰 회수를 묶었습니다.</li>
-              <li>상단 회고대로 신분증 OCR·휴대폰 인증 경로는 모두 정리하고 재학증명서 심사 흐름으로 단순화했으며, 데이터 격리는 <code>AsyncLocalStorage</code>와 PostgreSQL RLS로 묶었습니다.</li>
+              <li>다른 사용자·학교 데이터 간 교차 조회를 막기 위해 <code>AsyncLocalStorage</code> 기반 PostgreSQL FORCE RLS를 적용하고, 학교 인증은 재학증명서 심사 흐름으로 단순화했습니다.</li>
               <li>앱 쪽은 <code>check:i18n</code>, <code>check:release</code>, 콜드스타트 소켓·푸시 복구·계정 경합 등 <strong>665개 자동 테스트</strong>를 빌드 전에 돌려 수동 확인에 기대지 않게 했습니다.</li>
             </ul>
           </div>
@@ -1458,7 +1466,7 @@
 
       <div class="kv-block">
         <div class="kv-row"><span class="kv-k">내 역할</span><span class="kv-v"><strong>감정 AI 모델·3D 배경 외 백엔드·프론트 디테일·배포 담당</strong> (비머지 43/60 커밋 · 추가 코드 95%)</span></div>
-        <div class="kv-row"><span class="kv-k">구현</span><span class="kv-v">FastAPI·PG 17·계약 CI, React 3앱 핵심(구름·날씨 하늘·컬러 QR), LED 원클릭 실행기</span></div>
+        <div class="kv-row"><span class="kv-k">구현</span><span class="kv-v">FastAPI·PG 17·5분 교체 QR·Docker + Tailscale Funnel, React 3앱(구름·날씨 하늘·컬러 QR), 도서관 직원 실행기</span></div>
         <div class="kv-row"><span class="kv-k">검증</span><span class="kv-v"><strong>1만 건 조회 21.2ms → 1.49ms (-93%)</strong> · 백엔드 48 pytest · 프론트 16 Vitest · CI 통과</span></div>
       </div>
 
@@ -1467,7 +1475,7 @@
         <a href="#moodwall-screens"><b>화면</b> 실제 구동 화면</a>
         <a href="#moodwall-roles"><b>역할</b> 4인 팀 구조도</a>
         <a href="#case-5"><b>05</b> 1만 건 SQL 튜닝</a>
-        <a href="#case-6"><b>06</b> 계약 CI·현장 운영</a>
+        <a href="#case-6"><b>06</b> ViPlex·구름 렉·현장 운영</a>
       </nav>
 
       <!-- WHY & DESIGN THINKING -->
@@ -1844,7 +1852,7 @@
         <ul class="intent-list">
           <li>
             <strong>현장·법령 확인을 빼먹어 일을 두 번 했습니다</strong>
-            Fellomo에서 AI 말만 믿고 신분증 OCR·휴대폰 본인인증부터 구현했다가, 뒤늦게 국제교류과 확인과 주민등록증 수집 불가 규정을 알고 다 지웠습니다. 그 뒤로는 코드를 짜기 전에 정책과 현장 조건부터 먼저 확인합니다.
+            Fellomo에서 AI 말만 믿고 신분증 OCR·휴대폰 본인인증부터 구현했다가, 뒤늦게 국제교류과 담당자를 직접 찾아가 확인하면서 현장 제약과 주민등록증 수집 불가 규정을 알고 다 지웠습니다. 그 뒤로는 코드를 짜기 전에 정책과 현장 조건부터 먼저 확인합니다.
           </li>
           <li>
             <strong>말로 주의하는 대신 훅으로 명령을 막아 뒀습니다</strong>
