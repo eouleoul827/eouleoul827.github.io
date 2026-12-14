@@ -938,7 +938,7 @@
       <section id="fellomo-screens" class="sub-block" style="scroll-margin-top:68px;">
         <div class="sub-block-head">
           <h3>실제 화면 (모바일 앱 · 관리자 웹)</h3>
-          <span>눌러서 크게 볼 수 있습니다 · 로컬 예시 데이터 기준</span>
+          <span>눌러서 크게 볼 수 있습니다</span>
         </div>
 
         <div class="shot-group-label">모바일 앱 · React Native 62개 화면(7개 언어) 중 핵심 5화면 (실제 비율 그대로)</div>
@@ -965,15 +965,15 @@
           </button>
         </div>
 
-        <div class="shot-group-label spaced">관리자 웹 · React 18 운영 도구 20페이지 중 2화면 (AI 비용 통계 · 서버 상태/로그)</div>
+        <div class="shot-group-label spaced">관리자 웹 · React 18 운영 도구 20페이지 중 2화면 (AI 비용 통계 · 서버 상태/보안/로그)</div>
         <div class="admin-grid">
-          <button type="button" class="shot-btn" onclick="openLightbox('assets/fellomo-admin-cost.png', 'Fellomo 관리자 웹 — AI 비용·품질 통계 (Flash / Flash-Lite / Embedding 추이 · 캐시 절감)')">
+          <button type="button" class="shot-btn" onclick="openLightbox('assets/fellomo-admin-cost.png', 'Fellomo 관리자 웹 — AI 비용·품질 통계 (모노크롬 UI · USD/원화 추정액 · 최근 14일 모델별 추이)')">
             <div class="shot-frame wide-frame"><img src="assets/fellomo-admin-cost.png" alt="Fellomo 관리자 웹 AI 비용 통계" /></div>
-            <span class="shot-cap">AI 비용 · 품질 통계 (로컬 예시 데이터)</span>
+            <span class="shot-cap">AI 비용 · 품질 통계 (USD/원화 · 14일 추이)</span>
           </button>
-          <button type="button" class="shot-btn" onclick="openLightbox('assets/fellomo-admin-ops.png', 'Fellomo 관리자 웹 — 운영 센터 (서버·DB·Redis 상태 · 1시간 요청/오류/p95 · 구조화 서버 로그)')">
+          <button type="button" class="shot-btn" onclick="openLightbox('assets/fellomo-admin-ops.png', 'Fellomo 관리자 웹 — 운영 센터 (서버·DB·Redis 상태 · 15분 보안 카운터 · 4열 구조화 서버 로그 · 원클릭 진단 번들 복사)')">
             <div class="shot-frame wide-frame"><img src="assets/fellomo-admin-ops.png" alt="Fellomo 관리자 웹 운영 센터 서버 로그" /></div>
-            <span class="shot-cap">운영 센터 · 서버 상태 · 실시간 오류/로그 (로컬 예시 데이터)</span>
+            <span class="shot-cap">운영 센터 · 15분 보안 카운터 · 구조화 서버 로그</span>
           </button>
         </div>
       </section>
@@ -1000,7 +1000,7 @@
 
             <rect x="468" y="24" width="260" height="44" rx="6" fill="#f9fafb" stroke="#9ca3af" stroke-width="1.2"/>
             <text x="598" y="42" font-size="10.2" font-weight="700" text-anchor="middle" fill="#111827">Admin Web · React 18 (Vite)</text>
-            <text x="598" y="57" font-size="8.6" text-anchor="middle" fill="#6b7280">운영 20페이지 · AI 비용 통계 · 신고 검토 · 인증 심사</text>
+            <text x="598" y="57" font-size="8.6" text-anchor="middle" fill="#6b7280">운영 20페이지 · AI 비용 · 15분 보안·로그 · 신고/인증 심사</text>
 
             <!-- Arrows down -->
             <line x1="232" y1="68" x2="232" y2="92" stroke="#374151" stroke-width="1.2" marker-end="url(#fa)"/>
@@ -1166,7 +1166,7 @@
             <tr>
               <td><b>자체 번역 모델(NMT) 호스팅</b></td>
               <td>도입 보류</td>
-              <td>초기 트래픽에서 GPU 서버 상시 비용이 더 커서, <b>Flash/Flash-Lite 언어별 분기 + 비용 0원 로컬 추임새 사전</b>으로 비용을 낮췄습니다.</td>
+              <td>초기 트래픽에서 GPU 서버 상시 비용이 더 커서, <b>난이도·언어별 모델 동적 분기 + 비용 0원 로컬 추임새 사전</b>으로 비용을 낮췄습니다.</td>
             </tr>
           </tbody>
         </table>
@@ -1263,7 +1263,7 @@
               <rect x="152" y="14" width="154" height="58" rx="6" fill="#eff6ff" stroke="#2563eb"/>
               <text x="229" y="36" font-size="9.5" font-weight="800" text-anchor="middle" fill="#2563eb">2. Lua 예산 예약</text>
               <text x="229" y="51" font-size="8.2" text-anchor="middle" fill="#374151">RPM 120 · 일 1만 · 동시 8</text>
-              <text x="229" y="63" font-size="8.2" text-anchor="middle" fill="#374151">심사 30% 예약 · 킬스위치</text>
+              <text x="229" y="63" font-size="8.2" text-anchor="middle" fill="#374151">검수 30% 예약 · 킬스위치</text>
               <line x1="306" y1="43" x2="330" y2="43" stroke="#374151" stroke-width="1.2" marker-end="url(#arrL)"/>
 
               <rect x="334" y="14" width="112" height="58" rx="6" fill="#f9fafb" stroke="#374151"/>
