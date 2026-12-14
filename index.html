@@ -1032,7 +1032,7 @@
             <rect x="12" y="216" width="236" height="62" rx="6" fill="#ffffff" stroke="#9ca3af"/>
             <text x="130" y="235" font-size="9.6" font-weight="800" text-anchor="middle" fill="#111827">PostgreSQL (50 엔티티 · 315 마이그레이션)</text>
             <text x="130" y="250" font-size="8.2" text-anchor="middle" fill="#4b5563">AsyncLocalStorage RLS · DomainOutbox</text>
-            <text x="130" y="264" font-size="8.2" text-anchor="middle" fill="#6b7280">6개 스키마 스냅샷 복원(verify-db-v3.cjs)</text>
+            <text x="130" y="264" font-size="8.2" text-anchor="middle" fill="#6b7280">6개 스키마 스냅샷 로컬 복원 검증</text>
 
             <rect x="260" y="216" width="232" height="62" rx="6" fill="#ffffff" stroke="#9ca3af"/>
             <text x="376" y="235" font-size="9.6" font-weight="800" text-anchor="middle" fill="#111827">Redis (ioredis · BullMQ)</text>
@@ -1045,7 +1045,7 @@
             <text x="616" y="264" font-size="8.2" text-anchor="middle" fill="#6b7280">S3 · Sentry · 배포 전 ECS scale-to-zero</text>
           </svg>
         </div>
-        <p class="diagram-note">백엔드(24모듈), Android/iOS 앱(62화면), 관리자 웹(20페이지)을 통합 브랜치(<code>release/2026-11-17</code>)와 자동 검증 스크립트로 묶어 관리합니다.</p>
+        <p class="diagram-note">백엔드(24모듈), Android/iOS 앱(62화면), 관리자 웹(20페이지)을 통합 릴리스 브랜치와 자동 검증 스크립트로 묶어 관리합니다.</p>
       </section>
 
       <!-- BACKEND DESIGN: MODERATION & SECURITY DEFENSES (DIAGRAM ONLY) -->
@@ -1437,7 +1437,7 @@
             <div class="d-sec-title">결과</div>
             <ul class="d-list">
               <li>10만 건 피드 COUNT p95는 <strong>592.7ms → 커버링 인덱스 실험 시 162.6ms(-72.6%)</strong>, BullMQ 대기는 concurrency 4→8 조정으로 <strong>5,622ms → 6ms</strong>로 안정화되어 초기 단계 Kafka·샤딩이 불필요함을 확인했습니다.</li>
-              <li>복구 리허설 도중 구형 검증 스크립트가 <code>public</code> 스키마만 보던 오류를 찾아내 실제 <strong>6개 스키마용 verify-db-v3.cjs</strong>로 고쳤습니다.</li>
+              <li>복구 리허설 도중 구형 검증 스크립트가 <code>public</code> 스키마만 보던 오류를 찾아내 실제 <strong>6개 스키마 전체를 검증하는 복구 스크립트</strong>로 고쳤습니다.</li>
               <li>커버링 인덱스는 운영 RLS 쓰기 비용을 재기 전에 미리 밀어 넣지 않고 우선 후보로만 문서화해 두었습니다.</li>
             </ul>
           </div>
@@ -1803,9 +1803,9 @@
             <rect x="8" y="14" width="166" height="92" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.3"/>
             <text x="91" y="34" font-size="9.6" font-weight="800" text-anchor="middle" fill="#2563eb">1. 앞단 확인 · 규칙</text>
             <text x="91" y="51" font-size="8.2" text-anchor="middle" fill="#111827">현장·법적 제약 먼저 확인</text>
-            <text x="91" y="65" font-size="8.1" text-anchor="middle" fill="#4b5563">CLAUDE.md · AGENTS.md</text>
-            <text x="91" y="79" font-size="8.1" text-anchor="middle" fill="#4b5563">격리 worktree · OpenAPI 계약</text>
-            <text x="91" y="93" font-size="7.9" text-anchor="middle" fill="#6b7280">통합 브랜치 직접 수정 금지</text>
+            <text x="91" y="65" font-size="8.1" text-anchor="middle" fill="#4b5563">프로젝트 규칙 · 체크리스트</text>
+            <text x="91" y="79" font-size="8.1" text-anchor="middle" fill="#4b5563">브랜치 격리 · OpenAPI 계약</text>
+            <text x="91" y="93" font-size="7.9" text-anchor="middle" fill="#6b7280">릴리스 브랜치 직접 수정 금지</text>
 
             <line x1="174" y1="60" x2="196" y2="60" stroke="#374151" stroke-width="1.2" marker-end="url(#wf)"/>
 
@@ -1832,7 +1832,7 @@
             <!-- Step 4 -->
             <rect x="570" y="14" width="162" height="92" rx="6" fill="#ffffff" stroke="#374151" stroke-width="1.3"/>
             <text x="651" y="34" font-size="9.6" font-weight="800" text-anchor="middle" fill="#111827">4. 뒷단 검증 · 실측</text>
-            <text x="651" y="51" font-size="8.1" text-anchor="middle" fill="#374151">gate.cjs (diff·any·enum)</text>
+            <text x="651" y="51" font-size="8.1" text-anchor="middle" fill="#374151">자동 게이트 (diff·any·enum)</text>
             <text x="651" y="65" font-size="8.1" text-anchor="middle" fill="#4b5563">외부망·AWS 이탈 차단(egress)</text>
             <text x="651" y="79" font-size="8.1" text-anchor="middle" fill="#4b5563">534 Jest · 665 앱 · 48 pytest</text>
             <text x="651" y="93" font-size="8.1" text-anchor="middle" fill="#4b5563">10만 건 실측 · 6스키마 복원</text>
@@ -1842,7 +1842,7 @@
             <text x="370" y="138" font-size="8.4" font-weight="600" text-anchor="middle" fill="#374151">버그가 나면: 직접 재현 → 원인 확인 → 수정 → 회귀 테스트·훅에 고정 (확인한 것과 추측한 것을 나눠서 기록)</text>
           </svg>
         </div>
-        <p class="diagram-note">실제 프로젝트 폴더의 <code>CLAUDE.md</code>, <code>AGENTS.md</code>, <code>.claude/hooks/</code>, <code>backend/scripts/gate.cjs</code> 구성을 그대로 정리했습니다.</p>
+        <p class="diagram-note">실제 개발 환경에서 운영 중인 프로젝트 규칙 문서, 도구 실행 훅, 자동 검증 게이트 구성을 그대로 정리했습니다.</p>
       </section>
 
       <!-- Block 1: Mistakes that shaped the rules -->
@@ -1858,11 +1858,11 @@
           </li>
           <li>
             <strong>말로 주의하는 대신 훅으로 명령을 막아 뒀습니다</strong>
-            PowerShell로 소스 파일을 건드리다 한글 UTF-8이 CP949로 깨진 적이 있고, junction 링크로 공유하는 <code>node_modules</code>가 <code>npm ci</code>·<code>git worktree remove</code>에 같이 날아갈 위험도 있었습니다. <code>PreToolUse</code> 훅(<code>ps-content-guard.mjs</code>, <code>bash-guards.mjs</code>)으로 해당 명령과 AWS CLI 직접 실행을 아예 못 돌리게 막고 테스트까지 붙여 뒀습니다.
+            PowerShell로 소스 파일을 건드리다 한글 UTF-8이 CP949로 깨진 적이 있고, 심볼릭 링크로 공유하는 의존성 폴더가 잘못된 삭제·설치 명령에 같이 날아갈 위험도 있었습니다. 도구 실행 전 훅(<code>PreToolUse</code>)으로 해당 명령과 운영 AWS CLI 직접 실행을 아예 못 돌리게 막고, 훅 자체에도 회귀 테스트를 붙여 뒀습니다.
           </li>
           <li>
             <strong>AI가 “안전하다”고 해도 직접 확인한 것만 믿습니다</strong>
-            보안 점검 때 서브에이전트가 주석만 읽고 “안전”이라 보고했는데 실제로는 가드가 꺼져 있던 일이 있었습니다. 이후 <code>CLAUDE.md</code>에 직접 실행해 확인한 것(<code>CONFIRMED</code>)과 코드만 보고 추측한 것(<code>SUSPECTED</code>), 한 일과 안 한 일을 반드시 나눠 적게 했습니다.
+            보안 점검 때 서브에이전트가 주석만 읽고 “안전”이라 보고했는데 실제로는 가드가 꺼져 있던 일이 있었습니다. 이후 프로젝트 규칙에 직접 실행해 확인한 것(<code>CONFIRMED</code>)과 코드만 보고 추측한 것(<code>SUSPECTED</code>), 한 일과 안 한 일을 반드시 나눠 적게 했습니다.
           </li>
         </ul>
       </section>
@@ -1877,29 +1877,29 @@
           <thead>
             <tr>
               <th style="width:136px;">단계</th>
-              <th style="width:186px;">실제 파일·장치</th>
+              <th style="width:186px;">적용 방식</th>
               <th>무엇을 막고 확인하는지</th>
             </tr>
           </thead>
           <tbody>
             <tr>
               <td><b>브랜치 격리</b></td>
-              <td><code>AGENTS.md</code><br/><code>release/2026-11-17</code></td>
-              <td>통합 브랜치는 직접 건드리지 않고 <code>fix/&lt;주제&gt;-&lt;날짜&gt;</code> 격리 worktree에서 작업합니다. 검증이 끝난 뒤에만 <code>--no-ff</code>로 합칩니다.</td>
+              <td>릴리스 브랜치 분리<br/>격리 작업트리</td>
+              <td>통합 릴리스 브랜치는 직접 건드리지 않고 작업별 격리 브랜치에서 수정합니다. 테스트·타입 검증을 통과한 뒤에만 <code>--no-ff</code>로 합칩니다.</td>
             </tr>
             <tr>
               <td><b>편집·종료 훅</b></td>
-              <td><code>post-edit-guards.mjs</code><br/><code>stop-tsc-gate.mjs</code></td>
-              <td>파일 저장 직후 미지원 문자나 7개 언어 로케일 계약(<code>check-locale-contract.cjs</code>) 깨짐을 잡고, 턴이 끝나기 전에 <code>tsc --noEmit</code>을 자동으로 돌립니다.</td>
+              <td>저장 직후 검사 훅<br/>종료 전 타입 게이트</td>
+              <td>파일 저장 직후 미지원 문자나 7개 언어 로케일 계약 깨짐을 잡고, 작업이 끝나기 전에 <code>tsc --noEmit</code>을 자동으로 돌립니다.</td>
             </tr>
             <tr>
               <td><b>통합 검증</b></td>
-              <td><code>scripts/gate.cjs</code><br/><code>gate-egress-guard.cjs</code></td>
+              <td>자동 검증 게이트<br/>외부망 이탈 차단</td>
               <td>추가된 줄의 새 <code>any</code>·주석·enum 불일치를 확인하고, 테스트 도중 외부 네트워크나 AWS로 요청이 새지 않게 막은 상태에서 Jest·node 테스트를 돌립니다.</td>
             </tr>
             <tr>
               <td><b>계약 · 테스트</b></td>
-              <td><code>verify_contracts.py</code><br/>자동 테스트 스위트</td>
+              <td>OpenAPI 계약 CI<br/>자동 테스트 스위트</td>
               <td>MoodWall 4인 팀에서 감정 모델이 두 번 바뀌는 동안 OpenAPI 계약 CI로 깨짐을 막았고, Fellomo 534 Jest·앱 665·MoodWall 48 pytest/16 Vitest로 회귀를 잡습니다.</td>
             </tr>
             <tr>
