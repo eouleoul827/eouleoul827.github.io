@@ -947,15 +947,15 @@
             <div class="shot-frame phone-aspect"><img src="assets/fellomo-home-1117.png" alt="Fellomo 홈 화면" /></div>
             <span class="shot-cap">홈</span>
           </button>
-          <button type="button" class="shot-btn" onclick="openLightbox('assets/fellomo-board-1117.png', 'Fellomo 앱 — 자유 게시판 (전체 / 내 학교만 필터 · 번역 잔량 표시)')">
+          <button type="button" class="shot-btn" onclick="openLightbox('assets/fellomo-board-1117.png', 'Fellomo 앱 — 자유 게시판 (제목 7언어 사전번역 · 본문 원문 미리보기 · 번역 잔량 표시)')">
             <div class="shot-frame phone-aspect"><img src="assets/fellomo-board-1117.png" alt="Fellomo 자유 게시판 화면" /></div>
             <span class="shot-cap">게시판</span>
           </button>
-          <button type="button" class="shot-btn" onclick="openLightbox('assets/fellomo-translation-1117.png', 'Fellomo 앱 — 7개 언어 자동번역 상세 (원문 보기 토글 · 번역 잔량 · 품질 피드백)')">
+          <button type="button" class="shot-btn" onclick="openLightbox('assets/fellomo-translation-1117.png', 'Fellomo 앱 — 7개 언어 자동번역 상세 (제목 탭 무료 전환 · 본문 아이콘 토글 · 모노톤 품질 평가)')">
             <div class="shot-frame phone-aspect"><img src="assets/fellomo-translation-1117.png" alt="Fellomo 7개 언어 자동번역 화면" /></div>
             <span class="shot-cap">7개 언어 자동번역</span>
           </button>
-          <button type="button" class="shot-btn" onclick="openLightbox('assets/fellomo-chat-1117.png', 'Fellomo 앱 — 실시간 다국어 그룹 채팅')">
+          <button type="button" class="shot-btn" onclick="openLightbox('assets/fellomo-chat-1117.png', 'Fellomo 앱 — 실시간 다국어 그룹 채팅 (600키 시인성 2D 캐릭터 · 메시지별 번역)')">
             <div class="shot-frame phone-aspect"><img src="assets/fellomo-chat-1117.png" alt="Fellomo 실시간 채팅 화면" /></div>
             <span class="shot-cap">실시간 채팅</span>
           </button>
@@ -965,15 +965,15 @@
           </button>
         </div>
 
-        <div class="shot-group-label spaced">관리자 웹 · React 18 운영 도구 20페이지 중 2화면 (AI 비용 통계 · 콘텐츠/신고 검토)</div>
+        <div class="shot-group-label spaced">관리자 웹 · React 18 운영 도구 20페이지 중 2화면 (AI 비용 통계 · 서버 상태/로그)</div>
         <div class="admin-grid">
           <button type="button" class="shot-btn" onclick="openLightbox('assets/fellomo-admin-cost.png', 'Fellomo 관리자 웹 — AI 비용·품질 통계 (Flash / Flash-Lite / Embedding 추이 · 캐시 절감)')">
             <div class="shot-frame wide-frame"><img src="assets/fellomo-admin-cost.png" alt="Fellomo 관리자 웹 AI 비용 통계" /></div>
             <span class="shot-cap">AI 비용 · 품질 통계 (로컬 예시 데이터)</span>
           </button>
-          <button type="button" class="shot-btn" onclick="openLightbox('assets/fellomo-admin-queue.png', 'Fellomo 관리자 웹 — 콘텐츠·신고 검토 대기열 (AI 판정 · 이의제기 · 이미지 미분석 처리)')">
-            <div class="shot-frame wide-frame"><img src="assets/fellomo-admin-queue.png" alt="Fellomo 관리자 웹 콘텐츠 검토" /></div>
-            <span class="shot-cap">콘텐츠 · 신고 검토 대기열 (로컬 예시 데이터)</span>
+          <button type="button" class="shot-btn" onclick="openLightbox('assets/fellomo-admin-ops.png', 'Fellomo 관리자 웹 — 운영 센터 (서버·DB·Redis 상태 · 1시간 요청/오류/p95 · 구조화 서버 로그)')">
+            <div class="shot-frame wide-frame"><img src="assets/fellomo-admin-ops.png" alt="Fellomo 관리자 웹 운영 센터 서버 로그" /></div>
+            <span class="shot-cap">운영 센터 · 서버 상태 · 실시간 오류/로그 (로컬 예시 데이터)</span>
           </button>
         </div>
       </section>
@@ -1358,6 +1358,7 @@
               <li>Refresh Lua(<code>refresh-family.ts</code>)에서는 첫 쓰기 전에 키 타입·JSON·만료 시각을 먼저 검사하고, 모바일 네트워크 재전송을 고려해 5분 유예(replay grace)와 비밀번호 변경 시 전 기기 푸시 토큰 회수를 묶었습니다.</li>
               <li>다른 사용자·학교 데이터 간 교차 조회를 막기 위해 <code>AsyncLocalStorage</code> 기반 PostgreSQL FORCE RLS를 적용하고, 학교 인증은 재학증명서 심사 흐름으로 단순화했습니다.</li>
               <li>앱 쪽은 <code>check:i18n</code>, <code>check:release</code>, 콜드스타트 소켓·푸시 복구·계정 경합 등 <strong>665개 자동 테스트</strong>를 빌드 전에 돌려 수동 확인에 기대지 않게 했습니다.</li>
+              <li><strong>채팅 600키 2D 아바타 &amp; 게시글 번역 UX 분리 (Android·iOS 동시 반영)</strong>: 50명+ 그룹 채팅에서 한눈에 화자를 구분하도록 DB 마이그레이션 없이 배경 6 × 옷 6 × 액세서리 5 × 머리색 4 = <strong>600개 1차 시인성 키</strong>(전체 43,200조합) 단계별 중복 0 할당기와 둥근 플랫 2D 캐릭터로 개편했습니다. 게시글 상세는 무료 제목 사전번역(제목 탭 원문 전환)과 본문 번역(작성자 줄 <code>[文A]</code> 아이콘 토글) 역할을 분리하고, 번역 평가 위젯도 모노톤 아이콘과 48dp 터치 영역으로 정리했습니다.</li>
             </ul>
           </div>
 
