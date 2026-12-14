@@ -195,6 +195,14 @@
 
     .stack-row span:first-child { color: var(--muted); font-weight: 600; }
     .stack-row span:last-child { color: var(--body); }
+    .cert-list { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .cert-pill {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 2px 8px; border-radius: 7px; font-size: 12.6px; font-weight: 600;
+      background: #f3f4f6; color: #374151; line-height: 1.45;
+    }
+    .cert-pill.key { background: #eff6ff; color: #1d4ed8; }
+    .cert-pill em { font-style: normal; font-size: 11.4px; font-weight: 500; opacity: 0.72; }
 
     /* Home Project List (Clean entry cards — click to enter detail view) */
     .section-head {
@@ -797,7 +805,7 @@
         <div>
           <div class="meta-label">자격 및 주요 사용 기술</div>
           <div class="meta-list">
-            <div class="stack-row"><span>자격증</span><span>정보처리기사 (26.09) · 투자자산운용사 (24.06) · 컴퓨터활용능력 1급 (22.09)</span></div>
+            <div class="stack-row"><span>자격증</span><div class="cert-list"><span class="cert-pill key">정보처리기사 <em>26.09</em></span><span class="cert-pill key">투자자산운용사 <em>24.06</em></span><span class="cert-pill">컴퓨터활용능력 1급 <em>22.09</em></span></div></div>
             <div class="stack-row"><span>Backend</span><span>TypeScript, Node.js, NestJS, Python, FastAPI, WebSocket</span></div>
             <div class="stack-row"><span>Client</span><span>React, React Native (Expo), TanStack Query</span></div>
             <div class="stack-row"><span>DB·Infra</span><span>PostgreSQL, Redis, Docker, AWS, GitHub Actions</span></div>
@@ -1260,7 +1268,7 @@
 
               <rect x="334" y="14" width="112" height="58" rx="6" fill="#f9fafb" stroke="#374151"/>
               <text x="390" y="36" font-size="9.5" font-weight="700" text-anchor="middle" fill="#111827">3. BullMQ 번역</text>
-              <text x="390" y="51" font-size="8.2" text-anchor="middle" fill="#6b7280">비동기 사전번역</text>
+              <text x="390" y="51" font-size="8.2" text-anchor="middle" fill="#6b7280">제목 비동기 사전번역</text>
               <text x="390" y="63" font-size="8.2" text-anchor="middle" fill="#6b7280">피드 진입 호출 0</text>
               <line x1="446" y1="43" x2="470" y2="43" stroke="#374151" stroke-width="1.2" marker-end="url(#arrL)"/>
 
@@ -1288,8 +1296,8 @@
               <li>실제 프롬프트로 약 90회 번역을 대조해 자주 틀리는 표현(전세→월세, 베트남 <code>9/3</code> 날짜 뒤집힘, 카톡 ID→전화번호, 중국어 완료/제출 구분)을 찾아 대조 예문과 용어집에 넣었습니다.</li>
               <li>잘못 막는 것보다 놓치는 게 덜 위험하다고 보고 3단계 출력 언어 가드(<code>output-language-guard.ts</code>)를 둬, 우즈베크어 영어 이탈 재현을 <strong>20/20(영어 오탐 0/20)</strong>까지 맞췄습니다.</li>
               <li>채팅에 자주 나오는 추임새(<code>ㅋㅋㅋ</code>, <code>ㅊㅋ</code>, <code>ㄱㅅ</code> 등)는 LLM을 부르지 않고 7개 언어 로컬 사전(<code>translation-local.ts</code>)으로 비용 0원에 처리했고, 베트남어 금액은 <code>BigInt</code>로 숫자가 바뀌지 않았는지 다시 확인했습니다.</li>
-              <li>게시글 한국어·중국어는 Flash, 나머지 언어와 채팅은 Flash-Lite로 나누고, Redis Lua(<code>gemini-budget.ts</code>)로 RPM(120)·일 1만 건·동시 8건·<strong>검수용 30% 예약 풀</strong>·긴급 중단을 묶었습니다. 자체 번역 모델 호스팅은 비용과 운영 부담 때문에 지금은 보류했습니다.</li>
-              <li>글을 올리면 검수를 통과한 글만 BullMQ로 뒤에서 미리 번역하고(원문이 수정되면 이전 번역 저장 취소) Redis에 90일 캐시해, 피드를 열 때 실시간 LLM 대기 없이 바로 보이게 했습니다.</li>
+              <li>기본 번역은 경량 고속 모델(Flash-Lite 계열)로 처리하되, <strong>언어유희·초성 슬랭·야민정음·한영 오타·다중 문자 혼용·260자 이상 장문</strong>을 감지하거나 <strong>저자원 언어(우즈베크·몽골·미얀마) 게시글</strong>일 때만 상위 모델(Smart Flash + 원문 정규화 스키마)로 자동 승격하도록 라우팅했습니다. Redis Lua(<code>gemini-budget.ts</code>)로 RPM(120)·일 1만 건·동시 8건·<strong>검수용 30% 예약 풀</strong>·긴급 중단을 묶었고, 자체 모델 호스팅은 비용과 운영 부담 때문에 보류했습니다.</li>
+              <li>글을 올리면 검수를 통과한 글의 <strong>제목(미리보기)만</strong> BullMQ로 뒤에서 미리 번역해 저장하고(도중에 원문이 수정되거나 숨김 처리되면 조건부 업데이트로 저장 취소), 본문·채팅은 요청 시 번역한 뒤 Redis에 90일 캐시(성공 이력은 PostgreSQL에 보존해 만료 후 재과금 방지)해 피드 진입 대기 없이 바로 보이게 했습니다.</li>
             </ul>
           </div>
 
