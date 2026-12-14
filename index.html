@@ -320,6 +320,7 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
+      align-items: start;
     }
 
     .thumb-frame {
@@ -329,12 +330,9 @@
       background: #ffffff;
     }
 
-    .thumb-frame.phone { aspect-ratio: 9 / 17.5; }
     .thumb-frame img {
       width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: top center;
+      height: auto;
       display: block;
     }
     .thumb-wide img { height: auto; object-fit: contain; }
@@ -445,8 +443,9 @@
     /* Screenshots inside detail page */
     .phone-grid {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 14px;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+      align-items: start;
     }
 
     .admin-grid {
@@ -489,14 +488,12 @@
     }
 
     .shot-btn:hover .shot-frame { border-color: var(--accent); }
-    .shot-frame.phone-aspect { aspect-ratio: 9 / 19; }
-    .shot-frame.student-aspect { aspect-ratio: 9 / 14; background: #17213c; }
+    .shot-frame.phone-aspect { aspect-ratio: auto; }
+    .shot-frame.student-aspect { aspect-ratio: auto; background: #17213c; }
 
     .shot-frame img {
       width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: top center;
+      height: auto;
       display: block;
     }
 
@@ -892,7 +889,7 @@
 
       <nav class="toc-strip" aria-label="Fellomo 상세 목차">
         <a href="#fellomo-why"><b>기획·회고</b> 왜 만들었나</a>
-        <a href="#fellomo-screens"><b>실물 화면</b> 앱 4 · 관리자 웹 2</a>
+        <a href="#fellomo-screens"><b>실물 화면</b> 앱 5 · 관리자 웹 2</a>
         <a href="#fellomo-arch"><b>구조</b> 전체 아키텍처</a>
         <a href="#fellomo-backend"><b>보안·검수</b> 모더레이션 · 방어</a>
         <a href="#fellomo-tradeoffs"><b>판단</b> 안 쓴 기술과 이유</a>
@@ -936,13 +933,17 @@
           <span>눌러서 크게 볼 수 있습니다 · 로컬 예시 데이터 기준</span>
         </div>
 
-        <div class="shot-group-label">모바일 앱 · React Native 62개 화면(7개 언어) 중 핵심 4화면</div>
+        <div class="shot-group-label">모바일 앱 · React Native 62개 화면(7개 언어) 중 핵심 5화면 (실제 비율 그대로)</div>
         <div class="phone-grid">
-          <button type="button" class="shot-btn" onclick="openLightbox('assets/fellomo-home-1117.png', 'Fellomo 앱 — 홈 (오늘의 할 일 · 오늘의 한국어 · 게시판)')">
+          <button type="button" class="shot-btn" onclick="openLightbox('assets/fellomo-home-1117.png', 'Fellomo 앱 — 홈 (오늘의 할 일 · 오늘의 한국어 · 게시판 · 인기글)')">
             <div class="shot-frame phone-aspect"><img src="assets/fellomo-home-1117.png" alt="Fellomo 홈 화면" /></div>
             <span class="shot-cap">홈</span>
           </button>
-          <button type="button" class="shot-btn" onclick="openLightbox('assets/fellomo-translation-1117.png', 'Fellomo 앱 — 7개 언어 자동번역 상세 (원문 보기 토글 · 번역 잔량 표시)')">
+          <button type="button" class="shot-btn" onclick="openLightbox('assets/fellomo-board-1117.png', 'Fellomo 앱 — 자유 게시판 (전체 / 내 학교만 필터 · 번역 잔량 표시)')">
+            <div class="shot-frame phone-aspect"><img src="assets/fellomo-board-1117.png" alt="Fellomo 자유 게시판 화면" /></div>
+            <span class="shot-cap">게시판</span>
+          </button>
+          <button type="button" class="shot-btn" onclick="openLightbox('assets/fellomo-translation-1117.png', 'Fellomo 앱 — 7개 언어 자동번역 상세 (원문 보기 토글 · 번역 잔량 · 품질 피드백)')">
             <div class="shot-frame phone-aspect"><img src="assets/fellomo-translation-1117.png" alt="Fellomo 7개 언어 자동번역 화면" /></div>
             <span class="shot-cap">7개 언어 자동번역</span>
           </button>
