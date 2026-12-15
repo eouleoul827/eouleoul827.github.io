@@ -30,7 +30,7 @@
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: auto; }
     a { color: inherit; text-decoration: none; }
     button { font-family: inherit; cursor: pointer; background: none; border: none; color: inherit; }
 
@@ -62,13 +62,41 @@
 
     /* Top bar */
     .topbar {
-      position: sticky;
+      position: fixed;
       top: 0;
-      z-index: 30;
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(8px);
+      left: 0;
+      right: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--line);
+      color: var(--ink);
+      transition: background 0.22s ease, color 0.22s ease, border-color 0.22s ease;
     }
+
+    body.fellomo-hero-top .topbar {
+      background: rgba(17, 19, 23, 0.84);
+      border-bottom-color: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+    }
+
+    body.fellomo-hero-top .brand { color: #ffffff; }
+    body.fellomo-hero-top .nav { color: rgba(255, 255, 255, 0.72); }
+    body.fellomo-hero-top .nav a:hover,
+    body.fellomo-hero-top .nav button:hover,
+    body.fellomo-hero-top .nav .active { color: #ffffff; }
+
+    .topbar-progress {
+      position: absolute;
+      left: 0;
+      bottom: -1px;
+      height: 2px;
+      width: 0%;
+      background: #111827;
+      pointer-events: none;
+    }
+
+    body.fellomo-hero-top .topbar-progress { background: rgba(255, 255, 255, 0.45); }
 
     .topbar-inner {
       max-width: 860px;
@@ -99,8 +127,272 @@
     .nav a:hover, .nav button:hover, .nav .active { color: var(--ink); font-weight: 600; }
 
     /* Views */
-    .view { display: none; padding: 52px 0 84px; }
+    .view { display: none; padding: 104px 0 84px; }
     .view.active { display: block; }
+    #view-fellomo { padding: 0; background: #111317; }
+
+    /* ==================== FELLOMO 100VH MATTE STICKY CURTAIN HERO ==================== */
+    .fellomo-hero-sticky {
+      position: sticky;
+      top: 0;
+      z-index: 1;
+      width: 100%;
+      height: 100vh;
+      min-height: 620px;
+      background: #111317;
+      color: #ffffff;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+    }
+
+    .fellomo-hero-inner {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 52px 32px 24px;
+      display: grid;
+      grid-template-columns: 392px 1fr;
+      align-items: center;
+      gap: 40px;
+      will-change: transform, opacity;
+      transform-origin: center center;
+    }
+
+    .fh-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      z-index: 5;
+    }
+
+    .fh-kicker {
+      font-size: 12.8px;
+      font-weight: 500;
+      color: #9ca3af;
+      letter-spacing: -0.01em;
+    }
+
+    .fh-title {
+      font-size: 50px;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1.1;
+      color: #ffffff;
+    }
+
+    .fh-subtitle {
+      font-size: 20px;
+      font-weight: 600;
+      color: #e5e7eb;
+      letter-spacing: -0.025em;
+      line-height: 1.46;
+      margin-top: -4px;
+    }
+
+    .fh-desc {
+      font-size: 14.5px;
+      line-height: 1.75;
+      color: #9ca3af;
+    }
+
+    .fh-stack {
+      font-size: 12.4px;
+      color: #71717a;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+    }
+
+    .fh-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .fh-btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #ffffff;
+      color: #111317;
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 10px 18px;
+      border-radius: 8px;
+      transition: opacity 0.15s ease;
+    }
+
+    .fh-btn-primary:hover { opacity: 0.9; }
+
+    .fh-btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      color: #d4d4d8;
+      border: 1px solid #2e323b;
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 10px 16px;
+      border-radius: 8px;
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .fh-btn-ghost:hover { border-color: #525866; color: #ffffff; }
+
+    /* Right Showcase: 3 Identical-Size Non-Overlapping Unclipped 750:1624 Phones */
+    .fh-visual {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px 0;
+    }
+
+    .fh-phones {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      transform: rotate(10deg);
+      will-change: transform;
+    }
+
+    .fh-phone {
+      flex-shrink: 0;
+      width: fit-content;
+      background: #0a0b0e;
+      border-radius: 30px;
+      padding: 7px;
+      box-shadow:
+        0 26px 52px rgba(0, 0, 0, 0.58),
+        0 0 0 1px rgba(255, 255, 255, 0.14);
+      transition: box-shadow 0.18s ease;
+      cursor: pointer;
+    }
+
+    .fh-phone:hover {
+      box-shadow:
+        0 30px 60px rgba(0, 0, 0, 0.72),
+        0 0 0 1px rgba(255, 255, 255, 0.28);
+    }
+
+    .fh-phone .screen {
+      position: relative;
+      width: 170px;
+      aspect-ratio: 750 / 1624;
+      border-radius: 23px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+
+    .fh-phone .screen img {
+      width: 100%;
+      height: 100%;
+      object-fit: fill;
+      display: block;
+    }
+
+    .fh-phone .island {
+      position: absolute;
+      top: 6px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 46px;
+      height: 13px;
+      background: #0a0b0e;
+      border-radius: 999px;
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    .fh-phone-1 { transform: translateY(20px); }
+    .fh-phone-2 { transform: translateY(-6px); }
+    .fh-phone-3 { transform: translateY(-32px); }
+
+    .fh-scroll-cue {
+      position: absolute;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 10;
+      font-size: 11.5px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      color: #71717a;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      pointer-events: none;
+    }
+
+    .fh-scroll-line {
+      width: 1px;
+      height: 20px;
+      background: #3f4450;
+    }
+
+    /* Rising White Curtain Sheet */
+    .fellomo-sheet {
+      position: relative;
+      z-index: 20;
+      background: #ffffff;
+      border-radius: 28px 28px 0 0;
+      box-shadow: 0 -24px 60px rgba(0, 0, 0, 0.34);
+      margin-top: 0;
+      padding: 52px 0 84px;
+      min-height: 100vh;
+    }
+
+    /* Monochrome 4-col Metric Strip inside Fellomo Sheet */
+    .metric-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: var(--line);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      overflow: hidden;
+      margin-bottom: 26px;
+    }
+
+    .metric-cell { background: #ffffff; padding: 17px 16px; }
+    .metric-num { font-size: 19px; font-weight: 800; letter-spacing: -0.03em; color: var(--ink); margin-bottom: 4px; }
+    .metric-label { font-size: 12px; color: var(--muted); line-height: 1.46; }
+
+    /* Clean Demo Video Player */
+    .demo-video-frame {
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: #f5f6f8;
+    }
+
+    .demo-video-frame video {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    @media (max-width: 1080px) {
+      .fellomo-hero-inner { grid-template-columns: 350px 1fr; gap: 24px; }
+      .fh-phone .screen { width: 146px; }
+      .fh-phones { gap: 14px; }
+    }
+
+    @media (max-width: 860px) {
+      .fellomo-hero-sticky { position: relative; height: auto; min-height: 0; padding: 76px 0 56px; }
+      .fellomo-hero-inner { grid-template-columns: 1fr; padding: 0 22px; gap: 32px; }
+      .fh-phones { transform: none; gap: 12px; }
+      .fh-phone-1, .fh-phone-2, .fh-phone-3 { transform: none; }
+      .fh-phone .screen { width: 112px; border-radius: 18px; }
+      .fh-phone { border-radius: 23px; padding: 5px; }
+      .fh-phone .island { width: 32px; height: 9px; top: 4px; }
+      .fh-scroll-cue { display: none; }
+      .fellomo-sheet { margin-top: 0; border-radius: 20px 20px 0 0; padding-top: 36px; }
+      .metric-strip { grid-template-columns: repeat(2, 1fr); }
+    }
 
     /* Home Header */
     .doc-header {
@@ -673,6 +965,9 @@
 
     /* Footer */
     footer {
+      position: relative;
+      z-index: 25;
+      background: #ffffff;
       border-top: 1px solid var(--line);
       padding: 24px 0 40px;
       font-size: 13px;
@@ -765,6 +1060,7 @@
         <a href="https://github.com/eouleoul827" target="_blank" rel="noopener">GitHub ↗</a>
       </nav>
     </div>
+    <div class="topbar-progress" id="scrollProg"></div>
   </header>
 
   <!-- ==================== VIEW 1: HOME (CLEAN OVERVIEW ONLY) ==================== -->
@@ -878,18 +1174,71 @@
 
   <!-- ==================== VIEW 2: FELLOMO DETAIL ==================== -->
   <main id="view-fellomo" class="view">
-    <div class="wrap">
+    <!-- 100vh Full-Bleed Matte Charcoal Sticky Curtain Hero -->
+    <section class="fellomo-hero-sticky" id="fellomoHeroSticky">
+      <div class="fellomo-hero-inner" id="fellomoHeroInner">
+        <div class="fh-copy">
+          <div class="fh-kicker">01 · 1인 개발 · 2026.08– (2027.02 배포 예정)</div>
+          <h1 class="fh-title">Fellomo</h1>
+          <p class="fh-subtitle">언어 장벽 없는<br />외국인 유학생 캠퍼스 커뮤니티</p>
+          <p class="fh-desc">
+            한국 대학 외국인 유학생이 자기 모국어(한국어·영어·중국어·베트남어·우즈베크어·몽골어·미얀마어)로
+            글을 쓰고 실시간으로 대화하는 7개 언어 자동번역 앱·서버 플랫폼입니다.
+          </p>
+          <div class="fh-stack">NestJS · React Native · PostgreSQL · Redis · Socket.IO · AWS</div>
+          <div class="fh-actions">
+            <a href="#fellomo-sheet-top" class="fh-btn-primary">본문 내려보기 ↓</a>
+            <a href="https://github.com/eouleoul827/fellomo-core-samples" target="_blank" rel="noopener" class="fh-btn-ghost">핵심 코드 발췌 ↗</a>
+          </div>
+        </div>
+
+        <div class="fh-visual">
+          <div class="fh-phones" id="fhPhones">
+            <button type="button" class="fh-phone fh-phone-1" onclick="openLightbox('assets/fellomo-home-1117.png', 'Fellomo 앱 — 홈 (오늘의 할 일 · 오늘의 한국어 · 게시판 · 인기글)')">
+              <div class="screen"><div class="island"></div><img src="assets/fellomo-home-1117.png" alt="Fellomo 홈 화면" /></div>
+            </button>
+            <button type="button" class="fh-phone fh-phone-2" onclick="openLightbox('assets/fellomo-translation-1117.png', 'Fellomo 앱 — 7개 언어 자동번역 상세 (제목 탭 무료 전환 · 본문 아이콘 토글 · 모노톤 품질 평가)')">
+              <div class="screen"><div class="island"></div><img src="assets/fellomo-translation-1117.png" alt="Fellomo 7개 언어 자동번역 화면" /></div>
+            </button>
+            <button type="button" class="fh-phone fh-phone-3" onclick="openLightbox('assets/fellomo-chat-1117.png', 'Fellomo 앱 — 실시간 다국어 그룹 채팅 (600키 시인성 2D 캐릭터 · 메시지별 번역)')">
+              <div class="screen"><div class="island"></div><img src="assets/fellomo-chat-1117.png" alt="Fellomo 실시간 채팅 화면" /></div>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="fh-scroll-cue" id="fhScrollCue">
+        <span>SCROLL</span>
+        <span class="fh-scroll-line"></span>
+      </div>
+    </section>
+
+    <!-- Rising Pure White Curtain Sheet (Full Engineering Content) -->
+    <div class="fellomo-sheet" id="fellomoSheet">
+    <div class="wrap" id="fellomo-sheet-top" style="scroll-margin-top:68px;">
       <div class="detail-back-bar">
         <button type="button" class="back-btn" onclick="navigate('home')">← 프로젝트 목록으로</button>
         <a href="https://github.com/eouleoul827/fellomo-core-samples" target="_blank" rel="noopener" class="detail-ext">핵심 코드 발췌 (GitHub) ↗</a>
       </div>
 
-      <h1 class="detail-title">Fellomo (펠로모)</h1>
-      <div class="detail-subtitle">1인 개발 · 2026.08– (2027.02 배포 예정) · NestJS 11, React Native 0.86, React 18, PostgreSQL, Redis, BullMQ, Socket.IO, AWS</div>
-      <p class="detail-intro">
-        한국 대학 외국인 유학생이 자기 모국어(한국어·영어·중국어·베트남어·우즈베크어·몽골어·미얀마어)로 글을 쓰고 읽는 <strong>7개 언어 자동번역 커뮤니티</strong>입니다.
-        Android/iOS 앱, NestJS 서버, 실시간 채팅, LLM 번역·검수, 학교 인증, 관리자 웹까지 혼자 만들고 검증했습니다.
-      </p>
+      <div class="metric-strip">
+        <div class="metric-cell">
+          <div class="metric-num">24모듈 · 62화면</div>
+          <div class="metric-label">NestJS 50엔티티(6스키마)<br/>RN 앱 · 관리자 20페이지</div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-num">534 + 665</div>
+          <div class="metric-label">백엔드 Jest · 모바일 앱<br/>자동 테스트 &amp; 빌드 게이트</div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-num">7개 언어</div>
+          <div class="metric-label">출력 언어 가드(uz 20/20)<br/>Redis Lua 예산·킬스위치</div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-num">10만 건 실측</div>
+          <div class="metric-label">로컬 19개 부하 시나리오<br/>6스키마 백업 복구 리허설</div>
+        </div>
+      </div>
 
       <div class="kv-block">
         <div class="kv-row"><span class="kv-k">전체 규모</span><span class="kv-v"><strong>백엔드 24개 모듈 · 50개 엔티티(6개 스키마)</strong> · 모바일 <strong>62개 화면(7언어)</strong> · 관리자 웹 20페이지</span></div>
@@ -900,6 +1249,7 @@
 
       <nav class="toc-strip" aria-label="Fellomo 상세 목차">
         <a href="#fellomo-why"><b>기획·회고</b> 왜 만들었나</a>
+        <a href="#fellomo-demo"><b>앱 시연</b> 22초 영상</a>
         <a href="#fellomo-screens"><b>실물 화면</b> 앱 5 · 관리자 웹 2</a>
         <a href="#fellomo-arch"><b>구조</b> 전체 아키텍처</a>
         <a href="#fellomo-backend"><b>보안·검수</b> 모더레이션 · 방어</a>
@@ -935,6 +1285,18 @@
             핵심 기능 개발과 백엔드·앱 자동 테스트, 10만 건 로컬 부하 실측, 백업 복구 리허설까지 마쳐 둔 상태입니다. 공개 전 유휴 비용을 줄이려고 AWS ECS를 잠시 내려 두었으며, 이제 <strong>운영 서버 재가동 → Android·iOS 스토어 심사 제출 및 실기기 점검 → 2027년 2월 개강 시점 공개</strong>만 남아 있습니다.
           </li>
         </ul>
+      </section>
+
+      <!-- LIVE APP DEMO VIDEO -->
+      <section id="fellomo-demo" class="sub-block" style="scroll-margin-top:68px;">
+        <div class="sub-block-head">
+          <h3>실제 앱 동작 시연</h3>
+          <span>홈 → 7언어 게시판 → 제목 탭 · [文A] 번역 · 품질 평가 → 다국어 채팅 (22초 · 무음 자동재생)</span>
+        </div>
+        <div class="demo-video-frame">
+          <video id="fellomoDemoVideo" src="assets/fellomo-demo.mp4" autoplay muted loop playsinline controls></video>
+        </div>
+        <p class="diagram-note">실제 React Native 화면 컴포넌트로 녹화한 앱 동작 시연입니다. 설치 없이 핵심 흐름(사전번역 피드, 제목 무료 원문 전환, 본문 독립 번역, 다국어 그룹 채팅)을 바로 확인할 수 있습니다.</p>
       </section>
 
       <!-- REAL APP & ADMIN SCREENS (BEFORE ARCHITECTURE FOR IMMEDIATE VISUAL PROOF) -->
@@ -1461,6 +1823,7 @@
         <button type="button" class="switch-link" onclick="navigate('moodwall')">다음 프로젝트: MoodWall →</button>
       </div>
     </div>
+    </div>
   </main>
 
   <!-- ==================== VIEW 3: MOODWALL DETAIL ==================== -->
@@ -1963,14 +2326,82 @@
   <div id="toast" class="toast">이메일 주소를 복사했습니다.</div>
 
   <script>
+    if ('scrollRestoration' in history) {
+      history.scrollRestoration = 'manual';
+    }
+
     const VIEWS = ['home', 'fellomo', 'moodwall', 'workflow'];
+    let currentView = null;
+    const scrollProg = document.getElementById('scrollProg');
+    const fellomoHeroInner = document.getElementById('fellomoHeroInner');
+    const fhPhones = document.getElementById('fhPhones');
+    const fhScrollCue = document.getElementById('fhScrollCue');
+    const fellomoSheet = document.getElementById('fellomoSheet');
+    const fellomoDemoVideo = document.getElementById('fellomoDemoVideo');
+    const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let scrollRaf = 0;
+
+    function updateScrollEffects() {
+      scrollRaf = 0;
+      const y = window.scrollY || 0;
+      const vh = window.innerHeight || 720;
+      const maxScroll = Math.max(1, document.documentElement.scrollHeight - vh);
+      if (scrollProg) {
+        scrollProg.style.width = currentView === 'home' ? '0%' : Math.min(100, (y / maxScroll) * 100).toFixed(1) + '%';
+      }
+
+      const isFellomo = currentView === 'fellomo';
+      const desktopHero = window.innerWidth > 860;
+      const onHeroTop = isFellomo && desktopHero && y < vh - 76;
+      document.body.classList.toggle('fellomo-hero-top', onHeroTop);
+
+      if (isFellomo && fellomoSheet) {
+        const p = Math.min(1, Math.max(0, y / vh));
+        const radius = desktopHero ? Math.max(0, Math.round(28 * (1 - Math.max(0, (p - 0.72) / 0.28)))) : 20;
+        fellomoSheet.style.borderRadius = radius + 'px ' + radius + 'px 0 0';
+
+        if (!prefersReducedMotion && desktopHero && fellomoHeroInner) {
+          const scale = 1 - p * 0.05;
+          const ty = -p * 32;
+          const opacity = Math.max(0.18, 1 - p * 0.85);
+          fellomoHeroInner.style.transform = 'translate3d(0,' + ty.toFixed(1) + 'px,0) scale(' + scale.toFixed(4) + ')';
+          fellomoHeroInner.style.opacity = opacity.toFixed(3);
+          if (fhPhones) {
+            fhPhones.style.transform = 'translate3d(0,' + (-p * 24).toFixed(1) + 'px,0) rotate(10deg)';
+          }
+          if (fhScrollCue) {
+            fhScrollCue.style.opacity = Math.max(0, 1 - p * 3.5).toFixed(3);
+          }
+        } else if (fellomoHeroInner) {
+          fellomoHeroInner.style.transform = '';
+          fellomoHeroInner.style.opacity = '';
+          if (fhPhones) fhPhones.style.transform = '';
+          if (fhScrollCue) fhScrollCue.style.opacity = '';
+        }
+      }
+    }
+
+    function scheduleScrollUpdate() {
+      if (!scrollRaf) scrollRaf = requestAnimationFrame(updateScrollEffects);
+    }
 
     function showView(viewName, scrollTargetId, pushHash) {
       const target = VIEWS.includes(viewName) ? viewName : 'home';
+      const isSameView = currentView === target;
+      currentView = target;
+
       VIEWS.forEach((v) => {
         document.getElementById('view-' + v).classList.toggle('active', v === target);
         document.getElementById('nav-' + v).classList.toggle('active', v === target);
       });
+
+      if (fellomoDemoVideo) {
+        if (target === 'fellomo') {
+          fellomoDemoVideo.play().catch(() => {});
+        } else {
+          fellomoDemoVideo.pause();
+        }
+      }
 
       if (pushHash) {
         const nextHash = scrollTargetId ? '#' + scrollTargetId : (target === 'home' ? '' : '#' + target);
@@ -1982,11 +2413,19 @@
       if (scrollTargetId) {
         const el = document.getElementById(scrollTargetId);
         if (el) {
-          requestAnimationFrame(() => el.scrollIntoView({ behavior: 'auto', block: 'start' }));
+          if (isSameView && !prefersReducedMotion) {
+            el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          } else {
+            el.scrollIntoView({ behavior: 'auto', block: 'start' });
+            updateScrollEffects();
+          }
           return;
         }
       }
-      window.scrollTo(0, 0);
+
+      // View transitions always snap instantaneously to top (never sweep upward over new view)
+      window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+      updateScrollEffects();
     }
 
     function navigate(viewName) {
@@ -1995,7 +2434,7 @@
 
     function syncFromHash() {
       const h = (window.location.hash || '').replace(/^#/, '');
-      if (h === 'fellomo' || h === 'fellomo-why' || h === 'fellomo-arch' || h === 'fellomo-screens' || h === 'fellomo-backend' || h === 'fellomo-tradeoffs') {
+      if (h === 'fellomo' || h === 'fellomo-sheet-top' || h === 'fellomo-why' || h === 'fellomo-demo' || h === 'fellomo-arch' || h === 'fellomo-screens' || h === 'fellomo-backend' || h === 'fellomo-tradeoffs') {
         showView('fellomo', h === 'fellomo' ? null : h, false);
       } else if (h === 'moodwall' || h === 'moodwall-why' || h === 'moodwall-screens' || h === 'moodwall-roles') {
         showView('moodwall', h === 'moodwall' ? null : h, false);
@@ -2009,6 +2448,24 @@
         showView('home', null, false);
       }
     }
+
+    // Smooth scroll ONLY for in-page anchor links inside the currently active view
+    document.addEventListener('click', (e) => {
+      const link = e.target.closest && e.target.closest('a[href^="#"]');
+      if (!link) return;
+      const id = link.getAttribute('href').slice(1);
+      const targetEl = id && document.getElementById(id);
+      if (targetEl && targetEl.closest('.view.active')) {
+        e.preventDefault();
+        if (window.location.hash !== '#' + id) {
+          history.pushState(null, '', '#' + id);
+        }
+        targetEl.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'start' });
+      }
+    });
+
+    window.addEventListener('scroll', scheduleScrollUpdate, { passive: true });
+    window.addEventListener('resize', scheduleScrollUpdate, { passive: true });
 
     function openLightbox(src, cap) {
       document.getElementById('lightboxImg').src = (window.EMBEDDED_ASSETS && window.EMBEDDED_ASSETS[src]) || src;
