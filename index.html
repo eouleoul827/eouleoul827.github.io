@@ -129,7 +129,7 @@
     /* Views */
     .view { display: none; padding: 110px 0 88px; }
     .view.active { display: block; }
-    #view-fellomo { padding: 0; background: #ffffff; }
+    #view-fellomo, #view-moodwall { padding: 0; background: #ffffff; }
 
     /* ==================== FELLOMO FULL-VIEWPORT MATTE CHARCOAL HERO ==================== */
     .fellomo-hero {
@@ -346,6 +346,94 @@
     .fh-phone-1 { transform: translateY(-16px); }
     .fh-phone-2 { transform: translateY(16px); }
 
+    /* MoodWall Hero: Real Library LED Display Frame + Companion Student QR Titanium Phone */
+    .mw-hero-inner {
+      grid-template-columns: 410px 1fr;
+      gap: 40px;
+    }
+
+    .mw-hero-visual {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 20px;
+    }
+
+    .mw-led-frame {
+      flex: 1;
+      max-width: 404px;
+      padding: 6px;
+      border-radius: 18px;
+      background: #1f2229;
+      box-shadow:
+        0 34px 72px rgba(0, 0, 0, 0.68),
+        0 10px 24px rgba(0, 0, 0, 0.42),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.16);
+      transition: box-shadow 0.22s ease;
+      cursor: pointer;
+    }
+
+    .mw-led-frame:hover {
+      box-shadow:
+        0 40px 84px rgba(0, 0, 0, 0.78),
+        0 12px 28px rgba(0, 0, 0, 0.5),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.3);
+    }
+
+    .mw-led-screen {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #0d1016;
+    }
+
+    .mw-led-screen img {
+      width: 100%;
+      height: 100%;
+      object-fit: fill;
+      display: block;
+    }
+
+    .mw-phone .screen {
+      width: clamp(178px, 24vh, 198px);
+      aspect-ratio: auto;
+      padding-top: 22px;
+      border-radius: 30px;
+      background: #16294a;
+    }
+
+    .mw-phone .screen img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1 / 2;
+      object-fit: fill;
+    }
+
+    .mw-phone {
+      border-radius: 40px;
+    }
+
+    .mw-phone .fh-phone-bezel {
+      border-radius: 37px;
+      padding: 7px;
+    }
+
+    .mw-phone .island {
+      width: 54px;
+      height: 14px;
+      top: 6px;
+    }
+
+    .mw-phone .island::after {
+      width: 5px;
+      height: 5px;
+      right: 6px;
+    }
+
+    .mw-phone::before { top: 82px; height: 28px; box-shadow: 0 38px 0 #3a3e47, 0 -24px 0 -0.2px #3a3e47; }
+    .mw-phone::after { top: 102px; height: 42px; }
+
     .fh-scroll-cue {
       position: absolute;
       bottom: 20px;
@@ -426,23 +514,28 @@
 
     @media (max-width: 1120px) {
       .fellomo-hero-inner { grid-template-columns: 380px 1fr; gap: 32px; }
+      .mw-hero-inner { grid-template-columns: 360px 1fr; gap: 28px; }
       .fh-title { font-size: 58px; }
       .fh-phone .screen { width: clamp(206px, 23vw, 248px); }
+      .mw-phone .screen { width: clamp(150px, 16vw, 182px); }
       .fh-phones { gap: 18px; }
     }
 
     @media (max-width: 880px) {
       .wrap, .topbar-inner, .footer-inner { padding: 0 20px; }
       .fellomo-hero { min-height: 0; padding: 86px 0 52px; }
-      .fellomo-hero-inner { grid-template-columns: 1fr; padding: 0 20px; gap: 36px; }
+      .fellomo-hero-inner, .mw-hero-inner { grid-template-columns: 1fr; padding: 0 20px; gap: 36px; }
       .fh-title { font-size: 48px; }
       .fh-subtitle { font-size: 20px; }
-      .fh-visual { justify-content: center; }
+      .fh-visual, .mw-hero-visual { justify-content: center; }
+      .mw-hero-visual { flex-wrap: wrap; }
+      .mw-led-frame { max-width: 100%; }
       .fh-phones { gap: 16px; }
       .fh-phone-1, .fh-phone-2 { transform: none; }
       .fh-phone { border-radius: 32px; padding: 2px; }
       .fh-phone-bezel { border-radius: 30px; padding: 5px; }
       .fh-phone .screen { width: 158px; border-radius: 25px; }
+      .mw-phone .screen { width: 150px; border-radius: 24px; }
       .fh-phone .island { width: 44px; height: 12px; top: 6px; }
       .fh-scroll-cue { display: none; }
       .fellomo-sheet { padding-top: 36px; }
@@ -1858,18 +1951,68 @@
 
   <!-- ==================== VIEW 3: MOODWALL DETAIL ==================== -->
   <main id="view-moodwall" class="view">
-    <div class="wrap">
+    <!-- Full-Viewport Matte Charcoal Opening Hero (Unified with Fellomo, Tailored to LED + QR) -->
+    <section class="fellomo-hero" id="moodwallHero">
+      <div class="fellomo-hero-inner mw-hero-inner">
+        <div class="fh-copy">
+          <div class="fh-kicker">02 · 학부 연구생 4인 팀 · 2026.10–12</div>
+          <h1 class="fh-title">MoodWall</h1>
+          <p class="fh-subtitle">전주대 도서관 대형 LED<br />실시간 익명 감정 공유 전광판</p>
+          <p class="fh-desc">
+            학생이 QR로 한 줄 글을 남기면 비동기 검수·감정 분석을 거쳐 2046×768 대형 전광판에
+            15초 단독 재생된 뒤 당일 구름과 무드 예보로 쌓이는 실시간 참여형 웹 서비스입니다.
+          </p>
+          <div class="fh-stack">React 19 · FastAPI · PostgreSQL 17 · Procrastinate · SSE · Docker</div>
+          <div class="fh-actions">
+            <a href="#moodwall-sheet-top" class="fh-btn-primary">본문 내려보기 ↓</a>
+            <a href="https://github.com/eouleoul827/moodwall" target="_blank" rel="noopener" class="fh-btn-ghost">GitHub ↗</a>
+          </div>
+        </div>
+
+        <div class="mw-hero-visual">
+          <button type="button" class="mw-led-frame" onclick="openLightbox('assets/moodwall-led-photo.jpg', 'MoodWall — 전주대 도서관 실제 대형 LED 전광판 운영 현장 (학생 제출 구름 실시간 표시)')">
+            <div class="mw-led-screen"><img src="assets/moodwall-led-photo.jpg" alt="전주대 도서관 MoodWall 실제 대형 LED 전광판 현장 사진" /></div>
+          </button>
+          <button type="button" class="fh-phone mw-phone" onclick="openLightbox('assets/moodwall-student-real.png', 'MoodWall — 학생 QR 제출 화면 (/student)')">
+            <div class="fh-phone-bezel">
+              <div class="screen"><div class="island"></div><img src="assets/moodwall-student-real.png" alt="MoodWall 학생 QR 제출 화면" /></div>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <div class="fh-scroll-cue">
+        <span>SCROLL</span>
+        <span class="fh-scroll-line"></span>
+      </div>
+    </section>
+
+    <!-- Full Engineering Content -->
+    <div class="fellomo-sheet" id="moodwallSheet">
+    <div class="wrap" id="moodwall-sheet-top" style="scroll-margin-top:68px;">
       <div class="detail-back-bar">
         <button type="button" class="back-btn" onclick="navigate('home')">← 프로젝트 목록으로</button>
         <a href="https://github.com/eouleoul827/moodwall" target="_blank" rel="noopener" class="detail-ext">github.com/eouleoul827/moodwall ↗</a>
       </div>
 
-      <h1 class="detail-title">MoodWall (무드월)</h1>
-      <div class="detail-subtitle">학부 연구생 4인 팀 · 2026.10–12 · React 19, FastAPI, PostgreSQL 17, Procrastinate, SSE, Docker</div>
-      <p class="detail-intro">
-        전주대학교 도서관 대형 LED 전광판(2046×768)에 연동되는 실시간 익명 감정 공유 웹 서비스입니다.
-        학생이 QR로 한 줄 글을 남기면 비동기 검수·감정 분석을 거쳐 전광판에 15초 단독 재생된 뒤 당일 구름과 무드 예보로 쌓입니다.
-      </p>
+      <div class="metric-strip">
+        <div class="metric-cell">
+          <div class="metric-num">21.2 → 1.49ms</div>
+          <div class="metric-label">1만 건 전광판 조회 -93%<br/>부분 인덱스 · 2단계 PK 조회</div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-num">848 → 188ms/s</div>
+          <div class="metric-label">구름 30개 메인 스레드 개선<br/>2초 compositor · memo 분리</div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-num">48 + 16 · CI</div>
+          <div class="metric-label">백엔드 pytest · 프론트 Vitest<br/>OpenAPI 스키마 계약 CI</div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-num">0원 운영</div>
+          <div class="metric-label">도서관 PC Docker Compose<br/>Tailscale Funnel 고정 HTTPS</div>
+        </div>
+      </div>
 
       <div class="kv-block">
         <div class="kv-row"><span class="kv-k">내 역할</span><span class="kv-v"><strong>감정 AI 모델·3D 배경 외 백엔드·DB·프론트 최적화·LED 현장 배포 전담</strong></span></div>
@@ -1879,7 +2022,7 @@
 
       <nav class="toc-strip" aria-label="MoodWall 상세 목차">
         <a href="#moodwall-why"><b>기획·생각</b> 왜 만들었나</a>
-        <a href="#moodwall-screens"><b>화면</b> 실제 구동 화면</a>
+        <a href="#moodwall-screens"><b>전광판 화면</b> 2046×768 송출 2종</a>
         <a href="#moodwall-roles"><b>역할</b> 4인 팀 구조도</a>
         <a href="#case-5"><b>05</b> 1만 건 SQL 튜닝</a>
         <a href="#case-6"><b>06</b> ViPlex·구름 렉·현장 운영</a>
@@ -1917,32 +2060,25 @@
 
       <section id="moodwall-screens" class="sub-block" style="scroll-margin-top:68px;">
         <div class="sub-block-head">
-          <h3>실제 현장 및 구동 화면</h3>
-          <span>이미지를 누르면 크게 볼 수 있습니다</span>
+          <h3>실제 전광판 송출 화면 (2046×768)</h3>
+          <span>눌러서 크게 볼 수 있습니다</span>
         </div>
 
-        <div class="shot-group-label">도서관 실제 대형 LED 현장 사진 · 글 올렸을 때 15초 단독 재생 화면</div>
-        <div class="admin-grid" style="margin-top:0; margin-bottom:20px;">
-          <button type="button" class="shot-btn" onclick="openLightbox('assets/moodwall-led-photo.jpg', 'MoodWall — 전주대 도서관 실제 대형 LED 전광판 운영 현장 (학생 제출 구름 실시간 표시)')">
-            <div class="shot-frame wide-frame"><img src="assets/moodwall-led-photo.jpg" alt="전주대 도서관 MoodWall 실제 대형 LED 전광판 현장 사진" /></div>
-            <span class="shot-cap">도서관 대형 LED 실제 운영 현장</span>
-          </button>
+        <div class="shot-group-label">글 등록 시 15초 단독 재생 화면 · 평시 전광판 화면 (/display)</div>
+        <div class="admin-grid" style="margin-top:0;">
           <button type="button" class="shot-btn" onclick="openLightbox('assets/moodwall-spotlight-real.png', 'MoodWall — 글 올렸을 때 15초 단독 재생 화면 (3D 제이제이 · 감정 배경 · 제이제이 컬러 QR)')">
-            <div class="shot-frame wide-frame" style="height:100%; display:flex; align-items:center; background:#eaf4ff;"><img src="assets/moodwall-spotlight-real.png" alt="MoodWall 글 올렸을 때 15초 단독 재생 화면" /></div>
-            <span class="shot-cap">글 등록 시 15초 단독 재생 (3D 제이제이 · 감정 배경)</span>
+            <div class="shot-frame wide-frame" style="background:#eaf4ff;"><img src="assets/moodwall-spotlight-real.png" alt="MoodWall 글 올렸을 때 15초 단독 재생 화면" /></div>
+            <span class="shot-cap">글 등록 시 15초 단독 재생 (3D 제이제이 · 감정 배경 · 컬러 QR)</span>
           </button>
-        </div>
-
-        <div class="shot-group-label">평시 전광판 화면 (/display) · 학생 QR 제출 화면 (/student)</div>
-        <div class="moodwall-grid">
           <button type="button" class="shot-btn" onclick="openLightbox('assets/moodwall-display-real.png', 'MoodWall — 평시 대형 LED 전광판 (/display, 2046×768 · 날씨 하늘 · 무드 예보)')">
             <div class="shot-frame wide-frame"><img src="assets/moodwall-display-real.png" alt="MoodWall 평시 대형 LED 전광판" /></div>
-            <span class="shot-cap">평시 전광판 (/display, 2046×768)</span>
+            <span class="shot-cap">평시 전광판 (/display, 2046×768 · 날씨 하늘 · 무드 예보)</span>
           </button>
-          <button type="button" class="shot-btn" onclick="openLightbox('assets/moodwall-student-real.png', 'MoodWall — 학생 QR 제출 화면 (/student)')">
-            <div class="shot-frame student-aspect"><img src="assets/moodwall-student-real.png" alt="MoodWall 학생 QR 제출 화면" /></div>
-            <span class="shot-cap">학생 제출 (/student)</span>
-          </button>
+        </div>
+        <div class="still-links">
+          <span>현장 · 모바일 화면 크게 보기:</span>
+          <button type="button" onclick="openLightbox('assets/moodwall-led-photo.jpg', 'MoodWall — 전주대 도서관 실제 대형 LED 전광판 운영 현장 (학생 제출 구름 실시간 표시)')">도서관 LED 운영 현장 ↗</button>
+          <button type="button" onclick="openLightbox('assets/moodwall-student-real.png', 'MoodWall — 학생 QR 제출 화면 (/student)')">학생 QR 제출 화면 ↗</button>
         </div>
       </section>
 
@@ -2173,6 +2309,7 @@
         <button type="button" class="switch-link" onclick="navigate('workflow')">개발 · AI 활용 방식 보기 →</button>
       </div>
     </div>
+    </div>
   </main>
 
   <!-- ==================== VIEW 4: ENGINEERING & AI WORKFLOW ==================== -->
@@ -2364,6 +2501,7 @@
     let currentView = null;
     const scrollProg = document.getElementById('scrollProg');
     const fellomoHero = document.getElementById('fellomoHero');
+    const moodwallHero = document.getElementById('moodwallHero');
     const fellomoDemoVideo = document.getElementById('fellomoDemoVideo');
     const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let scrollRaf = 0;
@@ -2377,9 +2515,9 @@
         scrollProg.style.width = currentView === 'home' ? '0%' : Math.min(100, (y / maxScroll) * 100).toFixed(1) + '%';
       }
 
-      const isFellomo = currentView === 'fellomo';
-      const heroBottom = isFellomo && fellomoHero ? fellomoHero.getBoundingClientRect().bottom : 0;
-      document.body.classList.toggle('fellomo-hero-top', isFellomo && heroBottom > 56);
+      const activeHero = currentView === 'fellomo' ? fellomoHero : currentView === 'moodwall' ? moodwallHero : null;
+      const heroBottom = activeHero ? activeHero.getBoundingClientRect().bottom : 0;
+      document.body.classList.toggle('fellomo-hero-top', !!activeHero && heroBottom > 58);
     }
 
     function scheduleScrollUpdate() {
@@ -2437,7 +2575,7 @@
       const h = (window.location.hash || '').replace(/^#/, '');
       if (h === 'fellomo' || h === 'fellomo-sheet-top' || h === 'fellomo-why' || h === 'fellomo-demo' || h === 'fellomo-arch' || h === 'fellomo-screens' || h === 'fellomo-backend' || h === 'fellomo-tradeoffs') {
         showView('fellomo', h === 'fellomo' ? null : h, false);
-      } else if (h === 'moodwall' || h === 'moodwall-why' || h === 'moodwall-screens' || h === 'moodwall-roles') {
+      } else if (h === 'moodwall' || h === 'moodwall-sheet-top' || h === 'moodwall-why' || h === 'moodwall-screens' || h === 'moodwall-roles') {
         showView('moodwall', h === 'moodwall' ? null : h, false);
       } else if (h === 'case-1' || h === 'case-2' || h === 'case-3' || h === 'case-4') {
         showView('fellomo', h, false);
