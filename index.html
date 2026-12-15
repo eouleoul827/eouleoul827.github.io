@@ -2750,19 +2750,19 @@
 
             <!-- Step 3 -->
             <rect x="378" y="14" width="166" height="92" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.3"/>
-            <text x="461" y="34" font-size="9.6" font-weight="800" text-anchor="middle" fill="#2563eb">3. 실행 시점 훅 (4종)</text>
-            <text x="461" y="51" font-size="8.1" text-anchor="middle" fill="#111827">PreToolUse: CP949·AWS 차단</text>
-            <text x="461" y="65" font-size="8.1" text-anchor="middle" fill="#4b5563">junction 링크 원본 삭제 방지</text>
-            <text x="461" y="79" font-size="8.1" text-anchor="middle" fill="#4b5563">PostToolUse: 7언어 계약 검사</text>
-            <text x="461" y="93" font-size="8.1" text-anchor="middle" fill="#4b5563">Stop: tsc --noEmit 자동 확인</text>
+            <text x="461" y="34" font-size="9.6" font-weight="800" text-anchor="middle" fill="#2563eb">3. 자동 안전장치</text>
+            <text x="461" y="51" font-size="8.1" text-anchor="middle" fill="#111827">위험 명령·운영 CLI 사전 차단</text>
+            <text x="461" y="65" font-size="8.1" text-anchor="middle" fill="#4b5563">파일 인코딩·원본 손상 방지</text>
+            <text x="461" y="79" font-size="8.1" text-anchor="middle" fill="#4b5563">저장 후 7언어·계약 자동 검사</text>
+            <text x="461" y="93" font-size="8.1" text-anchor="middle" fill="#4b5563">작업 종료 전 타입 자동 확인</text>
 
             <line x1="544" y1="60" x2="566" y2="60" stroke="#374151" stroke-width="1.2" marker-end="url(#wf)"/>
 
             <!-- Step 4 -->
             <rect x="570" y="14" width="162" height="92" rx="6" fill="#ffffff" stroke="#374151" stroke-width="1.3"/>
             <text x="651" y="34" font-size="9.6" font-weight="800" text-anchor="middle" fill="#111827">4. 뒷단 검증 · 실측</text>
-            <text x="651" y="51" font-size="8.1" text-anchor="middle" fill="#374151">자동 게이트 (diff·any·enum)</text>
-            <text x="651" y="65" font-size="8.1" text-anchor="middle" fill="#4b5563">외부망·AWS 이탈 차단(egress)</text>
+            <text x="651" y="51" font-size="8.1" text-anchor="middle" fill="#374151">타입·규칙 자동 게이트</text>
+            <text x="651" y="65" font-size="8.1" text-anchor="middle" fill="#4b5563">테스트 중 외부·클라우드 차단</text>
             <text x="651" y="79" font-size="8.1" text-anchor="middle" fill="#4b5563">534 Jest · 665 앱 · 48 pytest</text>
             <text x="651" y="93" font-size="8.1" text-anchor="middle" fill="#4b5563">10만 건 실측 · 6스키마 복원</text>
 
@@ -2786,12 +2786,12 @@
             Fellomo에서 사전 정책 확인을 미루고 신분증 OCR·휴대폰 본인인증부터 구현했다가, 뒤늦게 국제교류과 담당자를 직접 찾아가 확인하면서 현장 제약과 주민등록증 수집 불가 규정을 알고 다 지웠습니다. 그 뒤로는 코드를 짜기 전에 정책과 현장 조건부터 먼저 확인합니다.
           </li>
           <li>
-            <strong>말로 주의하는 대신 훅으로 명령을 막아 뒀습니다</strong>
-            PowerShell로 소스 파일을 건드리다 한글 UTF-8이 CP949로 깨진 적이 있고, 심볼릭 링크로 공유하는 의존성 폴더가 잘못된 삭제·설치 명령에 같이 날아갈 위험도 있었습니다. 도구 실행 전 훅(<code>PreToolUse</code>)으로 해당 명령과 운영 AWS CLI 직접 실행을 아예 못 돌리게 막고, 훅 자체에도 회귀 테스트를 붙여 뒀습니다.
+            <strong>말로 주의하는 대신 위험 명령을 사전 차단해 뒀습니다</strong>
+            작업 도중 소스 파일 한글 인코딩이 깨지거나, 공유 폴더·운영 클라우드 자원을 실수로 건드릴 위험이 있었습니다. 실행 전 검사 훅으로 위험 명령과 운영 AWS 직접 실행을 아예 못 돌리게 막아 두고, 변경 후에도 자동으로 점검되게 구성했습니다.
           </li>
           <li>
             <strong>AI가 “안전하다”고 해도 직접 확인한 것만 믿습니다</strong>
-            보안 점검 때 서브에이전트가 주석만 읽고 “안전”이라 보고했는데 실제로는 가드가 꺼져 있던 일이 있었습니다. 이후 프로젝트 규칙에 직접 실행해 확인한 내용과 코드만 보고 추정한 내용, 한 일과 안 한 일을 반드시 나눠 적게 했습니다.
+            보안 점검 때 AI 도구가 주석만 읽고 “안전”이라 보고했는데 실제로는 가드가 꺼져 있던 일이 있었습니다. 이후 프로젝트 규칙에 직접 실행해 확인한 내용과 코드만 보고 추정한 내용, 한 일과 안 한 일을 반드시 나눠 적게 했습니다.
           </li>
         </ul>
       </section>
@@ -2814,17 +2814,17 @@
             <tr>
               <td><b>브랜치 격리</b></td>
               <td>릴리스 브랜치 분리<br/>격리 작업트리</td>
-              <td>통합 릴리스 브랜치는 직접 건드리지 않고 작업별 격리 브랜치에서 수정합니다. 테스트·타입 검증을 통과한 뒤에만 <code>--no-ff</code>로 합칩니다.</td>
+              <td>통합 릴리스 브랜치는 직접 건드리지 않고 작업별 격리 브랜치에서 수정합니다. 테스트와 타입 검증을 통과한 뒤에만 통합 브랜치에 병합합니다.</td>
             </tr>
             <tr>
-              <td><b>편집·종료 훅</b></td>
-              <td>저장 직후 검사 훅<br/>종료 전 타입 게이트</td>
-              <td>파일 저장 직후 미지원 문자나 7개 언어 로케일 계약 깨짐을 잡고, 작업이 끝나기 전에 <code>tsc --noEmit</code>을 자동으로 돌립니다.</td>
+              <td><b>편집·종료 검사</b></td>
+              <td>저장 직후 검사<br/>종료 전 타입 게이트</td>
+              <td>파일 저장 직후 미지원 문자나 7개 언어 로케일 계약 깨짐을 잡고, 작업이 끝나기 전에 TypeScript 타입 검사를 자동으로 돌립니다.</td>
             </tr>
             <tr>
               <td><b>통합 검증</b></td>
-              <td>자동 검증 게이트<br/>외부망 이탈 차단</td>
-              <td>추가된 줄의 새 <code>any</code>·주석·enum 불일치를 확인하고, 테스트 도중 외부 네트워크나 AWS로 요청이 새지 않게 막은 상태에서 Jest·node 테스트를 돌립니다.</td>
+              <td>타입·규칙 자동 검사<br/>외부 호출 차단</td>
+              <td>추가된 코드의 타입 누락과 규칙 위반을 자동 점검하고, 테스트 도중 외부 API나 운영 클라우드로 요청이 새지 않게 막은 상태에서 자동 테스트를 돌립니다.</td>
             </tr>
             <tr>
               <td><b>계약 · 테스트</b></td>
