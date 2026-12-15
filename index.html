@@ -1381,7 +1381,7 @@
         </div>
         <div class="metric-cell">
           <div class="metric-num">7개 언어</div>
-          <div class="metric-label">출력 언어 가드(uz 20/20)<br/>Redis Lua 예산·킬스위치</div>
+          <div class="metric-label">제목 사전번역 · 출력 무결성 가드<br/>Redis Lua 예산·킬스위치</div>
         </div>
         <div class="metric-cell">
           <div class="metric-num">10만 건 실측</div>
@@ -1391,8 +1391,8 @@
 
       <div class="kv-block">
         <div class="kv-row"><span class="kv-k">전체 규모</span><span class="kv-v"><strong>백엔드 24개 모듈 · 50개 엔티티(6개 스키마)</strong> · 모바일 <strong>62개 화면(7언어)</strong> · 관리자 웹 20페이지</span></div>
-        <div class="kv-row"><span class="kv-k">테스트</span><span class="kv-v"><strong>백엔드 Jest 534개 스펙 + 앱 665개 테스트</strong> · 빌드 전 <code>check:i18n</code> / <code>check:release</code> 검사</span></div>
-        <div class="kv-row"><span class="kv-k">모더·번역</span><span class="kv-v">3단계 모더레이션 · AI 신고 조사 · 로컬 추임새 사전(비용 0원) · 출력 언어 가드(<strong>uz 20/20</strong>) · Redis Lua 예산</span></div>
+        <div class="kv-row"><span class="kv-k">테스트</span><span class="kv-v"><strong>백엔드 Jest 534개 스펙 + 앱 665개 테스트</strong> · 빌드 전 다국어 키 누락·릴리스 자동 검사</span></div>
+        <div class="kv-row"><span class="kv-k">모더·번역</span><span class="kv-v">3단계 모더레이션 · AI 신고 조사 · 로컬 추임새 사전(비용 0원) · <strong>3단계 출력 언어 가드</strong> · Redis Lua 예산</span></div>
         <div class="kv-row"><span class="kv-k">보안·실측</span><span class="kv-v">SSRF·프롬프트 인젝션·Turnstile·App Attest·RLS·멱등키 · 재학증명서 전환 · <strong>10만 건 로컬 용량 실측 · 6스키마 복원</strong></span></div>
       </div>
 
@@ -1446,7 +1446,7 @@
         <div class="demo-video-frame">
           <video id="fellomoDemoVideo" src="assets/fellomo-demo.mp4" autoplay muted loop playsinline controls></video>
         </div>
-        <p class="diagram-note">실제 React Native 화면과 앱 네비게이션 스택(<code>HomeStack</code> · <code>BottomTab</code> · <code>ChatStack</code>) 그대로 녹화했습니다. 50명 이상 그룹 채팅용 600키 시인성 2D 아바타와 무료 제목 탭 전환·본문 <code>[文A]</code> 독립 번역 토글을 Android·iOS에 동시 반영했습니다.</p>
+        <p class="diagram-note">실제 React Native 앱 화면과 이동 흐름 그대로 녹화했습니다. 50명 이상 그룹 채팅용 600키 시인성 2D 아바타와 무료 제목 탭 전환·본문 <code>[文A]</code> 독립 번역 토글을 Android·iOS에 동시 반영했습니다.</p>
         <div class="still-links">
           <span>정지 화면 크게 보기:</span>
           <button type="button" onclick="openLightbox('assets/fellomo-translation-1117.png', 'Fellomo 앱 — 7개 언어 자동번역 상세 (제목 탭 무료 전환 · 본문 아이콘 토글 · 모노톤 품질 평가)')">7개 언어 자동번역 ↗</button>
@@ -1534,7 +1534,7 @@
             <rect x="260" y="216" width="232" height="62" rx="6" fill="#ffffff" stroke="#9ca3af"/>
             <text x="376" y="235" font-size="9.6" font-weight="800" text-anchor="middle" fill="#111827">Redis (ioredis · BullMQ)</text>
             <text x="376" y="250" font-size="8.2" text-anchor="middle" fill="#4b5563">Pub/Sub 분리 · 90일 번역 캐시 · Single-flight</text>
-            <text x="376" y="264" font-size="8.2" text-anchor="middle" fill="#6b7280">rtIndex · Lua 예산/Rate Limit · 비동기 워커</text>
+            <text x="376" y="264" font-size="8.2" text-anchor="middle" fill="#6b7280">토큰 인덱스 · Lua 예산/Rate Limit · 비동기 워커</text>
 
             <rect x="504" y="216" width="224" height="62" rx="6" fill="#ffffff" stroke="#9ca3af"/>
             <text x="616" y="235" font-size="9.6" font-weight="800" text-anchor="middle" fill="#111827">External · AWS · Ops</text>
@@ -1600,7 +1600,7 @@
 
             <rect x="500" y="133" width="230" height="64" rx="6" fill="#eff6ff" stroke="#93c5fd"/>
             <text x="512" y="151" font-size="9.2" font-weight="800" fill="#1d4ed8">AI 입력 · 출력 경계</text>
-            <text x="512" y="167" font-size="8.1" fill="#374151">untrustedJson 프롬프트 인젝션 분리</text>
+            <text x="512" y="167" font-size="8.1" fill="#374151">신뢰 불가 입력 격리 (프롬프트 인젝션 방어)</text>
             <text x="512" y="182" font-size="8.1" fill="#4b5563">서버 측 출력 스키마 재검증</text>
 
             <!-- Row 2 -->
@@ -1612,7 +1612,7 @@
             <rect x="255" y="209" width="230" height="64" rx="6" fill="#ffffff" stroke="#d1d5db"/>
             <text x="267" y="227" font-size="9.2" font-weight="800" fill="#111827">중복 작성 · 배치 충돌</text>
             <text x="267" y="243" font-size="8.1" fill="#4b5563">Redis 멱등키(연타·재전송 차단)</text>
-            <text x="267" y="258" font-size="8.1" fill="#6b7280">PG 크론 락 · Outbox lease_token</text>
+            <text x="267" y="258" font-size="8.1" fill="#6b7280">PG 크론 락 · Outbox 임대 토큰</text>
 
             <rect x="500" y="209" width="230" height="64" rx="6" fill="#ffffff" stroke="#d1d5db"/>
             <text x="512" y="227" font-size="9.2" font-weight="800" fill="#111827">데이터 격리 · 기동 검증</text>
@@ -1682,10 +1682,10 @@
               <text x="53" y="121" font-size="10.5" font-weight="700" text-anchor="middle" fill="#111827">Client B</text>
               <rect x="146" y="14" width="176" height="50" rx="6" fill="#f9fafb" stroke="#374151" stroke-width="1.2"/>
               <text x="234" y="36" font-size="10.8" font-weight="700" text-anchor="middle" fill="#111827">NestJS Instance 1</text>
-              <text x="234" y="51" font-size="9.2" text-anchor="middle" fill="#6b7280">resolveVerifyKey · Lua Limit</text>
+              <text x="234" y="51" font-size="9.2" text-anchor="middle" fill="#6b7280">공통 키 검증 · Lua Limit</text>
               <rect x="146" y="92" width="176" height="50" rx="6" fill="#f9fafb" stroke="#374151" stroke-width="1.2"/>
               <text x="234" y="114" font-size="10.8" font-weight="700" text-anchor="middle" fill="#111827">NestJS Instance 2</text>
-              <text x="234" y="129" font-size="9.2" text-anchor="middle" fill="#6b7280">resolveVerifyKey · Lua Limit</text>
+              <text x="234" y="129" font-size="9.2" text-anchor="middle" fill="#6b7280">공통 키 검증 · Lua Limit</text>
               <rect x="418" y="12" width="248" height="132" rx="6" fill="#ffffff" stroke="#374151" stroke-width="1.2"/>
               <text x="542" y="33" font-size="11" font-weight="800" text-anchor="middle" fill="#111827">Redis (ioredis)</text>
               <rect x="434" y="44" width="216" height="25" rx="4" fill="#f9fafb" stroke="#e5e7eb"/>
@@ -1693,7 +1693,7 @@
               <rect x="434" y="75" width="216" height="26" rx="4" fill="#eff6ff" stroke="#2563eb"/>
               <text x="542" y="92" font-size="9.4" font-weight="700" text-anchor="middle" fill="#2563eb">subClient (enableReadyCheck: false)</text>
               <rect x="434" y="107" width="216" height="25" rx="4" fill="#f9fafb" stroke="#e5e7eb"/>
-              <text x="542" y="123" font-size="9.1" text-anchor="middle" fill="#6b7280">SESSION_EVICT_CHANNEL · Presence</text>
+              <text x="542" y="123" font-size="9.1" text-anchor="middle" fill="#6b7280">단일 세션 종료 채널 · Presence</text>
               <line x1="92" y1="39" x2="142" y2="39" stroke="#374151" stroke-width="1.2" marker-end="url(#arr1)"/>
               <line x1="322" y1="39" x2="414" y2="56" stroke="#374151" stroke-width="1.2" marker-end="url(#arr1)"/>
               <text x="368" y="40" font-size="9" fill="#6b7280" text-anchor="middle">Pub</text>
@@ -1723,7 +1723,7 @@
           </div>
 
           <div class="cond-box">
-            <strong>검증 환경</strong> · 로컬 NestJS 11 + PostgreSQL·Redis 환경에서 백엔드 Jest 회귀 테스트 <strong>534개 스펙</strong> 및 앱 <strong>665개 테스트</strong> 실행, 로컬 capacity-assessment 스크립트로 읽음 확인 <strong>30,000건</strong> 전달 확인
+            <strong>검증 환경</strong> · 로컬 NestJS 11 + PostgreSQL·Redis 환경에서 백엔드 Jest 회귀 테스트 <strong>534개 스펙</strong> 및 앱 <strong>665개 테스트</strong> 실행, 로컬 부하 검증 스크립트로 읽음 확인 <strong>30,000건</strong> 전달 확인
           </div>
 
           <div class="d-sec">
@@ -1763,7 +1763,7 @@
 
               <rect x="474" y="14" width="218" height="58" rx="6" fill="#eff6ff" stroke="#2563eb"/>
               <text x="583" y="36" font-size="9.5" font-weight="800" text-anchor="middle" fill="#2563eb">4. 출력 무결성 가드</text>
-              <text x="583" y="51" font-size="8.2" text-anchor="middle" fill="#374151">3층위 언어 이탈 검출 (uz 20/20)</text>
+              <text x="583" y="51" font-size="8.2" text-anchor="middle" fill="#374151">3단계 언어 이탈 검출</text>
               <text x="583" y="63" font-size="8.2" text-anchor="middle" fill="#374151">BigInt 금액(VND)·고유명사 검증</text>
 
               <path d="M 583 72 L 583 98 L 390 98 L 390 76" fill="none" stroke="#6b7280" stroke-width="1.1" stroke-dasharray="3 2" marker-end="url(#arrL)"/>
@@ -1783,8 +1783,8 @@
             <div class="d-sec-title">해결 과정과 판단</div>
             <ul class="d-list">
               <li>실제 프롬프트로 약 90회 번역을 대조해 자주 틀리는 표현(전세→월세, 베트남 <code>9/3</code> 날짜 뒤집힘, 카톡 ID→전화번호, 중국어 완료/제출 구분)을 찾아 대조 예문과 용어집에 넣었습니다.</li>
-              <li>잘못 막는 것보다 놓치는 게 덜 위험하다고 보고 3단계 출력 언어 가드(<code>output-language-guard.ts</code>)를 둬, 우즈베크어 영어 이탈 재현을 <strong>20/20(영어 오탐 0/20)</strong>까지 맞췄습니다.</li>
-              <li>채팅에 자주 나오는 추임새(<code>ㅋㅋㅋ</code>, <code>ㅊㅋ</code>, <code>ㄱㅅ</code> 등)는 LLM을 부르지 않고 7개 언어 로컬 사전(<code>translation-local.ts</code>)으로 비용 0원에 처리했고, 베트남어 금액은 <code>BigInt</code>로 숫자가 바뀌지 않았는지 다시 확인했습니다.</li>
+              <li>잘못 막는 것보다 놓치는 게 덜 위험하다고 보고 3단계 출력 언어 가드(<code>output-language-guard.ts</code>)를 둬, 우즈베크어 영어 이탈 재현 <strong>20건을 전량 검출(정상 영어 오탐 0건)</strong>했습니다.</li>
+              <li>채팅에 자주 나오는 추임새(<code>ㅋㅋㅋ</code>, <code>ㅊㅋ</code>, <code>ㄱㅅ</code> 등)는 LLM을 부르지 않고 7개 언어 로컬 사전으로 비용 0원에 처리했고, 베트남어 금액은 <code>BigInt</code>로 숫자가 바뀌지 않았는지 다시 확인했습니다.</li>
               <li>기본 번역은 경량 고속 모델(Flash-Lite 계열)로 처리하되, <strong>언어유희·초성 슬랭·야민정음·한영 오타·다중 문자 혼용·260자 이상 장문</strong>을 감지하거나 <strong>저자원 언어(우즈베크·몽골·미얀마) 게시글</strong>일 때만 상위 모델(Smart Flash + 원문 정규화 스키마)로 자동 승격하도록 라우팅했습니다. Redis Lua(<code>gemini-budget.ts</code>)로 RPM(120)·일 1만 건·동시 8건·<strong>검수용 30% 예약 풀</strong>·긴급 중단을 묶었고, 자체 모델 호스팅은 비용과 운영 부담 때문에 보류했습니다.</li>
               <li>글을 올리면 검수를 통과한 글의 <strong>제목(미리보기)만</strong> BullMQ로 뒤에서 미리 번역해 저장하고(도중에 원문이 수정되거나 숨김 처리되면 조건부 업데이트로 저장 취소), 본문·채팅은 요청 시 번역한 뒤 Redis에 90일 캐시(성공 이력은 PostgreSQL에 보존해 만료 후 재과금 방지)해 피드 진입 대기 없이 바로 보이게 했습니다.</li>
             </ul>
@@ -1827,7 +1827,7 @@
 
               <rect x="6" y="74" width="686" height="40" rx="6" fill="#f9fafb" stroke="#e5e7eb"/>
               <text x="20" y="91" font-size="8.8" font-weight="700" fill="#111827">빌드 전 앱-서버 경계 자동 게이트 (665개 앱 테스트)</text>
-              <text x="20" y="105" font-size="8.2" fill="#4b5563">check:i18n (7개 언어 키 누락 차단) · auth-cold-start-socket · notification-recovery · account-flow-races · link-safety · check:release</text>
+              <text x="20" y="105" font-size="8.2" fill="#4b5563">7개 언어 키 누락 차단 · 콜드스타트 소켓 경합 · 푸시 딥링크 복구 · 계정 경합 · 외부 링크 안전 · 릴리스 게이트</text>
             </svg>
           </div>
 
@@ -1843,15 +1843,15 @@
           <div class="d-sec">
             <div class="d-sec-title">해결 과정과 판단</div>
             <ul class="d-list">
-              <li>사용자별 활성 토큰 목록을 <code>rtIndex:{uid}</code> Set으로 따로 관리해 <code>KEYS</code> 전체 스캔을 없애고, 기존 키를 옮기는 스크립트(<code>backfill-refresh-index.ts</code>)도 함께 만들었습니다.</li>
+              <li>사용자별 활성 토큰 목록을 <code>rtIndex:{uid}</code> Set으로 따로 관리해 <code>KEYS</code> 전체 스캔을 없애고, 기존 키를 옮기는 이관 스크립트도 함께 만들었습니다.</li>
               <li>Refresh Lua(<code>refresh-family.ts</code>)에서는 첫 쓰기 전에 키 타입·JSON·만료 시각을 먼저 검사하고, 모바일 네트워크 재전송을 고려해 5분 유예(replay grace)와 비밀번호 변경 시 전 기기 푸시 토큰 회수를 묶었습니다.</li>
               <li>다른 사용자·학교 데이터 간 교차 조회를 막기 위해 <code>AsyncLocalStorage</code> 기반 PostgreSQL FORCE RLS를 적용하고, 학교 인증은 재학증명서 심사 흐름으로 단순화했습니다.</li>
-              <li>앱 쪽은 <code>check:i18n</code>, <code>check:release</code>, 콜드스타트 소켓·푸시 복구·계정 경합 등 <strong>665개 자동 테스트</strong>를 빌드 전에 돌려 수동 확인에 기대지 않게 했습니다.</li>
+              <li>앱 쪽은 7개 언어 키 누락·릴리스 게이트, 콜드스타트 소켓·푸시 복구·계정 경합 등 <strong>665개 자동 테스트</strong>를 빌드 전에 돌려 수동 확인에 기대지 않게 했습니다.</li>
             </ul>
           </div>
 
           <div class="cond-box">
-            <strong>검증</strong> · 백엔드 인증·보안 Jest 스펙(세션 회수·리프레시 복구·전 기기 푸시 회수) + Android/iOS 앱 <strong>665개 테스트</strong> 및 <code>check:i18n</code> · <code>check:release</code> 통과
+            <strong>검증</strong> · 백엔드 인증·보안 Jest 스펙(세션 회수·리프레시 복구·전 기기 푸시 회수) + Android/iOS 앱 <strong>665개 테스트</strong> 및 다국어·릴리스 자동 검사 통과
           </div>
 
           <div class="d-sec">
@@ -1881,7 +1881,7 @@
               <line x1="340" y1="25" x2="380" y2="25" stroke="#374151" stroke-width="1.2" marker-end="url(#arr2)"/>
               <rect x="384" y="6" width="132" height="38" rx="6" fill="#f9fafb" stroke="#374151"/>
               <text x="450" y="23" font-size="9.8" font-weight="700" text-anchor="middle" fill="#111827">3. BullMQ / WS</text>
-              <text x="450" y="36" font-size="8.6" text-anchor="middle" fill="#6b7280">lease_token 중복방지</text>
+              <text x="450" y="36" font-size="8.6" text-anchor="middle" fill="#6b7280">임대 토큰 중복방지</text>
               <line x1="516" y1="25" x2="552" y2="25" stroke="#374151" stroke-width="1.2" marker-end="url(#arr2)"/>
               <rect x="556" y="6" width="114" height="38" rx="6" fill="#ffffff" stroke="#9ca3af"/>
               <text x="613" y="23" font-size="9.8" font-weight="700" text-anchor="middle" fill="#111827">Snapshot 복원</text>
@@ -1920,7 +1920,7 @@
           <div class="d-sec">
             <div class="d-sec-title">해결 과정과 판단</div>
             <ul class="d-list">
-              <li>초기 단계에 Kafka를 넣는 건 관리 부담만 커진다고 보고, 같은 트랜잭션에 적재한 뒤 커밋 직후 워커를 깨우고 5초 폴백·<code>lease_token</code>으로 중복을 막는 <strong>DomainOutbox</strong>로 구현했습니다.</li>
+              <li>초기 단계에 Kafka를 넣는 건 관리 부담만 커진다고 보고, 같은 트랜잭션에 적재한 뒤 커밋 직후 워커를 깨우고 5초 폴백·임대 토큰으로 중복을 막는 <strong>DomainOutbox</strong>로 구현했습니다.</li>
               <li>로컬 격리 PostgreSQL·Redis에 게시글 10만 건을 채우고 <strong>19개 용량 시나리오</strong>를 돌려 피드 조회와 BullMQ 동시성 병목을 계측했습니다.</li>
               <li>실제 DB·Redis 백업 스냅샷을 로컬 격리 컨테이너에 복원해 보며 스크립트를 점검했고, 배포 전 유휴 기간에는 AWS ECS를 0대로 내리고 ElastiCache를 단일 노드로 줄여 비용을 정리했습니다.</li>
             </ul>
@@ -2228,14 +2228,14 @@
           <div class="d-sec">
             <div class="d-sec-title">해결 과정과 판단</div>
             <ul class="d-list">
-              <li>노출 대상 행만 색인하는 <strong>부분 인덱스(0003_ambient_order.py, 동적 now() 미사용)</strong>를 Alembic 마이그레이션으로 추가했습니다.</li>
+              <li>노출 대상 행만 색인하는 <strong>부분 인덱스(동적 now() 미사용)</strong>를 Alembic 마이그레이션으로 추가했습니다.</li>
               <li>전체 스냅샷 대신 <strong>ID Index Only Scan으로 40개 ID만 먼저 뽑고 PK로 본문을 가져오는 2단계 쿼리</strong>로 바꿔 정렬과 불필요한 행 로드를 없앴습니다.</li>
-              <li>개선 뒤에도 한계를 숨기지 않기 위해, 캐시가 있는 로컬 단일 측정이고 <code>COUNT</code>와 깊은 <code>OFFSET</code>은 여전히 <code>O(n)</code>이라는 점을 팀 문서(<code>docs/standards-review.md</code>)에 같이 적어 두었습니다.</li>
+              <li>개선 뒤에도 한계를 숨기지 않기 위해, 캐시가 있는 로컬 단일 측정이고 <code>COUNT</code>와 깊은 <code>OFFSET</code>은 여전히 <code>O(n)</code>이라는 점을 팀 기준 문서에 같이 적어 두었습니다.</li>
             </ul>
           </div>
 
           <div class="cond-box">
-            <strong>측정 환경</strong> · 로컬 PostgreSQL 17.8 격리 테스트 DB(<code>moodwall_review_test</code>), 합성 데이터 <strong>10,000건</strong> 적재 후 <code>VACUUM ANALYZE</code>, 재현 스크립트 <code>backend/tools/explain_display.py</code>로 변경 전(10,000행) vs 변경 후(offset 0 / 5,000 / 9,960 각 40행) 비교
+            <strong>측정 환경</strong> · 로컬 PostgreSQL 17.8 격리 테스트 DB, 합성 데이터 <strong>10,000건</strong> 적재 후 <code>VACUUM ANALYZE</code>, 재현 스크립트(<code>backend/tools/explain_display.py</code>)로 변경 전(10,000행) vs 변경 후(offset 0 / 5,000 / 9,960 각 40행) 비교
           </div>
 
           <div class="d-sec">
@@ -2284,7 +2284,7 @@
           <div class="d-sec">
             <div class="d-sec-title">해결 과정과 판단</div>
             <ul class="d-list">
-              <li><strong>구형 브라우저(ViPlex) 호환</strong>: <code>es2020/chrome80</code> 빌드와 누락 API 폴리필, <code>aspect-ratio</code> 폴백을 넣었습니다. 키보드가 없는 플레이어용 <code>/display/setup#code=</code> 페어링과 노트북 창이 등록을 뺏지 않는 <code>-LaptopDisplay Off</code> 모드도 추가했습니다.</li>
+              <li><strong>구형 브라우저(ViPlex) 호환</strong>: <code>es2020/chrome80</code> 빌드와 누락 API 폴리필, <code>aspect-ratio</code> 폴백을 넣었습니다. 키보드가 없는 플레이어용 URL 해시 코드 원격 페어링과, 관리용 노트북이 전광판 세션을 덮어쓰지 않는 분리 실행 옵션도 추가했습니다.</li>
               <li><strong>구름 끊김(렉) &amp; 화면 시인성</strong>: 매 프레임 JS로 움직이던 구름을 2초 단위 CSS compositor(<code>transform·opacity</code>)로 바꾸고, 1초 시계가 바뀔 때 구름이 다시 그려지지 않게 <code>memo</code>로 분리했습니다. 날씨 효과도 Web Animations로 옮겨 메인 스레드 부하를 줄였고(6배 감속 기준 <strong>848 → 구름 30개 동시 188ms/s</strong>), 2046×768 기준으로 글씨 크기·구름 대비·컬러 QR(<code>jsQR·ZXing</code> 판독 확인)을 다시 맞췄습니다.</li>
               <li><strong>계약 CI &amp; 저속망 복구</strong>: 팀원 감정 모델이 두 번 바뀌는 동안 OpenAPI·JSON Schema CI(<code>verify_contracts.py</code>)로 인터페이스를 고정했습니다. 네트워크가 끊겨도 공개 화면이 멈추지 않게 완료 ACK 캐시, 슬라이딩 장치 인증, 원클릭 실행기를 붙였습니다.</li>
             </ul>
@@ -2404,7 +2404,7 @@
           </li>
           <li>
             <strong>AI가 “안전하다”고 해도 직접 확인한 것만 믿습니다</strong>
-            보안 점검 때 서브에이전트가 주석만 읽고 “안전”이라 보고했는데 실제로는 가드가 꺼져 있던 일이 있었습니다. 이후 프로젝트 규칙에 직접 실행해 확인한 것(<code>CONFIRMED</code>)과 코드만 보고 추측한 것(<code>SUSPECTED</code>), 한 일과 안 한 일을 반드시 나눠 적게 했습니다.
+            보안 점검 때 서브에이전트가 주석만 읽고 “안전”이라 보고했는데 실제로는 가드가 꺼져 있던 일이 있었습니다. 이후 프로젝트 규칙에 직접 실행해 확인한 내용과 코드만 보고 추정한 내용, 한 일과 안 한 일을 반드시 나눠 적게 했습니다.
           </li>
         </ul>
       </section>
@@ -2446,7 +2446,7 @@
             </tr>
             <tr>
               <td><b>사전 실측·예산</b></td>
-              <td>10만 건 로컬 실험<br/><code>RESERVE_GEMINI_CALL</code></td>
+              <td>10만 건 로컬 실험<br/>Redis Lua 예산 예약</td>
               <td>감으로 Kafka나 샤딩을 붙이지 않고 10만 건 실측과 6스키마 복원을 먼저 해봤습니다. LLM은 로컬 사전과 Redis Lua 한도(검수 30% 예약 풀 포함)로 입구에서 막습니다.</td>
             </tr>
           </tbody>
