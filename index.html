@@ -2350,11 +2350,95 @@
       </div>
 
       <nav class="toc-strip" aria-label="MoodWall 상세 목차">
+        <a href="#moodwall-roles"><b>역할</b> 4인 팀 구조도</a>
         <a href="#moodwall-why"><b>기획·생각</b> 왜 만들었나</a>
         <a href="#moodwall-screens"><b>전광판 화면</b> 2046×768 송출 2종</a>
         <a href="#case-5"><b>05</b> LED 현장 · 0원 운영 · 협업</a>
-        <a href="#moodwall-roles"><b>역할</b> 4인 팀 구조도</a>
       </nav>
+
+      <!-- TREE DIAGRAM FOR MOODWALL ROLE SPLIT -->
+      <section id="moodwall-roles" class="sub-block" style="scroll-margin-top:68px;">
+        <div class="sub-block-head">
+          <h3>4인 팀 역할 분담 구조</h3>
+        </div>
+        <div class="diagram-box">
+          <svg viewBox="0 0 740 248" width="100%" xmlns="http://www.w3.org/2000/svg">
+            <!-- Root -->
+            <rect x="206" y="6" width="328" height="34" rx="6" fill="#111827"/>
+            <text x="370" y="27" font-size="11.2" font-weight="700" text-anchor="middle" fill="#ffffff">MoodWall · 학부 연구생 4인 팀 (4학년 2 · 1학년 2)</text>
+
+            <!-- Level 1 connectors (3 branches) -->
+            <path d="M 370 40 L 370 56 M 242 56 L 672 56 M 242 56 L 242 72 M 548 56 L 548 72 M 672 56 L 672 72" fill="none" stroke="#9ca3af" stroke-width="1.3"/>
+
+            <!-- Level 1 Branch 1: Me -->
+            <rect x="114" y="72" width="256" height="34" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+            <text x="242" y="93" font-size="10.8" font-weight="800" text-anchor="middle" fill="#2563eb">본인 (4학년) · 백엔드·프론트 최적화·배포</text>
+
+            <!-- Level 1 Branch 2: Senior teammate -->
+            <rect x="492" y="72" width="112" height="34" rx="6" fill="#f9fafb" stroke="#9ca3af" stroke-width="1.2"/>
+            <text x="548" y="93" font-size="10.2" font-weight="700" text-anchor="middle" fill="#4b5563">4학년 팀원 (1명)</text>
+
+            <!-- Level 1 Branch 3: Freshman teammates -->
+            <rect x="614" y="72" width="116" height="34" rx="6" fill="#f9fafb" stroke="#9ca3af" stroke-width="1.2"/>
+            <text x="672" y="93" font-size="10.2" font-weight="700" text-anchor="middle" fill="#4b5563">1학년 팀원 (2명)</text>
+
+            <!-- Level 2 Left connectors (4 leaves under Me) -->
+            <path d="M 242 106 L 242 124 M 62 124 L 422 124 M 62 124 L 62 140 M 182 124 L 182 140 M 302 124 L 302 140 M 422 124 L 422 140" fill="none" stroke="#2563eb" stroke-width="1.2"/>
+
+            <rect x="6" y="140" width="112" height="98" rx="6" fill="#ffffff" stroke="#93c5fd" stroke-width="1.2"/>
+            <text x="62" y="159" font-size="9.8" font-weight="800" text-anchor="middle" fill="#111827">백엔드 · DB 전체</text>
+            <line x1="18" y1="167" x2="106" y2="167" stroke="#e5e7eb"/>
+            <text x="62" y="183" font-size="8.6" text-anchor="middle" fill="#4b5563">FastAPI · PG 17</text>
+            <text x="62" y="197" font-size="8.6" text-anchor="middle" fill="#4b5563">Alembic · 부분 인덱스</text>
+            <text x="62" y="211" font-size="8.6" text-anchor="middle" fill="#4b5563">Procrastinate 큐</text>
+            <text x="62" y="225" font-size="8.6" text-anchor="middle" fill="#4b5563">SSE · ACK · 인증</text>
+
+            <rect x="126" y="140" width="112" height="98" rx="6" fill="#ffffff" stroke="#93c5fd" stroke-width="1.2"/>
+            <text x="182" y="159" font-size="9.8" font-weight="800" text-anchor="middle" fill="#111827">프론트 디테일·최적화</text>
+            <line x1="138" y1="167" x2="226" y2="167" stroke="#e5e7eb"/>
+            <text x="182" y="183" font-size="8.6" text-anchor="middle" fill="#4b5563">구름 크기·대비·끊김</text>
+            <text x="182" y="197" font-size="8.6" text-anchor="middle" fill="#4b5563">전주대 날씨·시간 하늘</text>
+            <text x="182" y="211" font-size="8.6" text-anchor="middle" fill="#4b5563">제이제이 컬러 QR</text>
+            <text x="182" y="225" font-size="8.6" text-anchor="middle" fill="#4b5563">3앱 통합 · 재생엔진</text>
+
+            <rect x="246" y="140" width="112" height="98" rx="6" fill="#ffffff" stroke="#93c5fd" stroke-width="1.2"/>
+            <text x="302" y="159" font-size="9.8" font-weight="800" text-anchor="middle" fill="#111827">계약 · 테스트 CI</text>
+            <line x1="258" y1="167" x2="346" y2="167" stroke="#e5e7eb"/>
+            <text x="302" y="183" font-size="8.6" text-anchor="middle" fill="#4b5563">OpenAPI 스키마</text>
+            <text x="302" y="197" font-size="8.6" text-anchor="middle" fill="#4b5563">OpenAPI 계약 검증 CI</text>
+            <text x="302" y="211" font-size="8.6" text-anchor="middle" fill="#4b5563">48 pytest · 16 Vitest</text>
+            <text x="302" y="225" font-size="8.6" text-anchor="middle" fill="#4b5563">GitHub Actions</text>
+
+            <rect x="366" y="140" width="112" height="98" rx="6" fill="#ffffff" stroke="#93c5fd" stroke-width="1.2"/>
+            <text x="422" y="159" font-size="9.8" font-weight="800" text-anchor="middle" fill="#111827">ViPlex · LED 운영</text>
+            <line x1="378" y1="167" x2="466" y2="167" stroke="#e5e7eb"/>
+            <text x="422" y="183" font-size="8.6" text-anchor="middle" fill="#4b5563">NovaStar TU15Pro</text>
+            <text x="422" y="197" font-size="8.6" text-anchor="middle" fill="#4b5563">Chrome 80 호환</text>
+            <text x="422" y="211" font-size="8.6" text-anchor="middle" fill="#4b5563">Tailscale Funnel</text>
+            <text x="422" y="225" font-size="8.6" text-anchor="middle" fill="#4b5563">원클릭 실행기</text>
+
+            <!-- Level 2 Right connectors -->
+            <line x1="548" y1="106" x2="548" y2="140" stroke="#9ca3af" stroke-width="1.2"/>
+            <line x1="672" y1="106" x2="672" y2="140" stroke="#9ca3af" stroke-width="1.2"/>
+
+            <rect x="492" y="140" width="112" height="98" rx="6" fill="#f9fafb" stroke="#d1d5db" stroke-width="1.2"/>
+            <text x="548" y="159" font-size="9.8" font-weight="700" text-anchor="middle" fill="#111827">감정 모델 · 3D</text>
+            <line x1="504" y1="167" x2="592" y2="167" stroke="#e5e7eb"/>
+            <text x="548" y="183" font-size="8.6" text-anchor="middle" fill="#6b7280">초기 SLM · Claude</text>
+            <text x="548" y="197" font-size="8.6" text-anchor="middle" fill="#6b7280">감정 어휘 사전</text>
+            <text x="548" y="211" font-size="8.6" text-anchor="middle" fill="#6b7280">3D 제이제이 배경</text>
+            <text x="548" y="225" font-size="8.6" text-anchor="middle" fill="#6b7280">점프 · 이스터에그</text>
+
+            <rect x="614" y="140" width="116" height="98" rx="6" fill="#f9fafb" stroke="#d1d5db" stroke-width="1.2"/>
+            <text x="672" y="159" font-size="9.8" font-weight="700" text-anchor="middle" fill="#111827">프론트 기본 구성</text>
+            <line x1="626" y1="167" x2="718" y2="167" stroke="#e5e7eb"/>
+            <text x="672" y="183" font-size="8.6" text-anchor="middle" fill="#6b7280">초기 UI 시안</text>
+            <text x="672" y="197" font-size="8.6" text-anchor="middle" fill="#6b7280">화면 기본 배치</text>
+            <text x="672" y="211" font-size="8.6" text-anchor="middle" fill="#6b7280">디테일 아이디어</text>
+            <text x="672" y="225" font-size="8.6" text-anchor="middle" fill="#6b7280">함께 피드백</text>
+          </svg>
+        </div>
+      </section>
 
       <!-- WHY & DESIGN THINKING -->
       <section id="moodwall-why" class="sub-block" style="scroll-margin-top:68px;">
@@ -2452,90 +2536,6 @@
             <strong>실기 · CI 검증</strong> · 실제 도서관 <strong>NovaStar TU15Pro 2046×768 LED 패널</strong>에서 페어링·QR·15초 재생·구름 흐름 확인 · 백엔드 <strong>48 pytest</strong> + 프론트 <strong>16 Vitest</strong> + OpenAPI 계약 GitHub Actions CI 통과
           </div>
         </article>
-      </section>
-
-      <!-- TREE DIAGRAM FOR MOODWALL ROLE SPLIT -->
-      <section id="moodwall-roles" class="sub-block" style="scroll-margin-top:68px;">
-        <div class="sub-block-head">
-          <h3>4인 팀 역할 분담 구조</h3>
-        </div>
-        <div class="diagram-box">
-          <svg viewBox="0 0 740 248" width="100%" xmlns="http://www.w3.org/2000/svg">
-            <!-- Root -->
-            <rect x="206" y="6" width="328" height="34" rx="6" fill="#111827"/>
-            <text x="370" y="27" font-size="11.2" font-weight="700" text-anchor="middle" fill="#ffffff">MoodWall · 학부 연구생 4인 팀 (4학년 2 · 1학년 2)</text>
-
-            <!-- Level 1 connectors (3 branches) -->
-            <path d="M 370 40 L 370 56 M 242 56 L 672 56 M 242 56 L 242 72 M 548 56 L 548 72 M 672 56 L 672 72" fill="none" stroke="#9ca3af" stroke-width="1.3"/>
-
-            <!-- Level 1 Branch 1: Me -->
-            <rect x="114" y="72" width="256" height="34" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
-            <text x="242" y="93" font-size="10.8" font-weight="800" text-anchor="middle" fill="#2563eb">본인 (4학년) · 백엔드·프론트 최적화·배포</text>
-
-            <!-- Level 1 Branch 2: Senior teammate -->
-            <rect x="492" y="72" width="112" height="34" rx="6" fill="#f9fafb" stroke="#9ca3af" stroke-width="1.2"/>
-            <text x="548" y="93" font-size="10.2" font-weight="700" text-anchor="middle" fill="#4b5563">4학년 팀원 (1명)</text>
-
-            <!-- Level 1 Branch 3: Freshman teammates -->
-            <rect x="614" y="72" width="116" height="34" rx="6" fill="#f9fafb" stroke="#9ca3af" stroke-width="1.2"/>
-            <text x="672" y="93" font-size="10.2" font-weight="700" text-anchor="middle" fill="#4b5563">1학년 팀원 (2명)</text>
-
-            <!-- Level 2 Left connectors (4 leaves under Me) -->
-            <path d="M 242 106 L 242 124 M 62 124 L 422 124 M 62 124 L 62 140 M 182 124 L 182 140 M 302 124 L 302 140 M 422 124 L 422 140" fill="none" stroke="#2563eb" stroke-width="1.2"/>
-
-            <rect x="6" y="140" width="112" height="98" rx="6" fill="#ffffff" stroke="#93c5fd" stroke-width="1.2"/>
-            <text x="62" y="159" font-size="9.8" font-weight="800" text-anchor="middle" fill="#111827">백엔드 · DB 전체</text>
-            <line x1="18" y1="167" x2="106" y2="167" stroke="#e5e7eb"/>
-            <text x="62" y="183" font-size="8.6" text-anchor="middle" fill="#4b5563">FastAPI · PG 17</text>
-            <text x="62" y="197" font-size="8.6" text-anchor="middle" fill="#4b5563">Alembic · 부분 인덱스</text>
-            <text x="62" y="211" font-size="8.6" text-anchor="middle" fill="#4b5563">Procrastinate 큐</text>
-            <text x="62" y="225" font-size="8.6" text-anchor="middle" fill="#4b5563">SSE · ACK · 인증</text>
-
-            <rect x="126" y="140" width="112" height="98" rx="6" fill="#ffffff" stroke="#93c5fd" stroke-width="1.2"/>
-            <text x="182" y="159" font-size="9.8" font-weight="800" text-anchor="middle" fill="#111827">프론트 디테일·최적화</text>
-            <line x1="138" y1="167" x2="226" y2="167" stroke="#e5e7eb"/>
-            <text x="182" y="183" font-size="8.6" text-anchor="middle" fill="#4b5563">구름 크기·대비·끊김</text>
-            <text x="182" y="197" font-size="8.6" text-anchor="middle" fill="#4b5563">전주대 날씨·시간 하늘</text>
-            <text x="182" y="211" font-size="8.6" text-anchor="middle" fill="#4b5563">제이제이 컬러 QR</text>
-            <text x="182" y="225" font-size="8.6" text-anchor="middle" fill="#4b5563">3앱 통합 · 재생엔진</text>
-
-            <rect x="246" y="140" width="112" height="98" rx="6" fill="#ffffff" stroke="#93c5fd" stroke-width="1.2"/>
-            <text x="302" y="159" font-size="9.8" font-weight="800" text-anchor="middle" fill="#111827">계약 · 테스트 CI</text>
-            <line x1="258" y1="167" x2="346" y2="167" stroke="#e5e7eb"/>
-            <text x="302" y="183" font-size="8.6" text-anchor="middle" fill="#4b5563">OpenAPI 스키마</text>
-            <text x="302" y="197" font-size="8.6" text-anchor="middle" fill="#4b5563">OpenAPI 계약 검증 CI</text>
-            <text x="302" y="211" font-size="8.6" text-anchor="middle" fill="#4b5563">48 pytest · 16 Vitest</text>
-            <text x="302" y="225" font-size="8.6" text-anchor="middle" fill="#4b5563">GitHub Actions</text>
-
-            <rect x="366" y="140" width="112" height="98" rx="6" fill="#ffffff" stroke="#93c5fd" stroke-width="1.2"/>
-            <text x="422" y="159" font-size="9.8" font-weight="800" text-anchor="middle" fill="#111827">ViPlex · LED 운영</text>
-            <line x1="378" y1="167" x2="466" y2="167" stroke="#e5e7eb"/>
-            <text x="422" y="183" font-size="8.6" text-anchor="middle" fill="#4b5563">NovaStar TU15Pro</text>
-            <text x="422" y="197" font-size="8.6" text-anchor="middle" fill="#4b5563">Chrome 80 호환</text>
-            <text x="422" y="211" font-size="8.6" text-anchor="middle" fill="#4b5563">Tailscale Funnel</text>
-            <text x="422" y="225" font-size="8.6" text-anchor="middle" fill="#4b5563">원클릭 실행기</text>
-
-            <!-- Level 2 Right connectors -->
-            <line x1="548" y1="106" x2="548" y2="140" stroke="#9ca3af" stroke-width="1.2"/>
-            <line x1="672" y1="106" x2="672" y2="140" stroke="#9ca3af" stroke-width="1.2"/>
-
-            <rect x="492" y="140" width="112" height="98" rx="6" fill="#f9fafb" stroke="#d1d5db" stroke-width="1.2"/>
-            <text x="548" y="159" font-size="9.8" font-weight="700" text-anchor="middle" fill="#111827">감정 모델 · 3D</text>
-            <line x1="504" y1="167" x2="592" y2="167" stroke="#e5e7eb"/>
-            <text x="548" y="183" font-size="8.6" text-anchor="middle" fill="#6b7280">초기 SLM · Claude</text>
-            <text x="548" y="197" font-size="8.6" text-anchor="middle" fill="#6b7280">감정 어휘 사전</text>
-            <text x="548" y="211" font-size="8.6" text-anchor="middle" fill="#6b7280">3D 제이제이 배경</text>
-            <text x="548" y="225" font-size="8.6" text-anchor="middle" fill="#6b7280">점프 · 이스터에그</text>
-
-            <rect x="614" y="140" width="116" height="98" rx="6" fill="#f9fafb" stroke="#d1d5db" stroke-width="1.2"/>
-            <text x="672" y="159" font-size="9.8" font-weight="700" text-anchor="middle" fill="#111827">프론트 기본 구성</text>
-            <line x1="626" y1="167" x2="718" y2="167" stroke="#e5e7eb"/>
-            <text x="672" y="183" font-size="8.6" text-anchor="middle" fill="#6b7280">초기 UI 시안</text>
-            <text x="672" y="197" font-size="8.6" text-anchor="middle" fill="#6b7280">화면 기본 배치</text>
-            <text x="672" y="211" font-size="8.6" text-anchor="middle" fill="#6b7280">디테일 아이디어</text>
-            <text x="672" y="225" font-size="8.6" text-anchor="middle" fill="#6b7280">함께 피드백</text>
-          </svg>
-        </div>
       </section>
 
       <div class="detail-switch">
