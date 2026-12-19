@@ -1302,10 +1302,10 @@
       align-items: start;
     }
 
-    .phone-grid-4 {
+    .phone-grid-3 {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 18px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
       margin-top: 14px;
       align-items: start;
     }
@@ -1607,7 +1607,7 @@
       .section-head, .sub-block-head { flex-wrap: wrap; gap: 4px 12px; }
       .workflow-strip { flex-direction: column; align-items: flex-start; gap: 10px; }
       .kv-row { grid-template-columns: 72px 1fr; gap: 8px; }
-      .phone-grid, .phone-grid-4 { grid-template-columns: repeat(2, 1fr); }
+      .phone-grid, .phone-grid-3 { grid-template-columns: repeat(2, 1fr); }
       .card-hw-screen { width: 98px; }
       .admin-grid { grid-template-columns: 1fr; }
       .moodwall-grid { grid-template-columns: 1fr; }
@@ -1881,22 +1881,18 @@
         <p class="diagram-note">그룹 채팅 2D 캐릭터 아바타, 무료 제목 번역 전환, 본문 <code>[文A]</code> 개별 번역 토글을 Android·iOS에 함께 반영했습니다.</p>
 
         <div class="shot-group-label spaced">주요 화면</div>
-        <div class="phone-grid-4">
-          <button type="button" class="shot-btn" onclick="openLightbox('assets/fellomo-translation-1117.png', 'Fellomo — 게시글 상세 · 번역')">
-            <div class="shot-frame phone-still"><img src="assets/fellomo-translation-1117.png" alt="Fellomo 게시글 상세 번역 화면" /></div>
-            <span class="shot-cap">게시글 상세 · 번역</span>
+        <div class="phone-grid-3">
+          <button type="button" class="shot-btn" onclick="openLightbox('assets/fellomo-home-1117.png', 'Fellomo — 홈')">
+            <div class="shot-frame phone-still"><img src="assets/fellomo-home-1117.png" alt="Fellomo 홈 화면" /></div>
+            <span class="shot-cap">홈</span>
           </button>
-          <button type="button" class="shot-btn" onclick="openLightbox('assets/fellomo-chathome-1117.png', 'Fellomo — 채팅 홈')">
-            <div class="shot-frame phone-still"><img src="assets/fellomo-chathome-1117.png" alt="Fellomo 채팅 홈 화면" /></div>
-            <span class="shot-cap">채팅 홈</span>
+          <button type="button" class="shot-btn" onclick="openLightbox('assets/fellomo-translation-1117.png', 'Fellomo — 게시글 상세')">
+            <div class="shot-frame phone-still"><img src="assets/fellomo-translation-1117.png" alt="Fellomo 게시글 상세 화면" /></div>
+            <span class="shot-cap">게시글 상세</span>
           </button>
-          <button type="button" class="shot-btn" onclick="openLightbox('assets/fellomo-chat-1117.png', 'Fellomo — 다국어 그룹 채팅')">
-            <div class="shot-frame phone-still"><img src="assets/fellomo-chat-1117.png" alt="Fellomo 다국어 그룹 채팅 화면" /></div>
-            <span class="shot-cap">다국어 그룹 채팅</span>
-          </button>
-          <button type="button" class="shot-btn" onclick="openLightbox('assets/fellomo-timetable-1117.png', 'Fellomo — 시간표 · 일정')">
-            <div class="shot-frame phone-still"><img src="assets/fellomo-timetable-1117.png" alt="Fellomo 시간표 일정 화면" /></div>
-            <span class="shot-cap">시간표 · 일정</span>
+          <button type="button" class="shot-btn" onclick="openLightbox('assets/fellomo-chat-1117.png', 'Fellomo — 채팅 상세')">
+            <div class="shot-frame phone-still"><img src="assets/fellomo-chat-1117.png" alt="Fellomo 다국어 그룹 채팅 상세 화면" /></div>
+            <span class="shot-cap">채팅 상세</span>
           </button>
         </div>
 
