@@ -680,11 +680,11 @@
     }
 
     .proj-card-media {
-      height: 280px;
+      height: 292px;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 20px 24px;
+      padding: 18px 24px;
       border-bottom: 1px solid var(--line);
     }
 
@@ -695,25 +695,56 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 18px;
+      gap: 20px;
     }
 
-    .card-phone-shot {
+    .card-hw-phone {
+      position: relative;
+      flex-shrink: 0;
+      width: fit-content;
+      padding: 3.5px;
+      border-radius: 20px;
+      background: #232730;
+      box-shadow:
+        0 10px 24px rgba(15, 23, 42, 0.14),
+        0 2px 6px rgba(15, 23, 42, 0.08),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.18);
+      transition: transform 0.22s ease;
+    }
+
+    .card-hw-phone-1 { transform: translateY(-5px); }
+    .card-hw-phone-2 { transform: translateY(5px); }
+
+    .proj-card:hover .card-hw-phone-1 { transform: translateY(-8px); }
+    .proj-card:hover .card-hw-phone-2 { transform: translateY(8px); }
+
+    .card-hw-screen {
+      position: relative;
       width: 112px;
       aspect-ratio: 750 / 1624;
-      border-radius: 14px;
+      border-radius: 16.5px;
       overflow: hidden;
       background: #ffffff;
-      border: 1px solid rgba(15, 23, 42, 0.09);
-      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.12);
-      flex-shrink: 0;
     }
 
-    .card-phone-shot img {
+    .card-hw-screen img {
       width: 100%;
       height: 100%;
       object-fit: fill;
       display: block;
+    }
+
+    .card-hw-island {
+      position: absolute;
+      top: 4.5px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 26px;
+      height: 7px;
+      background: #232730;
+      border-radius: 999px;
+      z-index: 4;
+      pointer-events: none;
     }
 
     .card-led-shot {
@@ -1577,6 +1608,7 @@
       .workflow-strip { flex-direction: column; align-items: flex-start; gap: 10px; }
       .kv-row { grid-template-columns: 72px 1fr; gap: 8px; }
       .phone-grid, .phone-grid-4 { grid-template-columns: repeat(2, 1fr); }
+      .card-hw-screen { width: 98px; }
       .admin-grid { grid-template-columns: 1fr; }
       .moodwall-grid { grid-template-columns: 1fr; }
       .shot-frame.student-aspect { max-width: 220px; }
@@ -1632,8 +1664,12 @@
           <article class="proj-card proj-entry" onclick="navigate('fellomo')" role="button" tabindex="0" onkeydown="if(event.key==='Enter') navigate('fellomo')">
             <div class="proj-card-media tone-cool">
               <div class="card-phones-pair">
-                <div class="card-phone-shot"><img src="assets/fellomo-home-1117.png" alt="Fellomo 홈 화면" /></div>
-                <div class="card-phone-shot"><img src="assets/fellomo-board-1117.png" alt="Fellomo 자유 게시판 화면" /></div>
+                <div class="card-hw-phone card-hw-phone-1">
+                  <div class="card-hw-screen"><div class="card-hw-island"></div><img src="assets/fellomo-home-1117.png" alt="Fellomo 홈 화면" /></div>
+                </div>
+                <div class="card-hw-phone card-hw-phone-2">
+                  <div class="card-hw-screen"><div class="card-hw-island"></div><img src="assets/fellomo-board-1117.png" alt="Fellomo 자유 게시판 화면" /></div>
+                </div>
               </div>
             </div>
             <div class="proj-card-body">
