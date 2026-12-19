@@ -1270,6 +1270,14 @@
       align-items: start;
     }
 
+    .phone-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+      margin-top: 14px;
+      align-items: start;
+    }
+
     .admin-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -1311,6 +1319,16 @@
 
     .shot-btn:hover .shot-frame { border-color: var(--accent); }
     .shot-frame.phone-aspect { aspect-ratio: auto; }
+    .shot-frame.phone-still {
+      border-radius: 14px;
+      aspect-ratio: 750 / 1624;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+    }
+    .shot-frame.phone-still img {
+      width: 100%;
+      height: 100%;
+      object-fit: fill;
+    }
     .shot-frame.student-aspect { aspect-ratio: auto; background: #17213c; }
 
     .shot-frame img {
@@ -1557,7 +1575,7 @@
       .section-head, .sub-block-head { flex-wrap: wrap; gap: 4px 12px; }
       .workflow-strip { flex-direction: column; align-items: flex-start; gap: 10px; }
       .kv-row { grid-template-columns: 72px 1fr; gap: 8px; }
-      .phone-grid { grid-template-columns: repeat(2, 1fr); }
+      .phone-grid, .phone-grid-4 { grid-template-columns: repeat(2, 1fr); }
       .admin-grid { grid-template-columns: 1fr; }
       .moodwall-grid { grid-template-columns: 1fr; }
       .shot-frame.student-aspect { max-width: 220px; }
@@ -1821,22 +1839,36 @@
         </ul>
       </section>
 
-      <!-- UNIFIED APP DEMO VIDEO + ADMIN WEB SCREENS (NO REDUNDANT STATIC MOBILE WALL) -->
+      <!-- UNIFIED APP DEMO VIDEO + INLINE STILL SCREENS + ADMIN WEB -->
       <section id="fellomo-screens" class="sub-block" style="scroll-margin-top:68px;">
         <div class="sub-block-head" id="fellomo-demo">
           <h3>앱 동작 · 관리자 웹</h3>
         </div>
 
-        <div class="shot-group-label">모바일 앱 시연 · 홈 → 게시판 → 번역 상세 → 채팅</div>
+        <div class="shot-group-label">모바일 앱 시연 · 홈 → 게시판 → 게시글 상세 → 채팅 홈 → 다국어 그룹 채팅</div>
         <div class="demo-video-frame">
           <video id="fellomoDemoVideo" src="assets/fellomo-demo.mp4" autoplay muted loop playsinline controls></video>
         </div>
         <p class="diagram-note">그룹 채팅 2D 캐릭터 아바타, 무료 제목 번역 전환, 본문 <code>[文A]</code> 개별 번역 토글을 Android·iOS에 함께 반영했습니다.</p>
-        <div class="still-links">
-          <span>정지 화면:</span>
-          <button type="button" onclick="openLightbox('assets/fellomo-translation-1117.png', 'Fellomo — 7개 언어 자동번역 상세')">7개 언어 자동번역 ↗</button>
-          <button type="button" onclick="openLightbox('assets/fellomo-chat-1117.png', 'Fellomo — 실시간 다국어 그룹 채팅')">실시간 채팅 ↗</button>
-          <button type="button" onclick="openLightbox('assets/fellomo-timetable-1117.png', 'Fellomo — 시간표 · 일정')">시간표 · 일정 ↗</button>
+
+        <div class="shot-group-label spaced">주요 화면</div>
+        <div class="phone-grid-4">
+          <button type="button" class="shot-btn" onclick="openLightbox('assets/fellomo-translation-1117.png', 'Fellomo — 게시글 상세 · 번역')">
+            <div class="shot-frame phone-still"><img src="assets/fellomo-translation-1117.png" alt="Fellomo 게시글 상세 번역 화면" /></div>
+            <span class="shot-cap">게시글 상세 · 번역</span>
+          </button>
+          <button type="button" class="shot-btn" onclick="openLightbox('assets/fellomo-chathome-1117.png', 'Fellomo — 채팅 홈')">
+            <div class="shot-frame phone-still"><img src="assets/fellomo-chathome-1117.png" alt="Fellomo 채팅 홈 화면" /></div>
+            <span class="shot-cap">채팅 홈</span>
+          </button>
+          <button type="button" class="shot-btn" onclick="openLightbox('assets/fellomo-chat-1117.png', 'Fellomo — 다국어 그룹 채팅')">
+            <div class="shot-frame phone-still"><img src="assets/fellomo-chat-1117.png" alt="Fellomo 다국어 그룹 채팅 화면" /></div>
+            <span class="shot-cap">다국어 그룹 채팅</span>
+          </button>
+          <button type="button" class="shot-btn" onclick="openLightbox('assets/fellomo-timetable-1117.png', 'Fellomo — 시간표 · 일정')">
+            <div class="shot-frame phone-still"><img src="assets/fellomo-timetable-1117.png" alt="Fellomo 시간표 일정 화면" /></div>
+            <span class="shot-cap">시간표 · 일정</span>
+          </button>
         </div>
 
         <div class="shot-group-label spaced">관리자 웹 · 20페이지 중 2화면</div>
@@ -2475,11 +2507,6 @@
             <div class="shot-frame wide-frame"><img src="assets/moodwall-display-real.png" alt="MoodWall 평시 대형 LED 전광판" /></div>
             <span class="shot-cap">평시 전광판 · 날씨 하늘 · 무드 예보</span>
           </button>
-        </div>
-        <div class="still-links">
-          <span>현장 · 모바일 화면:</span>
-          <button type="button" onclick="openLightbox('assets/moodwall-led-photo.jpg', 'MoodWall — 도서관 대형 LED 운영 현장')">도서관 LED 운영 현장 ↗</button>
-          <button type="button" onclick="openLightbox('assets/moodwall-student-real.png', 'MoodWall — 학생 QR 제출 화면')">학생 QR 제출 화면 ↗</button>
         </div>
       </section>
 
