@@ -777,11 +777,91 @@
     }
 
     .card-desc {
-      font-size: 14.4px;
+      font-size: 14.2px;
       color: var(--body);
-      line-height: 1.66;
-      margin-bottom: 16px;
+      line-height: 1.64;
+      margin-bottom: 14px;
+    }
+
+    .card-cases {
+      list-style: none;
+      padding: 12px 0 0;
+      margin: 0 0 16px;
+      border-top: 1px solid #f1f3f5;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
       flex: 1;
+    }
+
+    .card-cases li {
+      position: relative;
+      padding-left: 12px;
+      font-size: 13px;
+      color: var(--body);
+      line-height: 1.54;
+    }
+
+    .card-cases li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 8px;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .card-cases strong {
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    .ai-note {
+      margin-top: 14px;
+      padding: 10px 14px;
+      background: var(--soft);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      font-size: 13.3px;
+      color: var(--body);
+      line-height: 1.62;
+    }
+
+    .ai-note strong {
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    .ai-role-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-top: 12px;
+    }
+
+    .ai-role-card {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 18px 20px;
+      background: #ffffff;
+    }
+
+    .ai-role-card.primary {
+      border-color: #bfdbfe;
+      background: #f8fbff;
+    }
+
+    .ai-role-head {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: 10px;
+    }
+
+    .ai-role-card.primary .ai-role-head {
+      color: #1d4ed8;
     }
 
     .card-foot {
@@ -844,6 +924,7 @@
       .home-sub-row { grid-template-columns: 1fr 24px; gap: 6px 12px; }
       .home-sub-desc { grid-column: 1 / 2; font-size: 13.4px; }
       .home-meta-grid { grid-template-columns: 1fr; gap: 26px; }
+      .ai-role-grid { grid-template-columns: 1fr; }
     }
 
     /* Legacy Home classes kept clean */
@@ -1507,12 +1588,13 @@
       <section class="home-hero" aria-label="소개">
         <div>
           <h1 class="home-name">임철건</h1>
-          <div class="home-role">풀스택 개발자</div>
+          <div class="home-role">신입 풀스택 개발자</div>
         </div>
         <div>
           <p class="home-bio">
-            <strong>React·React Native</strong> 화면부터 <strong>NestJS·FastAPI</strong> 서버, <strong>PostgreSQL·Redis</strong> 실시간 처리와 배포까지 직접 만들고 검증합니다.
-            감으로 넘기지 않고 실제 환경과 데이터로 확인한 뒤 고치는 쪽을 우선합니다.
+            <strong>문제를 먼저 정의하고, 실제 환경과 데이터로 확인한 뒤 고칩니다.</strong>
+            React·React Native, NestJS·FastAPI, PostgreSQL·Redis로 끝까지 만들며,
+            반복 구현은 AI로 속도를 내되 문제 정의·설계 판단·검증은 직접 맡습니다.
           </p>
           <div class="home-cta-row">
             <button type="button" class="home-email-btn" style="margin-left:0;" onclick="copyEmail()">shfurtjdrhd827@gmail.com · 이메일 복사</button>
@@ -1524,7 +1606,7 @@
       <section aria-label="대표 프로젝트">
         <div class="home-sec-head">
           <h2>대표 프로젝트</h2>
-          <span>카드를 누르면 기획 배경, 시연, 구조, 문제해결 상세로 이동합니다</span>
+          <span>카드를 누르면 어떤 문제를 정의했고 어떻게 해결·검증했는지 바로 볼 수 있습니다</span>
         </div>
 
         <div class="proj-grid-2col">
@@ -1545,8 +1627,12 @@
                 <span class="card-arrow" aria-hidden="true">→</span>
               </div>
               <p class="card-desc">
-                한국 대학 외국인 유학생을 위한 7개 언어 자동번역 커뮤니티입니다. 모바일 앱·NestJS 서버·실시간 채팅·번역/검수·관리자 웹까지 혼자 설계하고 검증했습니다.
+                한국 대학 외국인 유학생을 위한 7개 언어 자동번역 커뮤니티입니다. 현장 제약과 실패를 직접 부딪히며 앱·서버·관리자 웹까지 끝까지 구현하고 검증했습니다.
               </p>
+              <ul class="card-cases">
+                <li><strong>문제해결</strong> · 채팅 2대 재연결 충돌 해결, 단일 Redis 메모리 제약 보고 번역 캐시 7일/1일 분리</li>
+                <li><strong>직접 판단</strong> · 국제교류과 확인 뒤 신분증 OCR 폐기, 우즈베크어 오역 대조로 언어 가드</li>
+              </ul>
               <div class="card-foot">
                 <span>NestJS · React Native · PostgreSQL · Redis · Socket.IO</span>
                 <a href="https://github.com/eouleoul827/fellomo-core-samples" target="_blank" rel="noopener" class="card-ext" onclick="event.stopPropagation()">코드 ↗</a>
@@ -1570,8 +1656,12 @@
                 <span class="card-arrow" aria-hidden="true">→</span>
               </div>
               <p class="card-desc">
-                전주대 도서관 2046×768 대형 LED 전광판용 실시간 익명 감정 공유 서비스입니다. 감정 모델·3D 배경 외 백엔드·DB·프론트 최적화·현장 배포를 전담했습니다.
+                전주대 도서관 2046×768 대형 LED 전광판용 실시간 익명 감정 공유 서비스입니다. 백엔드·DB·프론트 최적화와 실제 전광판 현장 배포를 맡았습니다.
               </p>
+              <ul class="card-cases">
+                <li><strong>문제해결</strong> · 1만 건 전광판 조회 Full Scan 원인 추적 → 부분 인덱스로 21.2ms→1.49ms</li>
+                <li><strong>현장 대응</strong> · 도서관 LED(Chrome 80) 호환과 구름 끊김 현장 재현 → 메인 스레드 -78%</li>
+              </ul>
               <div class="card-foot">
                 <span>React 19 · FastAPI · PostgreSQL 17 · SSE · Docker</span>
                 <a href="https://github.com/eouleoul827/moodwall" target="_blank" rel="noopener" class="card-ext" onclick="event.stopPropagation()">GitHub ↗</a>
@@ -1584,7 +1674,7 @@
         <div class="home-sub-list">
           <button type="button" class="home-sub-row" onclick="navigate('workflow')">
             <span class="home-sub-title">개발 · AI 도구 쓰는 방식</span>
-            <span class="home-sub-desc">현장·법령 확인을 먼저 거치고, 실행 시점 훅과 자동 검증 게이트 안에서 Claude Code·Codex를 쓰는 기준</span>
+            <span class="home-sub-desc">AI에게 맡기는 구현 영역과 내가 직접 맡는 문제 정의·판단·검증의 경계, 겪어 보고 붙인 안전장치</span>
             <span class="row-arrow" aria-hidden="true">→</span>
           </button>
         </div>
@@ -1699,14 +1789,13 @@
       <nav class="toc-strip" aria-label="Fellomo 상세 목차">
         <a href="#fellomo-why"><b>기획·회고</b> 왜 만들었나</a>
         <a href="#fellomo-screens"><b>동작·화면</b> 앱 시연 · 관리자 웹</a>
-        <a href="#fellomo-arch"><b>구조</b> 전체 아키텍처</a>
-        <a href="#fellomo-backend"><b>보안·검수</b> 모더레이션 · 방어</a>
-        <a href="#fellomo-tradeoffs"><b>판단</b> 안 쓴 기술과 이유</a>
         <a href="#case-1"><b>01</b> 채팅 서버</a>
         <a href="#case-2"><b>02</b> 동시성·번역 캐시</a>
         <a href="#case-3"><b>03</b> 번역 품질·예산</a>
         <a href="#case-4"><b>04</b> 인증·앱 검사</a>
         <a href="#case-5"><b>05</b> 10만 건 실측</a>
+        <a href="#fellomo-tradeoffs"><b>판단</b> 안 쓴 기술과 이유</a>
+        <a href="#fellomo-arch"><b>구조</b> 시스템·보안</a>
       </nav>
 
       <!-- WHY & DESIGN THINKING -->
@@ -1766,6 +1855,367 @@
             <span class="shot-cap">운영 센터 · 15분 보안 카운터 · 구조화 서버 로그</span>
           </button>
         </div>
+      </section>
+
+      <!-- 4 DEEP ENGINEERING CASES -->
+      <section class="sub-block">
+        <div class="sub-block-head">
+          <h3>핵심 문제 정의와 해결</h3>
+          <span>어떤 문제를 정의했고, AI 분업과 직접 검증으로 어떻게 해결했는지</span>
+        </div>
+
+        <!-- CASE 01 -->
+        <article id="case-1" class="case-article">
+          <div class="case-kicker">01 · 실시간 채팅 서버</div>
+          <h4 class="case-h4">채팅 서버 2대 구성 시 메시지 누락과 Redis 재연결 충돌 해결</h4>
+
+          <div class="diagram-box">
+            <svg viewBox="0 0 680 156" width="100%" xmlns="http://www.w3.org/2000/svg">
+              <defs><marker id="arr1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#374151"/></marker></defs>
+              <rect x="14" y="20" width="78" height="38" rx="6" fill="#ffffff" stroke="#9ca3af" stroke-width="1.2"/>
+              <text x="53" y="43" font-size="10.5" font-weight="700" text-anchor="middle" fill="#111827">Client A</text>
+              <rect x="14" y="98" width="78" height="38" rx="6" fill="#ffffff" stroke="#9ca3af" stroke-width="1.2"/>
+              <text x="53" y="121" font-size="10.5" font-weight="700" text-anchor="middle" fill="#111827">Client B</text>
+              <rect x="146" y="14" width="176" height="50" rx="6" fill="#f9fafb" stroke="#374151" stroke-width="1.2"/>
+              <text x="234" y="36" font-size="10.8" font-weight="700" text-anchor="middle" fill="#111827">NestJS Instance 1</text>
+              <text x="234" y="51" font-size="9.2" text-anchor="middle" fill="#6b7280">공통 키 검증 · Lua Limit</text>
+              <rect x="146" y="92" width="176" height="50" rx="6" fill="#f9fafb" stroke="#374151" stroke-width="1.2"/>
+              <text x="234" y="114" font-size="10.8" font-weight="700" text-anchor="middle" fill="#111827">NestJS Instance 2</text>
+              <text x="234" y="129" font-size="9.2" text-anchor="middle" fill="#6b7280">공통 키 검증 · Lua Limit</text>
+              <rect x="418" y="12" width="248" height="132" rx="6" fill="#ffffff" stroke="#374151" stroke-width="1.2"/>
+              <text x="542" y="33" font-size="11" font-weight="800" text-anchor="middle" fill="#111827">Redis Pub/Sub</text>
+              <rect x="434" y="44" width="216" height="25" rx="4" fill="#f9fafb" stroke="#e5e7eb"/>
+              <text x="542" y="60" font-size="9.4" text-anchor="middle" fill="#374151">발행 전용 연결 (일반 명령)</text>
+              <rect x="434" y="75" width="216" height="26" rx="4" fill="#eff6ff" stroke="#2563eb"/>
+              <text x="542" y="92" font-size="9.2" font-weight="700" text-anchor="middle" fill="#2563eb">구독 전용 연결 (재연결 상태 확인 생략)</text>
+              <rect x="434" y="107" width="216" height="25" rx="4" fill="#f9fafb" stroke="#e5e7eb"/>
+              <text x="542" y="123" font-size="9.1" text-anchor="middle" fill="#6b7280">단일 세션 종료 채널 · Presence</text>
+              <line x1="92" y1="39" x2="142" y2="39" stroke="#374151" stroke-width="1.2" marker-end="url(#arr1)"/>
+              <line x1="322" y1="39" x2="414" y2="56" stroke="#374151" stroke-width="1.2" marker-end="url(#arr1)"/>
+              <text x="368" y="40" font-size="9" fill="#6b7280" text-anchor="middle">Pub</text>
+              <line x1="418" y1="88" x2="326" y2="116" stroke="#2563eb" stroke-width="1.3" marker-end="url(#arr1)"/>
+              <text x="372" y="118" font-size="9" font-weight="700" fill="#2563eb" text-anchor="middle">Sub 전파</text>
+              <line x1="146" y1="117" x2="96" y2="117" stroke="#374151" stroke-width="1.2" marker-end="url(#arr1)"/>
+            </svg>
+          </div>
+
+          <div class="d-sec">
+            <div class="d-sec-title">문제 정의</div>
+            <ul class="d-list">
+              <li>로컬 서버 1대에서는 잘 되던 Socket.IO 채팅을 다중 인스턴스 환경으로 가정해 돌려 보니, 다른 인스턴스에 연결된 사용자에게 채팅·제재 이벤트가 조용히 빠졌습니다.</li>
+              <li>Socket.IO Redis 어댑터를 붙인 뒤 재연결을 테스트하자, Redis 클라이언트의 기본 상태 확인 명령이 자동 재구독된 연결과 충돌하며 구독 모드 에러가 났습니다.</li>
+              <li>WebSocket 핸드셰이크 검증에만 활성 서명 키(<code>kid</code>) 폴백이 빠져 있어, HTTP API는 통과하는 키 회전 토큰이 채팅에서만 거절되는 불일치도 있었습니다.</li>
+            </ul>
+          </div>
+
+          <div class="d-sec">
+            <div class="d-sec-title">해결 과정과 판단</div>
+            <ul class="d-list">
+              <li>채팅은 실패해도 화면에 에러가 안 뜨고 조용히 빠지기 쉬워, 배포 전 로컬에 2대를 직접 띄워 재현부터 했습니다.</li>
+              <li>NestJS 소켓 어댑터를 확장해 <strong>발행과 구독 연결을 분리</strong>하고, 듣기 전용인 구독 연결만 <strong>재연결 상태 확인을 꺼서</strong> 충돌을 없앴습니다.</li>
+              <li>HTTP와 WebSocket이 같은 순서로 키를 확인하도록 <strong>단일 키 검증 함수</strong>로 합쳤고, 다른 기기 로그인 시 기존 소켓을 끊는 Redis Pub/Sub과 Lua Rate Limit, 모바일 네트워크 전환용 하트비트 설정을 맞췄습니다.</li>
+            </ul>
+            <div class="ai-note"><strong>AI 분업 · 직접 판단</strong> — 어댑터 보일러플레이트와 회귀 테스트 초안은 Claude Code로 작성하고, 로컬 2인스턴스 재연결 충돌 재현과 발행·구독 분리 방향 결정, 30,000건 전달 검증은 직접 수행했습니다.</div>
+          </div>
+
+          <div class="cond-box">
+            <strong>검증</strong> · 로컬 2인스턴스 재연결·채팅 전달 재현, 백엔드 Jest <strong>534개 스펙</strong> · 앱 <strong>665개 테스트</strong>, 읽음 확인 <strong>30,000건</strong> 로컬 전달 확인
+          </div>
+        </article>
+
+        <!-- CASE 02 (POST CONCURRENCY + ASYNC PREVIEW + SINGLE-FLIGHT + CACHE INVALIDATION) -->
+        <article id="case-2" class="case-article">
+          <div class="case-kicker">02 · 글쓰기 동시성 · 비동기 번역 캐시</div>
+          <h4 class="case-h4">모바일 중복 글쓰기 동시성 차단 및 비동기 사전 번역·캐시 무효화</h4>
+
+          <div class="diagram-box">
+            <svg viewBox="0 0 700 144" width="100%" xmlns="http://www.w3.org/2000/svg">
+              <defs><marker id="arrC2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#374151"/></marker></defs>
+
+              <!-- Row 1: Write path -->
+              <rect x="6" y="10" width="128" height="52" rx="6" fill="#ffffff" stroke="#9ca3af"/>
+              <text x="70" y="31" font-size="9.3" font-weight="700" text-anchor="middle" fill="#111827">모바일 작성 요청</text>
+              <text x="70" y="46" font-size="8.1" text-anchor="middle" fill="#6b7280">연타 · 네트워크 재전송</text>
+              <line x1="134" y1="36" x2="158" y2="36" stroke="#374151" stroke-width="1.2" marker-end="url(#arrC2)"/>
+
+              <rect x="162" y="10" width="212" height="52" rx="6" fill="#eff6ff" stroke="#2563eb"/>
+              <text x="268" y="31" font-size="9.3" font-weight="800" text-anchor="middle" fill="#2563eb">DB 트랜잭션 · 동시성 제어</text>
+              <text x="268" y="46" font-size="8.1" text-anchor="middle" fill="#374151">작성자 행 잠금(FOR UPDATE) · 병렬 조회(1 RTT)</text>
+              <line x1="374" y1="36" x2="398" y2="36" stroke="#374151" stroke-width="1.2" marker-end="url(#arrC2)"/>
+
+              <rect x="402" y="10" width="124" height="52" rx="6" fill="#f9fafb" stroke="#374151"/>
+              <text x="464" y="31" font-size="9.3" font-weight="700" text-anchor="middle" fill="#111827">즉시 응답 반환</text>
+              <text x="464" y="46" font-size="8.1" text-anchor="middle" fill="#6b7280">번역 완료 대기 제거</text>
+              <line x1="526" y1="36" x2="550" y2="36" stroke="#374151" stroke-width="1.2" marker-end="url(#arrC2)"/>
+
+              <rect x="554" y="10" width="140" height="52" rx="6" fill="#f9fafb" stroke="#374151"/>
+              <text x="624" y="31" font-size="9.3" font-weight="700" text-anchor="middle" fill="#111827">BullMQ 비동기 큐</text>
+              <text x="624" y="46" font-size="8.1" text-anchor="middle" fill="#6b7280">검수 통과 후 제목 사전 번역</text>
+
+              <line x1="6" y1="73" x2="694" y2="73" stroke="#e5e7eb"/>
+
+              <!-- Row 2: Read single-flight + Edit invalidation -->
+              <rect x="6" y="84" width="128" height="50" rx="6" fill="#ffffff" stroke="#9ca3af"/>
+              <text x="70" y="104" font-size="9.3" font-weight="700" text-anchor="middle" fill="#111827">동시 N건 번역 요청</text>
+              <text x="70" y="119" font-size="8.1" text-anchor="middle" fill="#6b7280">인기 글 동시 클릭</text>
+              <line x1="134" y1="109" x2="158" y2="109" stroke="#374151" stroke-width="1.2" marker-end="url(#arrC2)"/>
+
+              <rect x="162" y="84" width="244" height="50" rx="6" fill="#eff6ff" stroke="#2563eb"/>
+              <text x="284" y="104" font-size="9.1" font-weight="800" text-anchor="middle" fill="#2563eb">Redis 캐시(글 7일·채팅 1일) · Single-flight</text>
+              <text x="284" y="119" font-size="8.1" text-anchor="middle" fill="#374151">만료 후 PostgreSQL 90일 복원 · LLM 1회</text>
+              <line x1="406" y1="109" x2="430" y2="109" stroke="#374151" stroke-width="1.2" marker-end="url(#arrC2)"/>
+
+              <rect x="434" y="84" width="260" height="50" rx="6" fill="#f9fafb" stroke="#374151"/>
+              <text x="564" y="104" font-size="9.3" font-weight="700" text-anchor="middle" fill="#111827">게시글 수정 시 3단계 캐시 무효화</text>
+              <text x="564" y="119" font-size="8.1" text-anchor="middle" fill="#6b7280">미리보기 비움 · 원문 해시·언어 키 직접 DEL · 재번역</text>
+            </svg>
+          </div>
+
+          <div class="d-sec">
+            <div class="d-sec-title">문제 정의</div>
+            <ul class="d-list">
+              <li>모바일 환경에서 와이파이와 데이터가 전환되거나 글쓰기 버튼을 빠르게 두 번 누르면 같은 요청이 겹쳐 중복 게시글이 올라가거나 일일 한도를 우회할 수 있었고, 한도·중복 확인 쿼리를 순차 실행하면 DB 왕복(RTT)이 쌓여 응답이 느려졌습니다.</li>
+              <li>인기 글에 여러 사용자가 동시에 번역을 누르면 같은 문장에 LLM 호출이 중복 과금될 위험이 있었고, 게시글 수정 뒤 기존 번역 캐시가 남으면 바뀐 원문과 다른 거짓 번역이 노출될 수 있었습니다.</li>
+              <li>단일 Redis(<code>noeviction</code>)에 로그인 세션·큐와 90일 번역 캐시가 함께 들어 있어, 장기적으로 캐시가 RAM을 채우면 새 로그인과 작업 등록까지 같이 막힐 수 있는 메모리 경합 위험을 확인했습니다.</li>
+            </ul>
+          </div>
+
+          <div class="d-sec">
+            <div class="d-sec-title">해결 과정과 판단</div>
+            <ul class="d-list">
+              <li>글 작성 트랜잭션 안에서 작성자 행에 <strong>행 잠금(<code>FOR UPDATE</code>)</strong>을 걸어 같은 사용자의 동시 등록만 직렬화하고, 한도·중복 확인 3개 쿼리를 <strong>병렬 실행(<code>Promise.all</code>)</strong>해 잠금 구간 왕복을 줄였습니다. 앞뒤 공백 차이로 중복 검사가 뚫리던 틈도 정규화로 같이 막았습니다.</li>
+              <li>검수를 통과한 글의 제목 사전 번역은 <strong>BullMQ 백그라운드 큐</strong>로 분리해 글 등록 응답을 바로 돌려주되, 처리 도중 원문이 바뀌거나 숨김 처리되면 조건부 업데이트로 저장을 취소합니다.</li>
+              <li>본문·채팅 번역 앞에는 <strong>Redis <code>SET NX</code> Single-flight 락</strong>을 둬 동시 요청이 몰려도 1건만 LLM을 부르게 했고, 서버 전체 Redis 키의 TTL을 전수 조사한 뒤 <strong>PostgreSQL 90일 보존은 유지하면서 Redis 캐시만 게시글 7일 · 채팅 1일로 분리 축소</strong>했습니다. 만료 뒤에는 DB에서 복원하므로 재과금 없이 RAM 점유만 줄였습니다.</li>
+              <li>게시글을 수정하면 트랜잭션 안에서 미리보기 번역을 비우고, 전체 키 스캔 대신 <strong>지원 언어 7개 캐시 키만 직접 <code>DEL</code></strong> 한 뒤 재번역을 예약해 옛 번역이 남지 않게 정리했습니다.</li>
+            </ul>
+            <div class="ai-note"><strong>AI 분업 · 직접 판단</strong> — 단일 Redis 메모리 한계 질문에서 출발해 서버 전체 캐시 키를 조사하게 한 뒤, 게시글 7일·채팅 1일 분리와 DB 90일 보존 유지(무효화 리비전 91일 유지)를 직접 결정했습니다. 코드 수정과 만료 후 DB 복원 테스트는 Claude Code와 함께 작성하고 전체 게이트로 검증했습니다.</div>
+          </div>
+
+          <div class="cond-box">
+            <strong>검증</strong> · 게시글 7일 · 채팅 1일 TTL 및 Redis 만료 후 DB 복원(LLM 재호출 0회) Jest 회귀 테스트 통과 · 로컬 PostgreSQL·Redis 연타·수정 무효화 재현 확인
+          </div>
+        </article>
+
+        <!-- CASE 03 (LLM TRANSLATION QUALITY + BUDGET) -->
+        <article id="case-3" class="case-article">
+          <div class="case-kicker">03 · 번역 오역 · 금액 무결성 · 예산 통제</div>
+          <h4 class="case-h4">7개 언어 번역의 오역·금액 오류 차단 및 Redis Lua 예산 관리</h4>
+
+          <div class="diagram-box">
+            <svg viewBox="0 0 700 116" width="100%" xmlns="http://www.w3.org/2000/svg">
+              <defs><marker id="arrL" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#374151"/></marker></defs>
+              <rect x="6" y="14" width="122" height="58" rx="6" fill="#ffffff" stroke="#9ca3af"/>
+              <text x="67" y="36" font-size="9.5" font-weight="700" text-anchor="middle" fill="#111827">1. 사전 · 스킵</text>
+              <text x="67" y="51" font-size="8.2" text-anchor="middle" fill="#6b7280">동일언어 · 추임새 사전</text>
+              <text x="67" y="63" font-size="8.2" text-anchor="middle" fill="#6b7280">LLM 호출 비용 0원</text>
+              <line x1="128" y1="43" x2="150" y2="43" stroke="#374151" stroke-width="1.2" marker-end="url(#arrL)"/>
+
+              <rect x="154" y="14" width="142" height="58" rx="6" fill="#f9fafb" stroke="#374151"/>
+              <text x="225" y="36" font-size="9.5" font-weight="700" text-anchor="middle" fill="#111827">2. 난이도별 모델 분기</text>
+              <text x="225" y="51" font-size="8.2" text-anchor="middle" fill="#6b7280">기본 Flash-Lite</text>
+              <text x="225" y="63" font-size="8.2" text-anchor="middle" fill="#6b7280">슬랭·저자원 언어 승격</text>
+              <line x1="296" y1="43" x2="318" y2="43" stroke="#374151" stroke-width="1.2" marker-end="url(#arrL)"/>
+
+              <rect x="322" y="14" width="152" height="58" rx="6" fill="#eff6ff" stroke="#2563eb"/>
+              <text x="398" y="36" font-size="9.5" font-weight="800" text-anchor="middle" fill="#2563eb">3. Lua 예산 예약</text>
+              <text x="398" y="51" font-size="8.2" text-anchor="middle" fill="#374151">일일·분당 한도 원자 차감</text>
+              <text x="398" y="63" font-size="8.2" text-anchor="middle" fill="#374151">검수 30% 예약 · 긴급 중단</text>
+              <line x1="474" y1="43" x2="496" y2="43" stroke="#374151" stroke-width="1.2" marker-end="url(#arrL)"/>
+
+              <rect x="500" y="14" width="192" height="58" rx="6" fill="#eff6ff" stroke="#2563eb"/>
+              <text x="596" y="36" font-size="9.5" font-weight="800" text-anchor="middle" fill="#2563eb">4. 출력 무결성 가드</text>
+              <text x="596" y="51" font-size="8.2" text-anchor="middle" fill="#374151">3단계 언어 이탈 검출</text>
+              <text x="596" y="63" font-size="8.2" text-anchor="middle" fill="#374151">BigInt 금액(VND)·고유명사</text>
+
+              <path d="M 596 72 L 596 98 L 225 98 L 225 76" fill="none" stroke="#6b7280" stroke-width="1.1" stroke-dasharray="3 2" marker-end="url(#arrL)"/>
+              <text x="410" y="93" font-size="8.2" text-anchor="middle" fill="#6b7280">오류 검출 시 바로 버리지 않고 1회 재시도 (오역 노출 방지)</text>
+            </svg>
+          </div>
+
+          <div class="d-sec">
+            <div class="d-sec-title">문제 정의</div>
+            <ul class="d-list">
+              <li>짧은 한국어 구어체(<code>"장학금 됐다며? ㅊㅋㅊㅋ"</code>)를 우즈베크어로 5번 번역해 보니, 경량 모델(Flash-Lite)이 1번은 아예 <strong>영어 문장</strong>을 내놓고 1번은 없는 단어를 지어냈습니다. 에러가 안 나고 그럴듯한 오역이 그대로 화면에 나가는 게 제일 위험했습니다.</li>
+              <li>베트남어 금액(<code>triệu / nghìn / tỷ đồng</code>)이나 날짜(<code>9/3</code>), 연락처가 번역 중에 뒤바뀔 수 있었고, 번역 요청이 몰리면 비용이 뛰거나 콘텐츠 검수까지 밀릴 위험이 있었습니다.</li>
+            </ul>
+          </div>
+
+          <div class="d-sec">
+            <div class="d-sec-title">해결 과정과 판단</div>
+            <ul class="d-list">
+              <li>실제 프롬프트로 약 90회 번역을 대조해 자주 틀리는 표현(전세→월세, 베트남 <code>9/3</code> 날짜 뒤집힘, 카톡 ID→전화번호 등)을 찾아 용어집과 예문에 반영했습니다.</li>
+              <li>정상 영어 문장을 잘못 막는 오탐은 피하면서도 엉뚱한 언어로 새는 오역은 놓치지 않도록 3단계 출력 언어 가드를 뒀고, 우즈베크어 영어 이탈 재현 <strong>20건을 전량 검출(정상 영어 오탐 0건)</strong>했습니다.</li>
+              <li>채팅 추임새(<code>ㅋㅋㅋ</code>, <code>ㅊㅋ</code>, <code>ㄱㅅ</code> 등)는 LLM 대신 7개 언어 로컬 사전으로 비용 0원에 처리했고, 베트남어 금액은 <code>BigInt</code> 정수 환산으로 원문과 숫자가 달라지지 않았는지 다시 검산했습니다.</li>
+              <li>평소엔 경량 모델(Flash-Lite 계열)로 비용을 낮추되, 줄임말·초성·장문이거나 저자원 언어(우즈베크·몽골·미얀마) 게시글일 때만 상위 모델로 올렸습니다. Redis Lua로 일일·분당 예산 상한과 <strong>검수용 30% 예약 풀</strong>을 묶어 번역이 몰려도 악성 글 검수가 멈추지 않게 했습니다.</li>
+            </ul>
+            <div class="ai-note"><strong>AI 분업 · 직접 판단</strong> — 7개 언어별 오역 사례 약 90회를 직접 대조해 언어 이탈·금액 변조 기준을 정의하고, 가드 로직·Lua 예산 스크립트·회귀 테스트 구현은 Claude Code로 빠르게 작성한 뒤 재현 케이스 20건으로 검증했습니다.</div>
+          </div>
+
+          <div class="cond-box">
+            <strong>검증</strong> · 언어 이탈 20/20 검출 · 정상 영어 오탐 0건 · 금액 검산 · 예산 한도/예약 풀 Jest 단위·회귀 스펙 통과
+          </div>
+        </article>
+
+        <!-- CASE 04 (AUTH/SECURITY LUA + RLS + 62-SCREEN APP BOUNDARY) -->
+        <article id="case-4" class="case-article">
+          <div class="case-kicker">04 · 인증·보안 &amp; 앱 자동 검사</div>
+          <h4 class="case-h4">Redis KEYS 블로킹 제거, Refresh Lua 정리 및 62개 화면 자동 검사</h4>
+
+          <div class="diagram-box">
+            <svg viewBox="0 0 700 124" width="100%" xmlns="http://www.w3.org/2000/svg">
+              <defs><marker id="arrA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#374151"/></marker></defs>
+              <rect x="6" y="10" width="154" height="50" rx="6" fill="#ffffff" stroke="#9ca3af"/>
+              <text x="83" y="30" font-size="9.4" font-weight="700" text-anchor="middle" fill="#111827">RN App (62화면 · 7언어)</text>
+              <text x="83" y="45" font-size="8.1" text-anchor="middle" fill="#6b7280">SecureStore · App Integrity</text>
+              <line x1="160" y1="35" x2="188" y2="35" stroke="#374151" stroke-width="1.2" marker-end="url(#arrA)"/>
+
+              <rect x="192" y="10" width="230" height="50" rx="6" fill="#eff6ff" stroke="#2563eb"/>
+              <text x="307" y="30" font-size="9.4" font-weight="800" text-anchor="middle" fill="#2563eb">Refresh Token Family (Redis Lua)</text>
+              <text x="307" y="45" font-size="8.1" text-anchor="middle" fill="#374151">사용자별 토큰 Set · 쓰기 전 검증 · 5분 유예</text>
+              <line x1="422" y1="35" x2="450" y2="35" stroke="#374151" stroke-width="1.2" marker-end="url(#arrA)"/>
+
+              <rect x="454" y="10" width="238" height="50" rx="6" fill="#f9fafb" stroke="#374151"/>
+              <text x="573" y="30" font-size="9.4" font-weight="700" text-anchor="middle" fill="#111827">DB · 학교 인증 전환</text>
+              <text x="573" y="45" font-size="8.1" text-anchor="middle" fill="#6b7280">PostgreSQL RLS · 재학증명서 심사</text>
+
+              <rect x="6" y="74" width="686" height="40" rx="6" fill="#f9fafb" stroke="#e5e7eb"/>
+              <text x="20" y="91" font-size="8.8" font-weight="700" fill="#111827">빌드 전 앱-서버 경계 자동 게이트 (665개 앱 테스트)</text>
+              <text x="20" y="105" font-size="8.2" fill="#4b5563">7개 언어 키 누락 차단 · 콜드스타트 소켓 경합 · 푸시 딥링크 복구 · 계정 경합 · 외부 링크 안전 · 릴리스 게이트</text>
+            </svg>
+          </div>
+
+          <div class="d-sec">
+            <div class="d-sec-title">문제 정의</div>
+            <ul class="d-list">
+              <li>로그인이나 비밀번호 변경 때마다 전체 키 검색(<code>KEYS</code>)을 부르고 있어, 키가 늘어나면 Redis 전체가 잠시 멈추는 구조였습니다.</li>
+              <li>Redis Lua는 중간에 에러가 나도 자동 롤백이 안 돼서, 깨진 JSON이나 이상한 만료 시각이 들어오면 세션 상태가 반쪽만 바뀔 수 있었습니다.</li>
+              <li>앱(62개 화면 · 7개 언어)에서는 앱을 새로 켤 때 소켓 인증이 꼬이거나, 푸시 알림 딥링크 복구가 실패하고, 특정 언어 번역 키가 빠지는 문제가 반복됐습니다.</li>
+            </ul>
+          </div>
+
+          <div class="d-sec">
+            <div class="d-sec-title">해결 과정과 판단</div>
+            <ul class="d-list">
+              <li>사용자별 활성 토큰 목록을 별도 Redis Set 인덱스로 관리해 전체 키 검색(<code>KEYS</code>) 블로킹을 없앴습니다.</li>
+              <li>Refresh Token 회전 Lua에서는 첫 쓰기 전에 키 타입·JSON·만료 시각을 먼저 검증해 반쪽 쓰기를 막고, 모바일 네트워크 재전송을 고려해 5분 재전송 유예와 비밀번호 변경 시 전 기기 푸시 토큰 회수를 묶었습니다.</li>
+              <li>앱 코드에서 조건이 빠져도 다른 사용자 데이터가 섞이지 않도록 PostgreSQL 행 수준 보안(RLS)을 이중 방어선으로 적용했습니다.</li>
+              <li>앱 쪽은 7개 언어 키 누락, 콜드스타트 소켓·푸시 딥링크 복구 등 <strong>665개 자동 테스트</strong>를 빌드 전에 돌려 수동 확인에 기대지 않게 했습니다.</li>
+            </ul>
+            <div class="ai-note"><strong>AI 분업 · 직접 판단</strong> — 인증 정책 자체는 국제교류과 현장 확인 뒤 AI 제안을 뒤집어 재학증명서 방식으로 전환했습니다. Lua 검증·RLS·665개 회귀 테스트는 Claude Code로 확장하고, 보안 점검에서 AI가 놓친 가드 비활성 상태를 직접 잡아낸 뒤 실행 검증 기준을 고정했습니다.</div>
+          </div>
+
+          <div class="cond-box">
+            <strong>검증</strong> · 백엔드 인증·보안 Jest 스펙(세션 회수·5분 유예·Lua 오류 복구) + Android/iOS 앱 <strong>665개 테스트</strong> 및 다국어·릴리스 자동 검사 통과
+          </div>
+        </article>
+
+        <!-- CASE 05 (LOAD TEST & BACKUP RESTORE) -->
+        <article id="case-5" class="case-article">
+          <div class="case-kicker">05 · 부하 실측 &amp; 백업 복구</div>
+          <h4 class="case-h4">출시 전 10만 건 로컬 실측으로 병목 확인 및 백업 복구 리허설</h4>
+
+          <div class="diagram-box">
+            <svg viewBox="0 0 680 158" width="100%" xmlns="http://www.w3.org/2000/svg">
+              <defs><marker id="arr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#374151"/></marker></defs>
+              <rect x="10" y="6" width="132" height="38" rx="6" fill="#ffffff" stroke="#9ca3af"/>
+              <text x="76" y="23" font-size="9.8" font-weight="700" text-anchor="middle" fill="#111827">1. 업무 트랜잭션</text>
+              <text x="76" y="36" font-size="8.6" text-anchor="middle" fill="#6b7280">채팅·게시글 저장</text>
+              <line x1="142" y1="25" x2="182" y2="25" stroke="#374151" stroke-width="1.2" marker-end="url(#arr2)"/>
+              <rect x="186" y="6" width="154" height="38" rx="6" fill="#eff6ff" stroke="#2563eb"/>
+              <text x="263" y="23" font-size="9.8" font-weight="700" text-anchor="middle" fill="#111827">2. 트랜잭션 Outbox</text>
+              <text x="263" y="36" font-size="8.6" text-anchor="middle" fill="#2563eb">Commit Wake + 5s Cron</text>
+              <line x1="340" y1="25" x2="380" y2="25" stroke="#374151" stroke-width="1.2" marker-end="url(#arr2)"/>
+              <rect x="384" y="6" width="132" height="38" rx="6" fill="#f9fafb" stroke="#374151"/>
+              <text x="450" y="23" font-size="9.8" font-weight="700" text-anchor="middle" fill="#111827">3. BullMQ / WS</text>
+              <text x="450" y="36" font-size="8.6" text-anchor="middle" fill="#6b7280">임대 토큰 중복방지</text>
+              <line x1="516" y1="25" x2="552" y2="25" stroke="#374151" stroke-width="1.2" marker-end="url(#arr2)"/>
+              <rect x="556" y="6" width="114" height="38" rx="6" fill="#ffffff" stroke="#9ca3af"/>
+              <text x="613" y="23" font-size="9.8" font-weight="700" text-anchor="middle" fill="#111827">Snapshot 복원</text>
+              <text x="613" y="36" font-size="8.6" text-anchor="middle" fill="#6b7280">6개 스키마 검증</text>
+              <line x1="10" y1="57" x2="670" y2="57" stroke="#e5e7eb"/>
+              <text x="12" y="77" font-size="10.2" font-weight="700" fill="#111827">A. 게시글 10만 건 · 동시성 24 피드 COUNT (p95)</text>
+              <text x="12" y="100" font-size="9.3" fill="#6b7280">기준 스키마</text>
+              <rect x="106" y="90" width="142" height="13" rx="3" fill="#e5e7eb"/>
+              <text x="256" y="100" font-size="9.8" font-weight="700" fill="#374151">592.7 ms</text>
+              <text x="12" y="123" font-size="9.3" font-weight="700" fill="#2563eb">커버링 인덱스</text>
+              <rect x="106" y="113" width="40" height="13" rx="3" fill="#2563eb"/>
+              <text x="154" y="123" font-size="9.8" font-weight="700" fill="#2563eb">162.6 ms (-72.6%)</text>
+              <text x="12" y="146" font-size="9.3" fill="#6b7280">인덱스 제거</text>
+              <rect x="106" y="136" width="178" height="13" rx="3" fill="#f3f4f6" stroke="#d1d5db"/>
+              <text x="292" y="146" font-size="9.3" fill="#6b7280">843.9 ms</text>
+              <text x="368" y="77" font-size="10.2" font-weight="700" fill="#111827">B. BullMQ 250ms 작업 · 24/s 대기 p95</text>
+              <text x="368" y="104" font-size="9.3" fill="#6b7280">concurrency 4</text>
+              <rect x="456" y="94" width="136" height="14" rx="3" fill="#e5e7eb"/>
+              <text x="600" y="105" font-size="9.8" font-weight="700" fill="#374151">5,622 ms</text>
+              <text x="456" y="119" font-size="8.6" fill="#6b7280">백로그 69건 누적</text>
+              <text x="368" y="142" font-size="9.3" font-weight="700" fill="#2563eb">concurrency 8</text>
+              <rect x="456" y="132" width="10" height="14" rx="3" fill="#2563eb"/>
+              <text x="474" y="143" font-size="9.8" font-weight="700" fill="#2563eb">6 ms (백로그 1건 · -99.9%)</text>
+            </svg>
+          </div>
+
+          <div class="d-sec">
+            <div class="d-sec-title">문제 정의</div>
+            <ul class="d-list">
+              <li>DB 저장 직후 알림·번역 이벤트를 바로 발행하면 커밋 전 타이밍 문제나 프로세스 종료 시 이벤트가 유실될 수 있었습니다.</li>
+              <li>공개 배포 전 실운영 트래픽이 없는 상태에서 Kafka나 DB 샤딩을 미리 붙여야 하는지, 실제 첫 병목이 어디서 생기는지 감으로만 판단하기 어려웠습니다.</li>
+              <li>백업 스냅샷 역시 한 번도 직접 복원해 보지 않아 장애 당일 복구 스크립트가 실제로 도는지 확인되지 않은 상태였습니다.</li>
+            </ul>
+          </div>
+
+          <div class="d-sec">
+            <div class="d-sec-title">해결 과정과 판단</div>
+            <ul class="d-list">
+              <li>초기 단계에 Kafka를 넣는 건 관리 부담만 커진다고 보고, 같은 트랜잭션에 이벤트를 기록한 뒤 커밋 직후 워커를 깨우고 5초 폴백으로 유실을 막는 <strong>트랜잭션 Outbox 패턴</strong>으로 구현했습니다.</li>
+              <li>로컬 격리 PostgreSQL·Redis에 게시글 10만 건을 채우고 <strong>19개 용량 시나리오</strong>를 돌려 피드 조회와 BullMQ 동시성 병목을 계측했습니다.</li>
+              <li>실제 DB·Redis 백업 스냅샷을 로컬 빈 컨테이너에 직접 복원해 보면서, 구형 검증 스크립트가 <code>public</code> 스키마만 보던 오류를 찾아내 <strong>6개 스키마 전체 검증</strong>으로 고쳤습니다.</li>
+            </ul>
+            <div class="ai-note"><strong>AI 분업 · 직접 판단</strong> — 10만 건 시드 생성과 19개 부하 시나리오 스크립트는 Claude Code로 빠르게 작성했고, 결과를 보고 Kafka를 넣지 않기로 한 판단과 커버링 인덱스 보류 결정, 빈 컨테이너 복구 리허설에서 빠진 5개 스키마 확인은 직접 판단했습니다.</div>
+          </div>
+
+          <div class="cond-box">
+            <strong>측정 결과</strong> · 게시글 10만 건 피드 COUNT p95 <strong>592.7ms → 커버링 인덱스 실험 시 162.6ms(-72.6%)</strong>(운영 RLS 쓰기 비용 측정 전까지 후보 보류) · BullMQ 대기 p95 concurrency 4→8 조정으로 <strong>5,622ms → 6ms</strong> · 6개 스키마 로컬 스냅샷 복원 통과
+          </div>
+        </article>
+      </section>
+
+      <!-- TRADEOFF / WHAT I CHOSE NOT TO BUILD OR REMOVED -->
+      <section id="fellomo-tradeoffs" class="sub-block" style="scroll-margin-top:68px;">
+        <div class="sub-block-head">
+          <h3>일부러 안 쓰거나 버린 판단</h3>
+          <span>구현보다 제약과 비용을 보고 결정한 4가지</span>
+        </div>
+        <table class="plain-table">
+          <thead>
+            <tr>
+              <th style="width:176px;">검토·구현했던 선택지</th>
+              <th style="width:118px;">최종 결정</th>
+              <th>이유와 대체 방식</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>신분증 OCR · 휴대폰 본인인증</b></td>
+              <td>구현 후 폐기</td>
+              <td>국제교류과 직접 면담으로 현장 제약(입국 2달 지연·휴대폰 미개통·법령 불가)을 확인해 삭제하고, <b>이메일 + 재학증명서 인증</b>으로 전환했습니다.</td>
+            </tr>
+            <tr>
+              <td><b>Kafka · DB 샤딩</b></td>
+              <td>도입 보류</td>
+              <td>로컬 10만 건 19개 시나리오 실측에서 브로커 병목이 없어 초기 운영 부담을 덜고 <b>PostgreSQL 트랜잭션 Outbox</b>로 유지했습니다.</td>
+            </tr>
+            <tr>
+              <td><b>피드 커버링 인덱스</b></td>
+              <td>후보로 보류</td>
+              <td>10만 건 COUNT를 72.6% 줄이는 건 확인했지만, 운영 PostgreSQL RLS 쓰기 비용을 재기 전에 미리 넣지 않고 문서 후보로만 남겼습니다.</td>
+            </tr>
+            <tr>
+              <td><b>자체 번역 모델(NMT) 호스팅</b></td>
+              <td>도입 보류</td>
+              <td>초기 트래픽에서 GPU 서버 상시 비용이 더 커서, <b>난이도·언어별 모델 동적 분기 + 비용 0원 로컬 추임새 사전</b>으로 비용을 낮췄습니다.</td>
+            </tr>
+          </tbody>
+        </table>
       </section>
 
       <!-- SYSTEM ARCHITECTURE TREE/LAYER DIAGRAM -->
@@ -1834,7 +2284,7 @@
 
             <rect x="260" y="216" width="232" height="62" rx="6" fill="#ffffff" stroke="#9ca3af"/>
             <text x="376" y="235" font-size="9.6" font-weight="800" text-anchor="middle" fill="#111827">Redis · BullMQ</text>
-            <text x="376" y="250" font-size="8.2" text-anchor="middle" fill="#4b5563">Pub/Sub 분리 · 90일 번역 캐시 · Single-flight</text>
+            <text x="376" y="250" font-size="8.2" text-anchor="middle" fill="#4b5563">Pub/Sub 분리 · 번역 캐시(7일/1일) · 락</text>
             <text x="376" y="264" font-size="8.2" text-anchor="middle" fill="#6b7280">토큰 인덱스 · Lua 예산/Rate Limit · 비동기 워커</text>
 
             <rect x="504" y="216" width="224" height="62" rx="6" fill="#ffffff" stroke="#9ca3af"/>
@@ -1904,362 +2354,6 @@
             <text x="512" y="182" font-size="8.1" fill="#6b7280">PostgreSQL 행 수준 보안(RLS)</text>
           </svg>
         </div>
-      </section>
-
-      <!-- TRADEOFF / WHAT I CHOSE NOT TO BUILD OR REMOVED -->
-      <section id="fellomo-tradeoffs" class="sub-block" style="scroll-margin-top:68px;">
-        <div class="sub-block-head">
-          <h3>일부러 안 쓰거나 버린 판단</h3>
-          <span>구현보다 제약과 비용을 보고 결정한 4가지</span>
-        </div>
-        <table class="plain-table">
-          <thead>
-            <tr>
-              <th style="width:176px;">검토·구현했던 선택지</th>
-              <th style="width:118px;">최종 결정</th>
-              <th>이유와 대체 방식</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><b>신분증 OCR · 휴대폰 본인인증</b></td>
-              <td>구현 후 폐기</td>
-              <td>국제교류과 직접 면담으로 현장 제약(입국 2달 지연·휴대폰 미개통·법령 불가)을 확인해 삭제하고, <b>이메일 + 재학증명서 인증</b>으로 전환했습니다.</td>
-            </tr>
-            <tr>
-              <td><b>Kafka · DB 샤딩</b></td>
-              <td>도입 보류</td>
-              <td>로컬 10만 건 19개 시나리오 실측에서 브로커 병목이 없어 초기 운영 부담을 덜고 <b>PostgreSQL 트랜잭션 Outbox</b>로 유지했습니다.</td>
-            </tr>
-            <tr>
-              <td><b>피드 커버링 인덱스</b></td>
-              <td>후보로 보류</td>
-              <td>10만 건 COUNT를 72.6% 줄이는 건 확인했지만, 운영 PostgreSQL RLS 쓰기 비용을 재기 전에 미리 넣지 않고 문서 후보로만 남겼습니다.</td>
-            </tr>
-            <tr>
-              <td><b>자체 번역 모델(NMT) 호스팅</b></td>
-              <td>도입 보류</td>
-              <td>초기 트래픽에서 GPU 서버 상시 비용이 더 커서, <b>난이도·언어별 모델 동적 분기 + 비용 0원 로컬 추임새 사전</b>으로 비용을 낮췄습니다.</td>
-            </tr>
-          </tbody>
-        </table>
-      </section>
-
-      <!-- 4 DEEP ENGINEERING CASES -->
-      <section class="sub-block">
-        <div class="sub-block-head">
-          <h3>구현하며 해결한 일</h3>
-          <span>실시간 · 동시성/캐시 · 번역/예산 · 인증/앱 · 부하/복구</span>
-        </div>
-
-        <!-- CASE 01 -->
-        <article id="case-1" class="case-article">
-          <div class="case-kicker">01 · 실시간 채팅 서버</div>
-          <h4 class="case-h4">채팅 서버 2대 구성 시 메시지 누락과 Redis 재연결 충돌 해결</h4>
-
-          <div class="diagram-box">
-            <svg viewBox="0 0 680 156" width="100%" xmlns="http://www.w3.org/2000/svg">
-              <defs><marker id="arr1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#374151"/></marker></defs>
-              <rect x="14" y="20" width="78" height="38" rx="6" fill="#ffffff" stroke="#9ca3af" stroke-width="1.2"/>
-              <text x="53" y="43" font-size="10.5" font-weight="700" text-anchor="middle" fill="#111827">Client A</text>
-              <rect x="14" y="98" width="78" height="38" rx="6" fill="#ffffff" stroke="#9ca3af" stroke-width="1.2"/>
-              <text x="53" y="121" font-size="10.5" font-weight="700" text-anchor="middle" fill="#111827">Client B</text>
-              <rect x="146" y="14" width="176" height="50" rx="6" fill="#f9fafb" stroke="#374151" stroke-width="1.2"/>
-              <text x="234" y="36" font-size="10.8" font-weight="700" text-anchor="middle" fill="#111827">NestJS Instance 1</text>
-              <text x="234" y="51" font-size="9.2" text-anchor="middle" fill="#6b7280">공통 키 검증 · Lua Limit</text>
-              <rect x="146" y="92" width="176" height="50" rx="6" fill="#f9fafb" stroke="#374151" stroke-width="1.2"/>
-              <text x="234" y="114" font-size="10.8" font-weight="700" text-anchor="middle" fill="#111827">NestJS Instance 2</text>
-              <text x="234" y="129" font-size="9.2" text-anchor="middle" fill="#6b7280">공통 키 검증 · Lua Limit</text>
-              <rect x="418" y="12" width="248" height="132" rx="6" fill="#ffffff" stroke="#374151" stroke-width="1.2"/>
-              <text x="542" y="33" font-size="11" font-weight="800" text-anchor="middle" fill="#111827">Redis Pub/Sub</text>
-              <rect x="434" y="44" width="216" height="25" rx="4" fill="#f9fafb" stroke="#e5e7eb"/>
-              <text x="542" y="60" font-size="9.4" text-anchor="middle" fill="#374151">발행 전용 연결 (일반 명령)</text>
-              <rect x="434" y="75" width="216" height="26" rx="4" fill="#eff6ff" stroke="#2563eb"/>
-              <text x="542" y="92" font-size="9.2" font-weight="700" text-anchor="middle" fill="#2563eb">구독 전용 연결 (재연결 상태 확인 생략)</text>
-              <rect x="434" y="107" width="216" height="25" rx="4" fill="#f9fafb" stroke="#e5e7eb"/>
-              <text x="542" y="123" font-size="9.1" text-anchor="middle" fill="#6b7280">단일 세션 종료 채널 · Presence</text>
-              <line x1="92" y1="39" x2="142" y2="39" stroke="#374151" stroke-width="1.2" marker-end="url(#arr1)"/>
-              <line x1="322" y1="39" x2="414" y2="56" stroke="#374151" stroke-width="1.2" marker-end="url(#arr1)"/>
-              <text x="368" y="40" font-size="9" fill="#6b7280" text-anchor="middle">Pub</text>
-              <line x1="418" y1="88" x2="326" y2="116" stroke="#2563eb" stroke-width="1.3" marker-end="url(#arr1)"/>
-              <text x="372" y="118" font-size="9" font-weight="700" fill="#2563eb" text-anchor="middle">Sub 전파</text>
-              <line x1="146" y1="117" x2="96" y2="117" stroke="#374151" stroke-width="1.2" marker-end="url(#arr1)"/>
-            </svg>
-          </div>
-
-          <div class="d-sec">
-            <div class="d-sec-title">문제</div>
-            <ul class="d-list">
-              <li>로컬 서버 1대에서는 잘 되던 Socket.IO 채팅을 다중 인스턴스(PM2 클러스터 등)로 가정해 돌려 보니, 다른 인스턴스에 연결된 사용자에게 채팅·제재 이벤트가 조용히 빠졌습니다.</li>
-              <li>Socket.IO Redis 어댑터를 붙인 뒤 재연결을 테스트하자, Redis 클라이언트의 기본 상태 확인 명령이 자동 재구독된 연결과 충돌하며 구독 모드 에러가 났습니다.</li>
-              <li>WebSocket 핸드셰이크 검증에만 활성 서명 키(<code>kid</code>) 폴백이 빠져 있어, HTTP API는 통과하는 키 회전 토큰이 채팅에서만 거절되는 불일치도 있었습니다.</li>
-            </ul>
-          </div>
-
-          <div class="d-sec">
-            <div class="d-sec-title">해결 과정과 판단</div>
-            <ul class="d-list">
-              <li>채팅은 실패해도 화면에 에러가 안 뜨고 조용히 빠지기 쉬워, 배포 전 로컬에 2대를 직접 띄워 재현부터 했습니다.</li>
-              <li>NestJS 소켓 어댑터를 확장해 <strong>발행과 구독 연결을 분리</strong>하고, 듣기 전용인 구독 연결만 <strong>재연결 상태 확인을 꺼서</strong> 충돌을 없앴습니다.</li>
-              <li>HTTP와 WebSocket이 같은 순서로 키를 확인하도록 <strong>단일 키 검증 함수</strong>로 합쳤고, 다른 기기 로그인 시 기존 소켓을 끊는 Redis Pub/Sub과 Lua Rate Limit, 모바일 네트워크 전환용 하트비트 설정을 맞췄습니다.</li>
-            </ul>
-          </div>
-
-          <div class="cond-box">
-            <strong>검증</strong> · 로컬 2인스턴스 재연결·채팅 전달 재현, 백엔드 Jest <strong>534개 스펙</strong> · 앱 <strong>665개 테스트</strong>, 읽음 확인 <strong>30,000건</strong> 로컬 전달 확인
-          </div>
-        </article>
-
-        <!-- CASE 02 (POST CONCURRENCY + ASYNC PREVIEW + SINGLE-FLIGHT + CACHE INVALIDATION) -->
-        <article id="case-2" class="case-article">
-          <div class="case-kicker">02 · 글쓰기 동시성 · 비동기 번역 캐시</div>
-          <h4 class="case-h4">모바일 중복 글쓰기 동시성 차단 및 비동기 사전 번역·캐시 무효화</h4>
-
-          <div class="diagram-box">
-            <svg viewBox="0 0 700 144" width="100%" xmlns="http://www.w3.org/2000/svg">
-              <defs><marker id="arrC2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#374151"/></marker></defs>
-
-              <!-- Row 1: Write path -->
-              <rect x="6" y="10" width="128" height="52" rx="6" fill="#ffffff" stroke="#9ca3af"/>
-              <text x="70" y="31" font-size="9.3" font-weight="700" text-anchor="middle" fill="#111827">모바일 작성 요청</text>
-              <text x="70" y="46" font-size="8.1" text-anchor="middle" fill="#6b7280">연타 · 네트워크 재전송</text>
-              <line x1="134" y1="36" x2="158" y2="36" stroke="#374151" stroke-width="1.2" marker-end="url(#arrC2)"/>
-
-              <rect x="162" y="10" width="212" height="52" rx="6" fill="#eff6ff" stroke="#2563eb"/>
-              <text x="268" y="31" font-size="9.3" font-weight="800" text-anchor="middle" fill="#2563eb">DB 트랜잭션 · 동시성 제어</text>
-              <text x="268" y="46" font-size="8.1" text-anchor="middle" fill="#374151">작성자 행 잠금(FOR UPDATE) · 병렬 조회(1 RTT)</text>
-              <line x1="374" y1="36" x2="398" y2="36" stroke="#374151" stroke-width="1.2" marker-end="url(#arrC2)"/>
-
-              <rect x="402" y="10" width="124" height="52" rx="6" fill="#f9fafb" stroke="#374151"/>
-              <text x="464" y="31" font-size="9.3" font-weight="700" text-anchor="middle" fill="#111827">즉시 응답 반환</text>
-              <text x="464" y="46" font-size="8.1" text-anchor="middle" fill="#6b7280">번역 완료 대기 제거</text>
-              <line x1="526" y1="36" x2="550" y2="36" stroke="#374151" stroke-width="1.2" marker-end="url(#arrC2)"/>
-
-              <rect x="554" y="10" width="140" height="52" rx="6" fill="#f9fafb" stroke="#374151"/>
-              <text x="624" y="31" font-size="9.3" font-weight="700" text-anchor="middle" fill="#111827">BullMQ 비동기 큐</text>
-              <text x="624" y="46" font-size="8.1" text-anchor="middle" fill="#6b7280">검수 통과 후 제목 사전 번역</text>
-
-              <line x1="6" y1="73" x2="694" y2="73" stroke="#e5e7eb"/>
-
-              <!-- Row 2: Read single-flight + Edit invalidation -->
-              <rect x="6" y="84" width="128" height="50" rx="6" fill="#ffffff" stroke="#9ca3af"/>
-              <text x="70" y="104" font-size="9.3" font-weight="700" text-anchor="middle" fill="#111827">동시 N건 번역 요청</text>
-              <text x="70" y="119" font-size="8.1" text-anchor="middle" fill="#6b7280">인기 글 동시 클릭</text>
-              <line x1="134" y1="109" x2="158" y2="109" stroke="#374151" stroke-width="1.2" marker-end="url(#arrC2)"/>
-
-              <rect x="162" y="84" width="244" height="50" rx="6" fill="#eff6ff" stroke="#2563eb"/>
-              <text x="284" y="104" font-size="9.3" font-weight="800" text-anchor="middle" fill="#2563eb">Redis 90일 캐시 · Single-flight 락 (SET NX)</text>
-              <text x="284" y="119" font-size="8.1" text-anchor="middle" fill="#374151">100ms 폴링 · 락 후 재확인 · LLM 호출 1회</text>
-              <line x1="406" y1="109" x2="430" y2="109" stroke="#374151" stroke-width="1.2" marker-end="url(#arrC2)"/>
-
-              <rect x="434" y="84" width="260" height="50" rx="6" fill="#f9fafb" stroke="#374151"/>
-              <text x="564" y="104" font-size="9.3" font-weight="700" text-anchor="middle" fill="#111827">게시글 수정 시 3단계 캐시 무효화</text>
-              <text x="564" y="119" font-size="8.1" text-anchor="middle" fill="#6b7280">미리보기 비움 · 원문 해시·언어 키 직접 DEL · 재번역</text>
-            </svg>
-          </div>
-
-          <div class="d-sec">
-            <div class="d-sec-title">문제</div>
-            <ul class="d-list">
-              <li>모바일 환경에서 와이파이와 데이터가 전환되거나 글쓰기 버튼을 빠르게 두 번 누르면 같은 요청이 겹쳐 중복 게시글이 올라가거나 일일 한도를 우회할 수 있었고, 한도·중복 확인 쿼리를 순차 실행하면 DB 왕복(RTT)이 쌓여 응답이 느려졌습니다.</li>
-              <li>게시글 등록 요청 안에서 다국어 번역까지 동기 처리하면 수 초씩 지연돼 사용자가 앱이 멈췄다고 느끼기 쉬웠고, 인기 글에 여러 사용자가 동시에 번역을 누르면 같은 문장에 LLM 호출이 중복 과금될 위험이 있었습니다.</li>
-              <li>게시글 제목이나 본문을 수정했는데 기존 번역 캐시가 그대로 남아 있으면 바뀐 원문과 다른 거짓 번역이 노출되는 문제가 있었습니다.</li>
-            </ul>
-          </div>
-
-          <div class="d-sec">
-            <div class="d-sec-title">해결 과정과 판단</div>
-            <ul class="d-list">
-              <li>글 작성 트랜잭션 안에서 작성자 행에 <strong>행 잠금(<code>FOR UPDATE</code>)</strong>을 걸어 같은 사용자의 동시 등록만 직렬화하고, 한도·중복 확인 3개 쿼리를 <strong>병렬 실행(<code>Promise.all</code>)</strong>해 잠금 구간 왕복을 줄였습니다. 앞뒤 공백 차이로 중복 검사가 뚫리던 틈도 정규화로 같이 막았습니다.</li>
-              <li>검수를 통과한 글의 제목 사전 번역은 <strong>BullMQ 백그라운드 큐</strong>로 분리해 글 등록 응답을 바로 돌려주되, 처리 도중 원문이 바뀌거나 숨김 처리되면 조건부 업데이트로 저장을 취소합니다.</li>
-              <li>본문·채팅 번역에는 90일 Redis 캐시 앞에 <strong>Redis <code>SET NX</code> Single-flight 락</strong>을 둬 동시 요청이 몰려도 1건만 LLM을 부르고 나머지는 100ms 간격으로 캐시를 기다리게 했습니다. 락 획득 직후 캐시를 한 번 더 확인해 타이밍 중복 호출까지 막았습니다.</li>
-              <li>게시글을 수정하면 트랜잭션 안에서 미리보기 번역을 비우고, 전체 키 스캔 대신 <strong>지원 언어 7개 캐시 키만 직접 <code>DEL</code></strong> 한 뒤 재번역을 예약해 옛 번역이 남지 않게 정리했습니다.</li>
-            </ul>
-          </div>
-
-          <div class="cond-box">
-            <strong>검증</strong> · 글쓰기 동시성·번역 캐시 백엔드 Jest 단위·회귀 스펙 통과 및 로컬 PostgreSQL·Redis 연타·수정 무효화 재현 확인
-          </div>
-        </article>
-
-        <!-- CASE 03 (LLM TRANSLATION QUALITY + BUDGET) -->
-        <article id="case-3" class="case-article">
-          <div class="case-kicker">03 · 번역 오역 · 금액 무결성 · 예산 통제</div>
-          <h4 class="case-h4">7개 언어 번역의 오역·금액 오류 차단 및 Redis Lua 예산 관리</h4>
-
-          <div class="diagram-box">
-            <svg viewBox="0 0 700 116" width="100%" xmlns="http://www.w3.org/2000/svg">
-              <defs><marker id="arrL" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#374151"/></marker></defs>
-              <rect x="6" y="14" width="122" height="58" rx="6" fill="#ffffff" stroke="#9ca3af"/>
-              <text x="67" y="36" font-size="9.5" font-weight="700" text-anchor="middle" fill="#111827">1. 사전 · 스킵</text>
-              <text x="67" y="51" font-size="8.2" text-anchor="middle" fill="#6b7280">동일언어 · 추임새 사전</text>
-              <text x="67" y="63" font-size="8.2" text-anchor="middle" fill="#6b7280">LLM 호출 비용 0원</text>
-              <line x1="128" y1="43" x2="150" y2="43" stroke="#374151" stroke-width="1.2" marker-end="url(#arrL)"/>
-
-              <rect x="154" y="14" width="142" height="58" rx="6" fill="#f9fafb" stroke="#374151"/>
-              <text x="225" y="36" font-size="9.5" font-weight="700" text-anchor="middle" fill="#111827">2. 난이도별 모델 분기</text>
-              <text x="225" y="51" font-size="8.2" text-anchor="middle" fill="#6b7280">기본 Flash-Lite</text>
-              <text x="225" y="63" font-size="8.2" text-anchor="middle" fill="#6b7280">슬랭·저자원 언어 승격</text>
-              <line x1="296" y1="43" x2="318" y2="43" stroke="#374151" stroke-width="1.2" marker-end="url(#arrL)"/>
-
-              <rect x="322" y="14" width="152" height="58" rx="6" fill="#eff6ff" stroke="#2563eb"/>
-              <text x="398" y="36" font-size="9.5" font-weight="800" text-anchor="middle" fill="#2563eb">3. Lua 예산 예약</text>
-              <text x="398" y="51" font-size="8.2" text-anchor="middle" fill="#374151">일일·분당 한도 원자 차감</text>
-              <text x="398" y="63" font-size="8.2" text-anchor="middle" fill="#374151">검수 30% 예약 · 긴급 중단</text>
-              <line x1="474" y1="43" x2="496" y2="43" stroke="#374151" stroke-width="1.2" marker-end="url(#arrL)"/>
-
-              <rect x="500" y="14" width="192" height="58" rx="6" fill="#eff6ff" stroke="#2563eb"/>
-              <text x="596" y="36" font-size="9.5" font-weight="800" text-anchor="middle" fill="#2563eb">4. 출력 무결성 가드</text>
-              <text x="596" y="51" font-size="8.2" text-anchor="middle" fill="#374151">3단계 언어 이탈 검출</text>
-              <text x="596" y="63" font-size="8.2" text-anchor="middle" fill="#374151">BigInt 금액(VND)·고유명사</text>
-
-              <path d="M 596 72 L 596 98 L 225 98 L 225 76" fill="none" stroke="#6b7280" stroke-width="1.1" stroke-dasharray="3 2" marker-end="url(#arrL)"/>
-              <text x="410" y="93" font-size="8.2" text-anchor="middle" fill="#6b7280">오류 검출 시 바로 버리지 않고 1회 재시도 (오역 노출 방지)</text>
-            </svg>
-          </div>
-
-          <div class="d-sec">
-            <div class="d-sec-title">문제</div>
-            <ul class="d-list">
-              <li>짧은 한국어 구어체(<code>"장학금 됐다며? ㅊㅋㅊㅋ"</code>)를 우즈베크어로 5번 번역해 보니, 경량 모델(Flash-Lite)이 1번은 아예 <strong>영어 문장</strong>을 내놓고 1번은 없는 단어를 지어냈습니다. 에러가 안 나고 그럴듯한 오역이 그대로 화면에 나가는 게 제일 위험했습니다.</li>
-              <li>베트남어 금액(<code>triệu / nghìn / tỷ đồng</code>)이나 날짜(<code>9/3</code>), 연락처가 번역 중에 뒤바뀔 수 있었고, 번역 요청이 몰리면 비용이 뛰거나 콘텐츠 검수까지 밀릴 위험이 있었습니다.</li>
-            </ul>
-          </div>
-
-          <div class="d-sec">
-            <div class="d-sec-title">해결 과정과 판단</div>
-            <ul class="d-list">
-              <li>실제 프롬프트로 약 90회 번역을 대조해 자주 틀리는 표현(전세→월세, 베트남 <code>9/3</code> 날짜 뒤집힘, 카톡 ID→전화번호 등)을 찾아 용어집과 예문에 반영했습니다.</li>
-              <li>정상 영어 문장을 잘못 막는 오탐은 피하면서도 엉뚱한 언어로 새는 오역은 놓치지 않도록 3단계 출력 언어 가드를 뒀고, 우즈베크어 영어 이탈 재현 <strong>20건을 전량 검출(정상 영어 오탐 0건)</strong>했습니다.</li>
-              <li>채팅 추임새(<code>ㅋㅋㅋ</code>, <code>ㅊㅋ</code>, <code>ㄱㅅ</code> 등)는 LLM 대신 7개 언어 로컬 사전으로 비용 0원에 처리했고, 베트남어 금액은 <code>BigInt</code> 정수 환산으로 원문과 숫자가 달라지지 않았는지 다시 검산했습니다.</li>
-              <li>평소엔 경량 모델(Flash-Lite 계열)로 비용을 낮추되, 줄임말·초성·장문이거나 저자원 언어(우즈베크·몽골·미얀마) 게시글일 때만 상위 모델로 올렸습니다. Redis Lua로 일일·분당 예산 상한과 <strong>검수용 30% 예약 풀</strong>을 묶어 번역이 몰려도 악성 글 검수가 멈추지 않게 했습니다.</li>
-            </ul>
-          </div>
-
-          <div class="cond-box">
-            <strong>검증</strong> · 언어 이탈 20/20 검출 · 정상 영어 오탐 0건 · 금액 검산 · 예산 한도/예약 풀 Jest 단위·회귀 스펙 통과
-          </div>
-        </article>
-
-        <!-- CASE 04 (AUTH/SECURITY LUA + RLS + 62-SCREEN APP BOUNDARY) -->
-        <article id="case-4" class="case-article">
-          <div class="case-kicker">04 · 인증·보안 &amp; 앱 자동 검사</div>
-          <h4 class="case-h4">Redis KEYS 블로킹 제거, Refresh Lua 정리 및 62개 화면 자동 검사</h4>
-
-          <div class="diagram-box">
-            <svg viewBox="0 0 700 124" width="100%" xmlns="http://www.w3.org/2000/svg">
-              <defs><marker id="arrA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#374151"/></marker></defs>
-              <rect x="6" y="10" width="154" height="50" rx="6" fill="#ffffff" stroke="#9ca3af"/>
-              <text x="83" y="30" font-size="9.4" font-weight="700" text-anchor="middle" fill="#111827">RN App (62화면 · 7언어)</text>
-              <text x="83" y="45" font-size="8.1" text-anchor="middle" fill="#6b7280">SecureStore · App Integrity</text>
-              <line x1="160" y1="35" x2="188" y2="35" stroke="#374151" stroke-width="1.2" marker-end="url(#arrA)"/>
-
-              <rect x="192" y="10" width="230" height="50" rx="6" fill="#eff6ff" stroke="#2563eb"/>
-              <text x="307" y="30" font-size="9.4" font-weight="800" text-anchor="middle" fill="#2563eb">Refresh Token Family (Redis Lua)</text>
-              <text x="307" y="45" font-size="8.1" text-anchor="middle" fill="#374151">사용자별 토큰 Set · 쓰기 전 검증 · 5분 유예</text>
-              <line x1="422" y1="35" x2="450" y2="35" stroke="#374151" stroke-width="1.2" marker-end="url(#arrA)"/>
-
-              <rect x="454" y="10" width="238" height="50" rx="6" fill="#f9fafb" stroke="#374151"/>
-              <text x="573" y="30" font-size="9.4" font-weight="700" text-anchor="middle" fill="#111827">DB · 학교 인증 전환</text>
-              <text x="573" y="45" font-size="8.1" text-anchor="middle" fill="#6b7280">PostgreSQL RLS · 재학증명서 심사</text>
-
-              <rect x="6" y="74" width="686" height="40" rx="6" fill="#f9fafb" stroke="#e5e7eb"/>
-              <text x="20" y="91" font-size="8.8" font-weight="700" fill="#111827">빌드 전 앱-서버 경계 자동 게이트 (665개 앱 테스트)</text>
-              <text x="20" y="105" font-size="8.2" fill="#4b5563">7개 언어 키 누락 차단 · 콜드스타트 소켓 경합 · 푸시 딥링크 복구 · 계정 경합 · 외부 링크 안전 · 릴리스 게이트</text>
-            </svg>
-          </div>
-
-          <div class="d-sec">
-            <div class="d-sec-title">문제</div>
-            <ul class="d-list">
-              <li>로그인이나 비밀번호 변경 때마다 전체 키 검색(<code>KEYS</code>)을 부르고 있어, 키가 늘어나면 Redis 전체가 잠시 멈추는 구조였습니다.</li>
-              <li>Redis Lua는 중간에 에러가 나도 자동 롤백이 안 돼서, 깨진 JSON이나 이상한 만료 시각이 들어오면 세션 상태가 반쪽만 바뀔 수 있었습니다.</li>
-              <li>앱(62개 화면 · 7개 언어)에서는 앱을 새로 켤 때 소켓 인증이 꼬이거나, 푸시 알림 딥링크 복구가 실패하고, 특정 언어 번역 키가 빠지는 문제가 반복됐습니다.</li>
-            </ul>
-          </div>
-
-          <div class="d-sec">
-            <div class="d-sec-title">해결 과정과 판단</div>
-            <ul class="d-list">
-              <li>사용자별 활성 토큰 목록을 별도 Redis Set 인덱스로 관리해 전체 키 검색(<code>KEYS</code>) 블로킹을 없앴습니다.</li>
-              <li>Refresh Token 회전 Lua에서는 첫 쓰기 전에 키 타입·JSON·만료 시각을 먼저 검증해 반쪽 쓰기를 막고, 모바일 네트워크 재전송을 고려해 5분 재전송 유예와 비밀번호 변경 시 전 기기 푸시 토큰 회수를 묶었습니다.</li>
-              <li>앱 코드에서 조건이 빠져도 다른 사용자 데이터가 섞이지 않도록 PostgreSQL 행 수준 보안(RLS)을 이중 방어선으로 적용했습니다.</li>
-              <li>앱 쪽은 7개 언어 키 누락, 콜드스타트 소켓·푸시 딥링크 복구 등 <strong>665개 자동 테스트</strong>를 빌드 전에 돌려 수동 확인에 기대지 않게 했습니다.</li>
-            </ul>
-          </div>
-
-          <div class="cond-box">
-            <strong>검증</strong> · 백엔드 인증·보안 Jest 스펙(세션 회수·5분 유예·Lua 오류 복구) + Android/iOS 앱 <strong>665개 테스트</strong> 및 다국어·릴리스 자동 검사 통과
-          </div>
-        </article>
-
-        <!-- CASE 05 (LOAD TEST & BACKUP RESTORE) -->
-        <article id="case-5" class="case-article">
-          <div class="case-kicker">05 · 부하 실측 &amp; 백업 복구</div>
-          <h4 class="case-h4">출시 전 10만 건 로컬 실측으로 병목 확인 및 백업 복구 리허설</h4>
-
-          <div class="diagram-box">
-            <svg viewBox="0 0 680 158" width="100%" xmlns="http://www.w3.org/2000/svg">
-              <defs><marker id="arr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#374151"/></marker></defs>
-              <rect x="10" y="6" width="132" height="38" rx="6" fill="#ffffff" stroke="#9ca3af"/>
-              <text x="76" y="23" font-size="9.8" font-weight="700" text-anchor="middle" fill="#111827">1. 업무 트랜잭션</text>
-              <text x="76" y="36" font-size="8.6" text-anchor="middle" fill="#6b7280">채팅·게시글 저장</text>
-              <line x1="142" y1="25" x2="182" y2="25" stroke="#374151" stroke-width="1.2" marker-end="url(#arr2)"/>
-              <rect x="186" y="6" width="154" height="38" rx="6" fill="#eff6ff" stroke="#2563eb"/>
-              <text x="263" y="23" font-size="9.8" font-weight="700" text-anchor="middle" fill="#111827">2. 트랜잭션 Outbox</text>
-              <text x="263" y="36" font-size="8.6" text-anchor="middle" fill="#2563eb">Commit Wake + 5s Cron</text>
-              <line x1="340" y1="25" x2="380" y2="25" stroke="#374151" stroke-width="1.2" marker-end="url(#arr2)"/>
-              <rect x="384" y="6" width="132" height="38" rx="6" fill="#f9fafb" stroke="#374151"/>
-              <text x="450" y="23" font-size="9.8" font-weight="700" text-anchor="middle" fill="#111827">3. BullMQ / WS</text>
-              <text x="450" y="36" font-size="8.6" text-anchor="middle" fill="#6b7280">임대 토큰 중복방지</text>
-              <line x1="516" y1="25" x2="552" y2="25" stroke="#374151" stroke-width="1.2" marker-end="url(#arr2)"/>
-              <rect x="556" y="6" width="114" height="38" rx="6" fill="#ffffff" stroke="#9ca3af"/>
-              <text x="613" y="23" font-size="9.8" font-weight="700" text-anchor="middle" fill="#111827">Snapshot 복원</text>
-              <text x="613" y="36" font-size="8.6" text-anchor="middle" fill="#6b7280">6개 스키마 검증</text>
-              <line x1="10" y1="57" x2="670" y2="57" stroke="#e5e7eb"/>
-              <text x="12" y="77" font-size="10.2" font-weight="700" fill="#111827">A. 게시글 10만 건 · 동시성 24 피드 COUNT (p95)</text>
-              <text x="12" y="100" font-size="9.3" fill="#6b7280">기준 스키마</text>
-              <rect x="106" y="90" width="142" height="13" rx="3" fill="#e5e7eb"/>
-              <text x="256" y="100" font-size="9.8" font-weight="700" fill="#374151">592.7 ms</text>
-              <text x="12" y="123" font-size="9.3" font-weight="700" fill="#2563eb">커버링 인덱스</text>
-              <rect x="106" y="113" width="40" height="13" rx="3" fill="#2563eb"/>
-              <text x="154" y="123" font-size="9.8" font-weight="700" fill="#2563eb">162.6 ms (-72.6%)</text>
-              <text x="12" y="146" font-size="9.3" fill="#6b7280">인덱스 제거</text>
-              <rect x="106" y="136" width="178" height="13" rx="3" fill="#f3f4f6" stroke="#d1d5db"/>
-              <text x="292" y="146" font-size="9.3" fill="#6b7280">843.9 ms</text>
-              <text x="368" y="77" font-size="10.2" font-weight="700" fill="#111827">B. BullMQ 250ms 작업 · 24/s 대기 p95</text>
-              <text x="368" y="104" font-size="9.3" fill="#6b7280">concurrency 4</text>
-              <rect x="456" y="94" width="136" height="14" rx="3" fill="#e5e7eb"/>
-              <text x="600" y="105" font-size="9.8" font-weight="700" fill="#374151">5,622 ms</text>
-              <text x="456" y="119" font-size="8.6" fill="#6b7280">백로그 69건 누적</text>
-              <text x="368" y="142" font-size="9.3" font-weight="700" fill="#2563eb">concurrency 8</text>
-              <rect x="456" y="132" width="10" height="14" rx="3" fill="#2563eb"/>
-              <text x="474" y="143" font-size="9.8" font-weight="700" fill="#2563eb">6 ms (백로그 1건 · -99.9%)</text>
-            </svg>
-          </div>
-
-          <div class="d-sec">
-            <div class="d-sec-title">문제</div>
-            <ul class="d-list">
-              <li>DB 저장 직후 알림·번역 이벤트를 바로 발행하면 커밋 전 타이밍 문제나 프로세스 종료 시 이벤트가 유실될 수 있었습니다.</li>
-              <li>공개 배포 전 실운영 트래픽이 없는 상태에서 Kafka나 DB 샤딩을 미리 붙여야 하는지, 실제 첫 병목이 어디서 생기는지 감으로만 판단하기 어려웠습니다.</li>
-              <li>백업 스냅샷 역시 한 번도 직접 복원해 보지 않아 장애 당일 복구 스크립트가 실제로 도는지 확인되지 않은 상태였습니다.</li>
-            </ul>
-          </div>
-
-          <div class="d-sec">
-            <div class="d-sec-title">해결 과정과 판단</div>
-            <ul class="d-list">
-              <li>초기 단계에 Kafka를 넣는 건 관리 부담만 커진다고 보고, 같은 트랜잭션에 이벤트를 기록한 뒤 커밋 직후 워커를 깨우고 5초 폴백으로 유실을 막는 <strong>트랜잭션 Outbox 패턴</strong>으로 구현했습니다.</li>
-              <li>로컬 격리 PostgreSQL·Redis에 게시글 10만 건을 채우고 <strong>19개 용량 시나리오</strong>를 돌려 피드 조회와 BullMQ 동시성 병목을 계측했습니다.</li>
-              <li>실제 DB·Redis 백업 스냅샷을 로컬 빈 컨테이너에 직접 복원해 보면서, 구형 검증 스크립트가 <code>public</code> 스키마만 보던 오류를 찾아내 <strong>6개 스키마 전체 검증</strong>으로 고쳤습니다.</li>
-            </ul>
-          </div>
-
-          <div class="cond-box">
-            <strong>측정 결과</strong> · 게시글 10만 건 피드 COUNT p95 <strong>592.7ms → 커버링 인덱스 실험 시 162.6ms(-72.6%)</strong>(운영 RLS 쓰기 비용 측정 전까지 후보 보류) · BullMQ 대기 p95 concurrency 4→8 조정으로 <strong>5,622ms → 6ms</strong> · 6개 스키마 로컬 스냅샷 복원 통과
-          </div>
-        </article>
       </section>
 
       <div class="detail-switch">
@@ -2338,9 +2432,9 @@
       <nav class="toc-strip" aria-label="MoodWall 상세 목차">
         <a href="#moodwall-why"><b>기획·생각</b> 왜 만들었나</a>
         <a href="#moodwall-screens"><b>전광판 화면</b> 2046×768 송출 2종</a>
-        <a href="#moodwall-roles"><b>역할</b> 4인 팀 구조도</a>
         <a href="#case-6"><b>06</b> 1만 건 SQL 튜닝</a>
         <a href="#case-7"><b>07</b> ViPlex·구름 렉·현장 운영</a>
+        <a href="#moodwall-roles"><b>역할</b> 4인 팀 구조도</a>
       </nav>
 
       <!-- WHY & DESIGN THINKING -->
@@ -2395,6 +2489,128 @@
           <button type="button" onclick="openLightbox('assets/moodwall-led-photo.jpg', 'MoodWall — 전주대 도서관 실제 대형 LED 전광판 운영 현장 (학생 제출 구름 실시간 표시)')">도서관 LED 운영 현장 ↗</button>
           <button type="button" onclick="openLightbox('assets/moodwall-student-real.png', 'MoodWall — 학생 QR 제출 화면 (/student)')">학생 QR 제출 화면 ↗</button>
         </div>
+      </section>
+
+      <section class="sub-block">
+        <div class="sub-block-head">
+          <h3>핵심 문제 정의와 해결</h3>
+          <span>어떤 문제를 정의했고, AI 분업과 현장 검증으로 어떻게 해결했는지</span>
+        </div>
+
+        <article id="case-6" class="case-article">
+          <div class="case-kicker">06 · SQL &amp; 인덱스 튜닝</div>
+          <h4 class="case-h4">1만 건 기준 전광판 스냅샷 조회를 21.2ms에서 1.49ms로 단축</h4>
+
+          <div class="diagram-box">
+            <svg viewBox="0 0 680 156" width="100%" xmlns="http://www.w3.org/2000/svg">
+              <defs><marker id="arr3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#374151"/></marker></defs>
+              <text x="10" y="16" font-size="10.4" font-weight="700" fill="#6b7280">개선 전 (21.215 ms)</text>
+              <rect x="12" y="26" width="70" height="36" rx="6" fill="#ffffff" stroke="#9ca3af"/>
+              <text x="47" y="48" font-size="10" font-weight="700" text-anchor="middle" fill="#111827">Display</text>
+              <line x1="82" y1="44" x2="128" y2="44" stroke="#374151" stroke-width="1.2" marker-end="url(#arr3)"/>
+              <rect x="132" y="26" width="122" height="36" rx="6" fill="#ffffff" stroke="#9ca3af"/>
+              <text x="193" y="48" font-size="10" font-weight="700" text-anchor="middle" fill="#111827">FastAPI Server</text>
+              <line x1="254" y1="44" x2="316" y2="44" stroke="#374151" stroke-width="1.2" marker-end="url(#arr3)"/>
+              <text x="285" y="37" font-size="9" text-anchor="middle" fill="#6b7280">전체 조회</text>
+              <rect x="320" y="23" width="200" height="42" rx="6" fill="#f9fafb" stroke="#9ca3af"/>
+              <text x="420" y="41" font-size="10.2" font-weight="700" text-anchor="middle" fill="#111827">PostgreSQL Full Scan</text>
+              <text x="420" y="55" font-size="9" text-anchor="middle" fill="#6b7280">10,000행 스캔 + 3,483KB 정렬</text>
+              <line x1="520" y1="44" x2="554" y2="44" stroke="#374151" stroke-width="1.2" marker-end="url(#arr3)"/>
+              <rect x="558" y="27" width="110" height="34" rx="6" fill="#f3f4f6" stroke="#d1d5db"/>
+              <text x="613" y="48" font-size="11" font-weight="800" text-anchor="middle" fill="#374151">21.215 ms</text>
+              <line x1="10" y1="80" x2="670" y2="80" stroke="#e5e7eb"/>
+              <text x="10" y="100" font-size="10.4" font-weight="700" fill="#2563eb">개선 후 (1.494 ms · -93%)</text>
+              <rect x="12" y="110" width="70" height="36" rx="6" fill="#ffffff" stroke="#9ca3af"/>
+              <text x="47" y="132" font-size="10" font-weight="700" text-anchor="middle" fill="#111827">Display</text>
+              <line x1="82" y1="128" x2="128" y2="128" stroke="#374151" stroke-width="1.2" marker-end="url(#arr3)"/>
+              <rect x="132" y="110" width="122" height="36" rx="6" fill="#ffffff" stroke="#9ca3af"/>
+              <text x="193" y="132" font-size="10" font-weight="700" text-anchor="middle" fill="#111827">FastAPI Server</text>
+              <line x1="254" y1="128" x2="294" y2="128" stroke="#374151" stroke-width="1.2" marker-end="url(#arr3)"/>
+              <rect x="298" y="107" width="132" height="42" rx="6" fill="#eff6ff" stroke="#2563eb"/>
+              <text x="364" y="125" font-size="10" font-weight="700" text-anchor="middle" fill="#111827">1. 부분 인덱스</text>
+              <text x="364" y="139" font-size="9" text-anchor="middle" fill="#2563eb">ID Index Only Scan</text>
+              <line x1="430" y1="128" x2="456" y2="128" stroke="#374151" stroke-width="1.2" marker-end="url(#arr3)"/>
+              <rect x="460" y="107" width="106" height="42" rx="6" fill="#f9fafb" stroke="#374151"/>
+              <text x="513" y="125" font-size="10" font-weight="700" text-anchor="middle" fill="#111827">2. PK 조회</text>
+              <text x="513" y="139" font-size="9" text-anchor="middle" fill="#6b7280">필요한 40행만</text>
+              <line x1="566" y1="128" x2="588" y2="128" stroke="#374151" stroke-width="1.2" marker-end="url(#arr3)"/>
+              <rect x="592" y="111" width="76" height="34" rx="6" fill="#eff6ff" stroke="#2563eb"/>
+              <text x="630" y="132" font-size="10.8" font-weight="800" text-anchor="middle" fill="#2563eb">1.494 ms</text>
+            </svg>
+          </div>
+
+          <div class="d-sec">
+            <div class="d-sec-title">문제 정의</div>
+            <ul class="d-list">
+              <li>초기 전광판 스냅샷 API는 화면에 40건만 띄우는데도 당일 노출 조건에 맞는 멘션을 전부 읽어 애플리케이션으로 반환하고 있었습니다.</li>
+              <li>테스트 데이터가 몇십 건일 때는 티가 안 났지만, 합성 데이터 10,000건을 넣고 <code>EXPLAIN ANALYZE</code>를 확인하자 <strong>Full Scan과 3,483KB 메모리 정렬</strong>이 걸리며 21.215ms가 나왔습니다.</li>
+              <li>전광판 heartbeat(10초)와 학생 동시 제출이 겹칠 때 불필요한 정렬·전송이 부담이 될 수 있는 구조였습니다.</li>
+            </ul>
+          </div>
+
+          <div class="d-sec">
+            <div class="d-sec-title">해결 과정과 판단</div>
+            <ul class="d-list">
+              <li>노출 대상 행만 색인하는 <strong>부분 인덱스(동적 now() 미사용)</strong>를 Alembic 마이그레이션으로 추가했습니다.</li>
+              <li>전체 스냅샷 대신 <strong>ID Index Only Scan으로 40개 ID만 먼저 뽑고 PK로 본문을 가져오는 2단계 쿼리</strong>로 바꿔 정렬과 불필요한 행 로드를 없앴습니다.</li>
+              <li>개선 뒤에도 한계를 숨기지 않기 위해, 캐시가 있는 로컬 단일 측정이고 <code>COUNT</code>와 깊은 <code>OFFSET</code>은 여전히 <code>O(n)</code>이라는 점을 팀 기준 문서에 같이 적어 두었습니다.</li>
+            </ul>
+            <div class="ai-note"><strong>AI 분업 · 직접 판단</strong> — 데이터가 커질 때 병목을 먼저 확인하려고 1만 건 시드와 Alembic 마이그레이션·pytest 작성에 Claude Code를 썼고, 실행 계획(<code>EXPLAIN ANALYZE</code>) 대조와 2단계 PK 조회 전환, 깊은 OFFSET 한계 기록은 직접 확인했습니다.</div>
+          </div>
+
+          <div class="cond-box">
+            <strong>측정 결과</strong> · 로컬 PostgreSQL 17.8, 합성 데이터 <strong>10,000건</strong>(<code>VACUUM ANALYZE</code> 후): offset 0 <strong>21.215ms → 1.494ms (-93%)</strong> · offset 5,000 1.652ms · offset 9,960 2.972ms · 3,483KB 정렬 및 불필요한 9,960행 전송 제거
+          </div>
+        </article>
+
+        <article id="case-7" class="case-article">
+          <div class="case-kicker">07 · ViPlex LED 현장 · 구름 끊김 개선 &amp; 계약 CI</div>
+          <h4 class="case-h4">ViPlex 구형 브라우저·구름 끊김(렉) 해결과 교내 저속망 LED 운영 대응</h4>
+
+          <div class="diagram-box">
+            <svg viewBox="0 0 680 96" width="100%" xmlns="http://www.w3.org/2000/svg">
+              <defs><marker id="arr4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#374151"/></marker></defs>
+              <rect x="8" y="16" width="124" height="58" rx="6" fill="#ffffff" stroke="#9ca3af"/>
+              <text x="70" y="39" font-size="10" font-weight="700" text-anchor="middle" fill="#111827">학생 QR</text>
+              <text x="70" y="55" font-size="8.6" text-anchor="middle" fill="#6b7280">무인증 · 5분 교체 QR</text>
+              <line x1="132" y1="45" x2="164" y2="45" stroke="#374151" stroke-width="1.2" marker-end="url(#arr4)"/>
+              <rect x="168" y="16" width="150" height="58" rx="6" fill="#eff6ff" stroke="#2563eb"/>
+              <text x="243" y="39" font-size="10" font-weight="700" text-anchor="middle" fill="#2563eb">FastAPI + OpenAPI</text>
+              <text x="243" y="55" font-size="8.6" text-anchor="middle" fill="#374151">OpenAPI 계약 검증 CI</text>
+              <line x1="318" y1="45" x2="350" y2="45" stroke="#374151" stroke-width="1.2" marker-end="url(#arr4)"/>
+              <rect x="354" y="16" width="144" height="58" rx="6" fill="#f9fafb" stroke="#374151"/>
+              <text x="426" y="39" font-size="10" font-weight="700" text-anchor="middle" fill="#111827">PG 큐 · AI 워커</text>
+              <text x="426" y="55" font-size="8.6" text-anchor="middle" fill="#6b7280">Procrastinate 비동기</text>
+              <line x1="498" y1="45" x2="530" y2="45" stroke="#374151" stroke-width="1.2" marker-end="url(#arr4)"/>
+              <rect x="534" y="16" width="138" height="58" rx="6" fill="#ffffff" stroke="#374151"/>
+              <text x="603" y="39" font-size="10" font-weight="700" text-anchor="middle" fill="#111827">ViPlex LED (/display)</text>
+              <text x="603" y="55" font-size="8.6" text-anchor="middle" fill="#6b7280">Chrome 80 호환 · GPU 애니메이션</text>
+            </svg>
+          </div>
+
+          <div class="d-sec">
+            <div class="d-sec-title">문제 정의</div>
+            <ul class="d-list">
+              <li>도서관 LED는 HDMI 직결이 안 돼 <strong>NovaStar TU15Pro(ViPlex Express 웹 위젯)</strong>으로 띄워야 했는데, 내장 브라우저가 구형 Chromium(80~86)이라 최신 JS/CSS가 깨지고 <code>aspect-ratio</code> 미지원으로 QR 박스가 무한 리사이즈됐습니다.</li>
+              <li>실제 2046×768 전광판에서는 1초 시계 갱신마다 구름 필드가 다시 그려지고 CSS 반복 애니메이션이 메인 스레드 스타일 계산을 일으켜 <strong>구름 움직임에 끊김(렉)</strong>이 발생했고, 글씨 크기·구름 대비도 현장에서 다시 잡아야 했습니다.</li>
+              <li>교내 와이파이 지연·패킷 유실 시 15초 재생 ACK가 빠지거나 세션이 만료돼 공개 화면에 오류창이 뜰 위험과, 4인 협업 중 감정 모델이 두 번 바뀌는(SLM → Gemini → Claude Haiku) 연동 리스크가 있었습니다.</li>
+            </ul>
+          </div>
+
+          <div class="d-sec">
+            <div class="d-sec-title">해결 과정과 판단</div>
+            <ul class="d-list">
+              <li><strong>구형 브라우저(ViPlex) 호환</strong>: Chrome 80 호환 빌드와 누락 API 폴리필, <code>aspect-ratio</code> 폴백을 넣었습니다. 키보드가 없는 플레이어용 URL 해시 코드 원격 페어링과, 관리용 노트북이 전광판 세션을 덮어쓰지 않는 분리 실행 옵션도 추가했습니다.</li>
+              <li><strong>구름 끊김(렉) &amp; 화면 시인성</strong>: 매 프레임 JS로 움직이던 구름을 GPU 가속 CSS 애니메이션(<code>transform·opacity</code>)으로 바꾸고, 1초 시계가 바뀔 때 구름이 다시 그려지지 않게 <code>React.memo</code>로 분리했습니다. 날씨 효과도 Web Animations로 옮겨 메인 스레드 점유를 줄였고(Chrome DevTools CPU 6배 감속 기준 <strong>초당 848ms → 구름 30개 동시 188ms</strong>), 2046×768 기준으로 글씨 크기·구름 대비·컬러 QR 판독성을 다시 맞췄습니다.</li>
+              <li><strong>계약 CI &amp; 저속망 복구</strong>: 팀원 감정 모델이 두 번 바뀌는 동안 OpenAPI·JSON Schema 계약 검증 CI로 인터페이스를 고정했습니다. 네트워크가 끊겨도 공개 화면이 멈추지 않게 완료 ACK 캐시, 슬라이딩 장치 인증, 원클릭 실행기를 붙였습니다.</li>
+            </ul>
+            <div class="ai-note"><strong>AI 분업 · 직접 판단</strong> — 구형 브라우저 폴리필·OpenAPI 계약 CI·원클릭 실행기 구현은 Claude Code로, 구름 대비·시인성 보완은 Codex로 진행했습니다. 실제 도서관 전광판 앞에서 렉·리사이즈 버그를 재현해 원인을 좁히고, 인증 없이 5분 교체 QR로 타협한 설계 판단은 직접 맡았습니다.</div>
+          </div>
+
+          <div class="cond-box">
+            <strong>실기 · CI 검증</strong> · 실제 도서관 <strong>NovaStar TU15Pro 2046×768 LED 패널</strong>에서 페어링·QR·15초 재생·구름 흐름 확인 · 백엔드 <strong>48 pytest</strong> + 프론트 <strong>16 Vitest</strong> + OpenAPI 계약 GitHub Actions CI 통과
+          </div>
+        </article>
       </section>
 
       <!-- TREE DIAGRAM FOR MOODWALL ROLE SPLIT -->
@@ -2483,126 +2699,6 @@
         <p class="diagram-note">1학년 팀원들이 잡은 기본 배치 위에 프론트 디테일·LED 현장 최적화를 보완하고, 감정 모델 교체(SLM → Gemini → Claude Haiku)에도 깨지지 않도록 OpenAPI 계약 CI로 경계를 고정했습니다.</p>
       </section>
 
-      <section class="sub-block">
-        <div class="sub-block-head">
-          <h3>구현하며 해결한 일</h3>
-          <span>DB 조회 개선 · LED 현장 운영</span>
-        </div>
-
-        <article id="case-6" class="case-article">
-          <div class="case-kicker">06 · SQL &amp; 인덱스 튜닝</div>
-          <h4 class="case-h4">1만 건 기준 전광판 스냅샷 조회를 21.2ms에서 1.49ms로 단축</h4>
-
-          <div class="diagram-box">
-            <svg viewBox="0 0 680 156" width="100%" xmlns="http://www.w3.org/2000/svg">
-              <defs><marker id="arr3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#374151"/></marker></defs>
-              <text x="10" y="16" font-size="10.4" font-weight="700" fill="#6b7280">개선 전 (21.215 ms)</text>
-              <rect x="12" y="26" width="70" height="36" rx="6" fill="#ffffff" stroke="#9ca3af"/>
-              <text x="47" y="48" font-size="10" font-weight="700" text-anchor="middle" fill="#111827">Display</text>
-              <line x1="82" y1="44" x2="128" y2="44" stroke="#374151" stroke-width="1.2" marker-end="url(#arr3)"/>
-              <rect x="132" y="26" width="122" height="36" rx="6" fill="#ffffff" stroke="#9ca3af"/>
-              <text x="193" y="48" font-size="10" font-weight="700" text-anchor="middle" fill="#111827">FastAPI Server</text>
-              <line x1="254" y1="44" x2="316" y2="44" stroke="#374151" stroke-width="1.2" marker-end="url(#arr3)"/>
-              <text x="285" y="37" font-size="9" text-anchor="middle" fill="#6b7280">전체 조회</text>
-              <rect x="320" y="23" width="200" height="42" rx="6" fill="#f9fafb" stroke="#9ca3af"/>
-              <text x="420" y="41" font-size="10.2" font-weight="700" text-anchor="middle" fill="#111827">PostgreSQL Full Scan</text>
-              <text x="420" y="55" font-size="9" text-anchor="middle" fill="#6b7280">10,000행 스캔 + 3,483KB 정렬</text>
-              <line x1="520" y1="44" x2="554" y2="44" stroke="#374151" stroke-width="1.2" marker-end="url(#arr3)"/>
-              <rect x="558" y="27" width="110" height="34" rx="6" fill="#f3f4f6" stroke="#d1d5db"/>
-              <text x="613" y="48" font-size="11" font-weight="800" text-anchor="middle" fill="#374151">21.215 ms</text>
-              <line x1="10" y1="80" x2="670" y2="80" stroke="#e5e7eb"/>
-              <text x="10" y="100" font-size="10.4" font-weight="700" fill="#2563eb">개선 후 (1.494 ms · -93%)</text>
-              <rect x="12" y="110" width="70" height="36" rx="6" fill="#ffffff" stroke="#9ca3af"/>
-              <text x="47" y="132" font-size="10" font-weight="700" text-anchor="middle" fill="#111827">Display</text>
-              <line x1="82" y1="128" x2="128" y2="128" stroke="#374151" stroke-width="1.2" marker-end="url(#arr3)"/>
-              <rect x="132" y="110" width="122" height="36" rx="6" fill="#ffffff" stroke="#9ca3af"/>
-              <text x="193" y="132" font-size="10" font-weight="700" text-anchor="middle" fill="#111827">FastAPI Server</text>
-              <line x1="254" y1="128" x2="294" y2="128" stroke="#374151" stroke-width="1.2" marker-end="url(#arr3)"/>
-              <rect x="298" y="107" width="132" height="42" rx="6" fill="#eff6ff" stroke="#2563eb"/>
-              <text x="364" y="125" font-size="10" font-weight="700" text-anchor="middle" fill="#111827">1. 부분 인덱스</text>
-              <text x="364" y="139" font-size="9" text-anchor="middle" fill="#2563eb">ID Index Only Scan</text>
-              <line x1="430" y1="128" x2="456" y2="128" stroke="#374151" stroke-width="1.2" marker-end="url(#arr3)"/>
-              <rect x="460" y="107" width="106" height="42" rx="6" fill="#f9fafb" stroke="#374151"/>
-              <text x="513" y="125" font-size="10" font-weight="700" text-anchor="middle" fill="#111827">2. PK 조회</text>
-              <text x="513" y="139" font-size="9" text-anchor="middle" fill="#6b7280">필요한 40행만</text>
-              <line x1="566" y1="128" x2="588" y2="128" stroke="#374151" stroke-width="1.2" marker-end="url(#arr3)"/>
-              <rect x="592" y="111" width="76" height="34" rx="6" fill="#eff6ff" stroke="#2563eb"/>
-              <text x="630" y="132" font-size="10.8" font-weight="800" text-anchor="middle" fill="#2563eb">1.494 ms</text>
-            </svg>
-          </div>
-
-          <div class="d-sec">
-            <div class="d-sec-title">문제</div>
-            <ul class="d-list">
-              <li>초기 전광판 스냅샷 API는 화면에 40건만 띄우는데도 당일 노출 조건에 맞는 멘션을 전부 읽어 애플리케이션으로 반환하고 있었습니다.</li>
-              <li>테스트 데이터가 몇십 건일 때는 티가 안 났지만, 합성 데이터 10,000건을 넣고 <code>EXPLAIN ANALYZE</code>를 확인하자 <strong>Full Scan과 3,483KB 메모리 정렬</strong>이 걸리며 21.215ms가 나왔습니다.</li>
-              <li>전광판 heartbeat(10초)와 학생 동시 제출이 겹칠 때 불필요한 정렬·전송이 부담이 될 수 있는 구조였습니다.</li>
-            </ul>
-          </div>
-
-          <div class="d-sec">
-            <div class="d-sec-title">해결 과정과 판단</div>
-            <ul class="d-list">
-              <li>노출 대상 행만 색인하는 <strong>부분 인덱스(동적 now() 미사용)</strong>를 Alembic 마이그레이션으로 추가했습니다.</li>
-              <li>전체 스냅샷 대신 <strong>ID Index Only Scan으로 40개 ID만 먼저 뽑고 PK로 본문을 가져오는 2단계 쿼리</strong>로 바꿔 정렬과 불필요한 행 로드를 없앴습니다.</li>
-              <li>개선 뒤에도 한계를 숨기지 않기 위해, 캐시가 있는 로컬 단일 측정이고 <code>COUNT</code>와 깊은 <code>OFFSET</code>은 여전히 <code>O(n)</code>이라는 점을 팀 기준 문서에 같이 적어 두었습니다.</li>
-            </ul>
-          </div>
-
-          <div class="cond-box">
-            <strong>측정 결과</strong> · 로컬 PostgreSQL 17.8, 합성 데이터 <strong>10,000건</strong>(<code>VACUUM ANALYZE</code> 후): offset 0 <strong>21.215ms → 1.494ms (-93%)</strong> · offset 5,000 1.652ms · offset 9,960 2.972ms · 3,483KB 정렬 및 불필요한 9,960행 전송 제거
-          </div>
-        </article>
-
-        <article id="case-7" class="case-article">
-          <div class="case-kicker">07 · ViPlex LED 현장 · 구름 끊김 개선 &amp; 계약 CI</div>
-          <h4 class="case-h4">ViPlex 구형 브라우저·구름 끊김(렉) 해결과 교내 저속망 LED 운영 대응</h4>
-
-          <div class="diagram-box">
-            <svg viewBox="0 0 680 96" width="100%" xmlns="http://www.w3.org/2000/svg">
-              <defs><marker id="arr4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#374151"/></marker></defs>
-              <rect x="8" y="16" width="124" height="58" rx="6" fill="#ffffff" stroke="#9ca3af"/>
-              <text x="70" y="39" font-size="10" font-weight="700" text-anchor="middle" fill="#111827">학생 QR</text>
-              <text x="70" y="55" font-size="8.6" text-anchor="middle" fill="#6b7280">무인증 · 5분 교체 QR</text>
-              <line x1="132" y1="45" x2="164" y2="45" stroke="#374151" stroke-width="1.2" marker-end="url(#arr4)"/>
-              <rect x="168" y="16" width="150" height="58" rx="6" fill="#eff6ff" stroke="#2563eb"/>
-              <text x="243" y="39" font-size="10" font-weight="700" text-anchor="middle" fill="#2563eb">FastAPI + OpenAPI</text>
-              <text x="243" y="55" font-size="8.6" text-anchor="middle" fill="#374151">OpenAPI 계약 검증 CI</text>
-              <line x1="318" y1="45" x2="350" y2="45" stroke="#374151" stroke-width="1.2" marker-end="url(#arr4)"/>
-              <rect x="354" y="16" width="144" height="58" rx="6" fill="#f9fafb" stroke="#374151"/>
-              <text x="426" y="39" font-size="10" font-weight="700" text-anchor="middle" fill="#111827">PG 큐 · AI 워커</text>
-              <text x="426" y="55" font-size="8.6" text-anchor="middle" fill="#6b7280">Procrastinate 비동기</text>
-              <line x1="498" y1="45" x2="530" y2="45" stroke="#374151" stroke-width="1.2" marker-end="url(#arr4)"/>
-              <rect x="534" y="16" width="138" height="58" rx="6" fill="#ffffff" stroke="#374151"/>
-              <text x="603" y="39" font-size="10" font-weight="700" text-anchor="middle" fill="#111827">ViPlex LED (/display)</text>
-              <text x="603" y="55" font-size="8.6" text-anchor="middle" fill="#6b7280">Chrome 80 호환 · GPU 애니메이션</text>
-            </svg>
-          </div>
-
-          <div class="d-sec">
-            <div class="d-sec-title">문제</div>
-            <ul class="d-list">
-              <li>도서관 LED는 HDMI 직결이 안 돼 <strong>NovaStar TU15Pro(ViPlex Express 웹 위젯)</strong>으로 띄워야 했는데, 내장 브라우저가 구형 Chromium(80~86)이라 최신 JS/CSS가 깨지고 <code>aspect-ratio</code> 미지원으로 QR 박스가 무한 리사이즈됐습니다.</li>
-              <li>실제 2046×768 전광판에서는 1초 시계 갱신마다 구름 필드가 다시 그려지고 CSS 반복 애니메이션이 메인 스레드 스타일 계산을 일으켜 <strong>구름 움직임에 끊김(렉)</strong>이 발생했고, 글씨 크기·구름 대비도 현장에서 다시 잡아야 했습니다.</li>
-              <li>교내 와이파이 지연·패킷 유실 시 15초 재생 ACK가 빠지거나 세션이 만료돼 공개 화면에 오류창이 뜰 위험과, 4인 협업 중 감정 모델이 두 번 바뀌는(SLM → Gemini → Claude Haiku) 연동 리스크가 있었습니다.</li>
-            </ul>
-          </div>
-
-          <div class="d-sec">
-            <div class="d-sec-title">해결 과정과 판단</div>
-            <ul class="d-list">
-              <li><strong>구형 브라우저(ViPlex) 호환</strong>: Chrome 80 호환 빌드와 누락 API 폴리필, <code>aspect-ratio</code> 폴백을 넣었습니다. 키보드가 없는 플레이어용 URL 해시 코드 원격 페어링과, 관리용 노트북이 전광판 세션을 덮어쓰지 않는 분리 실행 옵션도 추가했습니다.</li>
-              <li><strong>구름 끊김(렉) &amp; 화면 시인성</strong>: 매 프레임 JS로 움직이던 구름을 GPU 가속 CSS 애니메이션(<code>transform·opacity</code>)으로 바꾸고, 1초 시계가 바뀔 때 구름이 다시 그려지지 않게 <code>React.memo</code>로 분리했습니다. 날씨 효과도 Web Animations로 옮겨 메인 스레드 점유를 줄였고(Chrome DevTools CPU 6배 감속 기준 <strong>초당 848ms → 구름 30개 동시 188ms</strong>), 2046×768 기준으로 글씨 크기·구름 대비·컬러 QR 판독성을 다시 맞췄습니다.</li>
-              <li><strong>계약 CI &amp; 저속망 복구</strong>: 팀원 감정 모델이 두 번 바뀌는 동안 OpenAPI·JSON Schema 계약 검증 CI로 인터페이스를 고정했습니다. 네트워크가 끊겨도 공개 화면이 멈추지 않게 완료 ACK 캐시, 슬라이딩 장치 인증, 원클릭 실행기를 붙였습니다.</li>
-            </ul>
-          </div>
-
-          <div class="cond-box">
-            <strong>실기 · CI 검증</strong> · 실제 도서관 <strong>NovaStar TU15Pro 2046×768 LED 패널</strong>에서 페어링·QR·15초 재생·구름 흐름 확인 · 백엔드 <strong>48 pytest</strong> + 프론트 <strong>16 Vitest</strong> + OpenAPI 계약 GitHub Actions CI 통과
-          </div>
-        </article>
-      </section>
-
       <div class="detail-switch">
         <button type="button" class="switch-link" onclick="navigate('fellomo')">← 이전 프로젝트: Fellomo</button>
         <button type="button" class="switch-link" onclick="navigate('workflow')">개발 · AI 활용 방식 보기 →</button>
@@ -2620,11 +2716,37 @@
       </div>
 
       <h1 class="detail-title">개발 · AI 도구 쓰는 방식</h1>
-      <div class="detail-subtitle">규칙 · 실행 시점 훅(Hook) · 검증 스크립트 &amp; 겪으면서 바뀐 기준</div>
+      <div class="detail-subtitle">AI에게 맡기는 구현과 내가 직접 맡는 문제 정의·판단·검증의 경계</div>
       <p class="detail-intro">
-        <strong>Claude Code</strong>로 코드와 테스트를 구현하고, <strong>Codex</strong>로 앱 화면 색상과 배치를 다듬으며 Fellomo와 MoodWall을 개발했습니다.
-        도구 말만 믿고 진행하다가 기획을 다시 하거나 파일 인코딩이 깨지는 사고를 겪은 뒤부터는, <strong>앞단 확인(현장·규칙)과 뒷단 검증(훅·테스트·실측)을 먼저 깔아 두는 방식</strong>으로 작업하고 있습니다.
+        <strong>Claude Code</strong>로 서버·앱 로직과 테스트 초안을 구현하고, <strong>Codex</strong>로 화면 색상과 배치를 다듬으며 Fellomo와 MoodWall을 만들었습니다.
+        AI 제안만 믿고 진행했다가 인증을 전부 다시 만들거나 잘못된 점검 보고에 걸릴 뻔한 일을 겪은 뒤부터는, <strong>무엇을 AI에 맡기고 무엇을 내가 직접 정의·검증할지 경계를 먼저 나누고</strong> 자동 안전장치 안에서 작업합니다.
       </p>
+
+      <!-- Block 0: Clear human vs AI responsibility boundary -->
+      <section class="sub-block">
+        <div class="sub-block-head">
+          <h3>1. AI에게 맡기는 일 vs 내가 직접 맡는 일</h3>
+          <span>구현 속도는 도구로 얻고, 문제 정의·트레이드오프·검증은 직접 책임집니다</span>
+        </div>
+        <div class="ai-role-grid">
+          <div class="ai-role-card primary">
+            <div class="ai-role-head">내가 직접 정의 · 판단 · 검증하는 일</div>
+            <ul class="d-list">
+              <li><strong>문제 정의와 현장 확인</strong>: 국제교류과 면담으로 OCR 폐기 결정, 도서관 전광판 현장 시인성·Chrome 80 버그 확인, 7개 언어 오역 직접 대조</li>
+              <li><strong>설계와 트레이드오프 판단</strong>: 무엇을 버리고 보류할지 결정(Kafka·커버링 인덱스 보류, 단일 Redis 메모리 제약 보고 번역 캐시 7일/1일 분리)</li>
+              <li><strong>재현과 실행 검증</strong>: AI 보고만 믿지 않고 로컬 2인스턴스·10만 건 부하·빈 컨테이너 복원·실제 LED 패널로 직접 확인</li>
+            </ul>
+          </div>
+          <div class="ai-role-card">
+            <div class="ai-role-head">AI 도구(Claude Code · Codex)에 맡기는 일</div>
+            <ul class="d-list">
+              <li><strong>조건을 정한 뒤의 구현 초안</strong>: API·DB 마이그레이션·Lua 스크립트·폴리필 등 명세가 확정된 반복 코드 작성</li>
+              <li><strong>테스트 확장과 코드베이스 조사</strong>: 단위·회귀 테스트 케이스 확장, 전체 저장소 캐시 TTL·호출처 전수 조사</li>
+              <li><strong>UI 시안과 배치 다듬기(Codex)</strong>: 앱·전광판 색상 대비, 여백, 레이아웃 세부 수정 반복</li>
+            </ul>
+          </div>
+        </div>
+      </section>
 
       <!-- Workflow Pipeline Diagram -->
       <section class="sub-block">
@@ -2689,7 +2811,7 @@
       <!-- Block 1: Mistakes that shaped the rules -->
       <section class="sub-block">
         <div class="sub-block-head">
-          <h3>1. 겪어 보고 바꾼 습관 3가지</h3>
+          <h3>2. 겪어 보고 바꾼 습관 3가지</h3>
           <span>AI를 그냥 믿었다가 데인 실제 사례</span>
         </div>
         <ul class="intent-list">
@@ -2711,7 +2833,7 @@
       <!-- Block 2: Front-end guardrails & Back-end gates -->
       <section class="sub-block">
         <div class="sub-block-head">
-          <h3>2. 실제로 굴리고 있는 안전장치</h3>
+          <h3>3. 실제로 굴리고 있는 안전장치</h3>
           <span>코드 작성보다 경계·검증에 붙인 도구들</span>
         </div>
         <table class="plain-table">
@@ -2750,12 +2872,12 @@
       <!-- Block 3: Debugging / RCA habit -->
       <section class="sub-block">
         <div class="sub-block-head">
-          <h3>3. 버그를 잡는 순서</h3>
+          <h3>4. 버그를 잡는 순서</h3>
           <span>재현 → 원인 확인 → 수정 → 테스트 고정</span>
         </div>
         <ul class="d-list">
           <li><strong>감으로 고치지 않고 먼저 재현합니다</strong>: 채팅 서버 2대 재연결 충돌, 우즈베크어 영어 오출력, ViPlex Chrome 80 QR 무한 리사이즈, 전광판 구름 끊김 모두 로컬이나 실제 전광판에서 증상을 먼저 재현한 뒤 원인을 찾았습니다.</li>
-          <li><strong>수치와 함께 한계도 같이 적습니다</strong>: MoodWall 1만 건 조회(<code>21.215ms → 1.494ms</code>)는 깊은 <code>OFFSET</code>이 여전히 <code>O(n)</code>이라는 점을 팀 문서에 남겼고, Fellomo 커버링 인덱스도 운영 RLS 쓰기 비용을 재기 전까지 후보로만 뒀습니다.</li>
+          <li><strong>수치와 함께 한계도 같이 적습니다</strong>: MoodWall 1만 건 조회 개선은 로컬 측정 조건과 페이지가 깊어질 때의 한계를 팀 문서에 같이 남겼고, Fellomo 커버링 인덱스도 운영 쓰기 비용을 재기 전까지 후보로만 뒀습니다.</li>
           <li><strong>고친 버그는 자동 검사에 넣습니다</strong>: 7개 언어 키 누락, 콜드스타트 소켓 경합, 6스키마 복원 스크립트 오류처럼 다시 터질 수 있는 문제는 테스트나 훅으로 묶어 뒀습니다.</li>
         </ul>
       </section>
