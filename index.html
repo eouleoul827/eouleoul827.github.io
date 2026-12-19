@@ -1738,12 +1738,12 @@
 
         <div class="fh-visual">
           <div class="fh-phones">
-            <button type="button" class="fh-phone fh-phone-1" onclick="openLightbox('assets/fellomo-home-1117.png', 'Fellomo 앱 — 홈 (오늘의 할 일 · 오늘의 한국어 · 게시판 · 인기글)')">
+            <button type="button" class="fh-phone fh-phone-1" onclick="openLightbox('assets/fellomo-home-1117.png', 'Fellomo — 홈')">
               <div class="fh-phone-bezel">
                 <div class="screen"><div class="island"></div><img src="assets/fellomo-home-1117.png" alt="Fellomo 홈 화면" /></div>
               </div>
             </button>
-            <button type="button" class="fh-phone fh-phone-2" onclick="openLightbox('assets/fellomo-board-1117.png', 'Fellomo 앱 — 자유 게시판 (제목 7언어 사전번역 · 본문 원문 미리보기 · 번역 잔량 표시)')">
+            <button type="button" class="fh-phone fh-phone-2" onclick="openLightbox('assets/fellomo-board-1117.png', 'Fellomo — 자유 게시판')">
               <div class="fh-phone-bezel">
                 <div class="screen"><div class="island"></div><img src="assets/fellomo-board-1117.png" alt="Fellomo 자유 게시판 화면" /></div>
               </div>
@@ -1800,7 +1800,6 @@
       <section id="fellomo-why" class="sub-block" style="scroll-margin-top:68px;">
         <div class="sub-block-head">
           <h3>왜 만들었고, 만들면서 무엇을 느꼈는지</h3>
-          <span>기획 계기 · 신경 쓴 점 · 일을 두 번 한 회고</span>
         </div>
         <p class="intent-lead">
           도서관에서 일하던 지인에게 이야기를 들었습니다. 한 중국인 유학생이 도서관 출입에 필요한 기본 앱이 있는 줄도 몰라 도움을 받았고, 앞으로도 모르는 걸 물어봐도 되냐며 연락처를 건넸다고 했습니다.
@@ -1825,31 +1824,30 @@
       <!-- UNIFIED APP DEMO VIDEO + ADMIN WEB SCREENS (NO REDUNDANT STATIC MOBILE WALL) -->
       <section id="fellomo-screens" class="sub-block" style="scroll-margin-top:68px;">
         <div class="sub-block-head" id="fellomo-demo">
-          <h3>실제 앱 동작 · 관리자 웹</h3>
-          <span>앱 시연 영상 · 관리자 웹 2화면</span>
+          <h3>앱 동작 · 관리자 웹</h3>
         </div>
 
-        <div class="shot-group-label">모바일 앱 실제 네비게이션 시연 (홈 → 자유 게시판 → 번역 상세 → 채팅 홈 → 다국어 그룹 채팅 · 무음 자동재생)</div>
+        <div class="shot-group-label">모바일 앱 시연 · 홈 → 게시판 → 번역 상세 → 채팅</div>
         <div class="demo-video-frame">
           <video id="fellomoDemoVideo" src="assets/fellomo-demo.mp4" autoplay muted loop playsinline controls></video>
         </div>
-        <p class="diagram-note">실제 React Native 앱 화면과 이동 흐름 그대로 녹화했습니다. 그룹 채팅에서 참여자를 쉽게 구별할 수 있는 2D 캐릭터 아바타와 무료 제목 탭 전환, 본문 <code>[文A]</code> 개별 번역 토글을 Android·iOS에 함께 반영했습니다.</p>
+        <p class="diagram-note">그룹 채팅 2D 캐릭터 아바타, 무료 제목 번역 전환, 본문 <code>[文A]</code> 개별 번역 토글을 Android·iOS에 함께 반영했습니다.</p>
         <div class="still-links">
           <span>정지 화면:</span>
-          <button type="button" onclick="openLightbox('assets/fellomo-translation-1117.png', 'Fellomo 앱 — 7개 언어 자동번역 상세 (제목 탭 무료 전환 · 본문 아이콘 토글 · 모노톤 품질 평가)')">7개 언어 자동번역 ↗</button>
-          <button type="button" onclick="openLightbox('assets/fellomo-chat-1117.png', 'Fellomo 앱 — 실시간 다국어 그룹 채팅 (2D 캐릭터 아바타 · 메시지별 번역)')">실시간 채팅 ↗</button>
-          <button type="button" onclick="openLightbox('assets/fellomo-timetable-1117.png', 'Fellomo 앱 — 강의 시간표 및 개인 일정')">시간표 · 일정 ↗</button>
+          <button type="button" onclick="openLightbox('assets/fellomo-translation-1117.png', 'Fellomo — 7개 언어 자동번역 상세')">7개 언어 자동번역 ↗</button>
+          <button type="button" onclick="openLightbox('assets/fellomo-chat-1117.png', 'Fellomo — 실시간 다국어 그룹 채팅')">실시간 채팅 ↗</button>
+          <button type="button" onclick="openLightbox('assets/fellomo-timetable-1117.png', 'Fellomo — 시간표 · 일정')">시간표 · 일정 ↗</button>
         </div>
 
-        <div class="shot-group-label spaced">관리자 웹 · React 18 운영 도구 20페이지 중 2화면 (AI 비용 통계 · 서버 상태/보안/로그)</div>
+        <div class="shot-group-label spaced">관리자 웹 · 20페이지 중 2화면</div>
         <div class="admin-grid">
-          <button type="button" class="shot-btn" onclick="openLightbox('assets/fellomo-admin-cost.png', 'Fellomo 관리자 웹 — AI 비용·품질 통계 (모노크롬 UI · USD/원화 추정액 · 최근 14일 모델별 추이)')">
+          <button type="button" class="shot-btn" onclick="openLightbox('assets/fellomo-admin-cost.png', 'Fellomo 관리자 웹 — AI 비용 · 품질 통계')">
             <div class="shot-frame wide-frame"><img src="assets/fellomo-admin-cost.png" alt="Fellomo 관리자 웹 AI 비용 통계" /></div>
-            <span class="shot-cap">AI 비용 · 품질 통계 (USD/원화 · 14일 추이)</span>
+            <span class="shot-cap">AI 비용 · 품질 통계</span>
           </button>
-          <button type="button" class="shot-btn" onclick="openLightbox('assets/fellomo-admin-ops.png', 'Fellomo 관리자 웹 — 운영 센터 (서버·DB·Redis 상태 · 15분 보안 카운터 · 4열 구조화 서버 로그 · 원클릭 진단 번들 복사)')">
+          <button type="button" class="shot-btn" onclick="openLightbox('assets/fellomo-admin-ops.png', 'Fellomo 관리자 웹 — 운영 센터 · 서버 로그')">
             <div class="shot-frame wide-frame"><img src="assets/fellomo-admin-ops.png" alt="Fellomo 관리자 웹 운영 센터 서버 로그" /></div>
-            <span class="shot-cap">운영 센터 · 15분 보안 카운터 · 구조화 서버 로그</span>
+            <span class="shot-cap">운영 센터 · 보안 카운터 · 서버 로그</span>
           </button>
         </div>
       </section>
@@ -1858,7 +1856,6 @@
       <section class="sub-block">
         <div class="sub-block-head">
           <h3>핵심 문제 정의와 해결</h3>
-          <span>직접 정의한 문제 · AI 분업 · 검증</span>
         </div>
 
         <!-- CASE 01 -->
@@ -2110,7 +2107,6 @@
       <section id="fellomo-tradeoffs" class="sub-block" style="scroll-margin-top:68px;">
         <div class="sub-block-head">
           <h3>덜어내거나 바꾼 판단</h3>
-          <span>유학생 현실과 1인 운영 제약을 보고 바꾼 4가지</span>
         </div>
         <table class="plain-table">
           <thead>
@@ -2149,7 +2145,6 @@
       <section id="fellomo-arch" class="sub-block" style="scroll-margin-top:68px;">
         <div class="sub-block-head">
           <h3>전체 시스템 구조</h3>
-          <span>앱 · 관리자 웹 · NestJS 24모듈 · PG · Redis · AWS</span>
         </div>
         <div class="diagram-box">
           <svg viewBox="0 0 740 286" width="100%" xmlns="http://www.w3.org/2000/svg">
@@ -2217,17 +2212,15 @@
             <rect x="504" y="216" width="224" height="62" rx="6" fill="#ffffff" stroke="#9ca3af"/>
             <text x="616" y="235" font-size="9.6" font-weight="800" text-anchor="middle" fill="#111827">External · AWS · Ops</text>
             <text x="616" y="250" font-size="8.2" text-anchor="middle" fill="#4b5563">Gemini · Claude · Expo Push</text>
-            <text x="616" y="264" font-size="8.2" text-anchor="middle" fill="#6b7280">S3 · Sentry · 배포 전 ECS scale-to-zero</text>
+            <text x="616" y="264" font-size="8.2" text-anchor="middle" fill="#6b7280">S3 · Sentry · AWS ECS</text>
           </svg>
         </div>
-        <p class="diagram-note">백엔드(24모듈), Android/iOS 앱(62화면), 관리자 웹(20페이지)으로 구성되어 있습니다.</p>
       </section>
 
       <!-- BACKEND DESIGN: MODERATION & SECURITY DEFENSES (DIAGRAM ONLY) -->
       <section id="fellomo-backend" class="sub-block" style="scroll-margin-top:68px;">
         <div class="sub-block-head">
           <h3>모더레이션 · 보안 방어 구성</h3>
-          <span>적용한 모더레이션 흐름과 구간별 방어 요소</span>
         </div>
 
         <div class="diagram-box">
@@ -2312,10 +2305,10 @@
         </div>
 
         <div class="mw-hero-visual">
-          <button type="button" class="mw-led-frame" onclick="openLightbox('assets/moodwall-led-photo.jpg', 'MoodWall — 전주대 도서관 실제 대형 LED 전광판 운영 현장 (학생 제출 구름 실시간 표시)')">
+          <button type="button" class="mw-led-frame" onclick="openLightbox('assets/moodwall-led-photo.jpg', 'MoodWall — 전주대 도서관 대형 LED 전광판')">
             <div class="mw-led-screen"><img src="assets/moodwall-led-photo.jpg" alt="전주대 도서관 MoodWall 실제 대형 LED 전광판 현장 사진" /></div>
           </button>
-          <button type="button" class="fh-phone mw-phone" onclick="openLightbox('assets/moodwall-student-real.png', 'MoodWall — 학생 QR 제출 화면 (/student)')">
+          <button type="button" class="fh-phone mw-phone" onclick="openLightbox('assets/moodwall-student-real.png', 'MoodWall — 학생 QR 제출 화면')">
             <div class="fh-phone-bezel">
               <div class="screen"><div class="island"></div><img src="assets/moodwall-student-real.png" alt="MoodWall 학생 QR 제출 화면" /></div>
             </div>
@@ -2367,7 +2360,6 @@
       <section id="moodwall-why" class="sub-block" style="scroll-margin-top:68px;">
         <div class="sub-block-head">
           <h3>왜 만들었고, 팀에서 어떻게 일했는지</h3>
-          <span>기획 계기 · 4인 팀 역할</span>
         </div>
         <p class="intent-lead">
           학교 도서관 대형 전광판은 원래 시험기간 24시간 개방 안내나 홍보영상만 띄우는 일방적인 화면이었습니다.
@@ -2380,38 +2372,36 @@
           </li>
           <li>
             <strong>현장 제약에 맞춰 기획과 운영 방식을 처음부터 다시 잡았습니다</strong>
-            “재학생만 쓰게 하자”는 의견과 가벼운 참여 사이에서 5분 교체 QR로 타협했고, 별도 클라우드 예산 없이 도서관 PC에 0원으로 띄우면서 비개발자 직원이 바로 쓸 수 있는 원클릭 실행기까지 마무리했습니다(세부 해결 과정은 아래 05번에 정리).
+            “재학생만 쓰게 하자”는 의견과 가벼운 참여 사이에서 5분 교체 QR로 타협했고, 별도 클라우드 예산 없이 도서관 PC에 0원으로 띄우면서 비개발자 직원이 바로 쓸 수 있는 원클릭 실행기까지 마무리했습니다.
           </li>
         </ul>
       </section>
 
       <section id="moodwall-screens" class="sub-block" style="scroll-margin-top:68px;">
         <div class="sub-block-head">
-          <h3>실제 전광판 송출 화면 (2046×768)</h3>
+          <h3>전광판 송출 화면 (2046×768)</h3>
         </div>
 
-        <div class="shot-group-label">글 등록 시 15초 단독 재생 화면 · 평시 전광판 화면 (/display)</div>
         <div class="admin-grid" style="margin-top:0;">
-          <button type="button" class="shot-btn" onclick="openLightbox('assets/moodwall-spotlight-real.png', 'MoodWall — 글 올렸을 때 15초 단독 재생 화면 (3D 제이제이 · 감정 배경 · 제이제이 컬러 QR)')">
+          <button type="button" class="shot-btn" onclick="openLightbox('assets/moodwall-spotlight-real.png', 'MoodWall — 글 등록 시 15초 단독 재생')">
             <div class="shot-frame wide-frame" style="background:#eaf4ff;"><img src="assets/moodwall-spotlight-real.png" alt="MoodWall 글 올렸을 때 15초 단독 재생 화면" /></div>
-            <span class="shot-cap">글 등록 시 15초 단독 재생 (3D 제이제이 · 감정 배경 · 컬러 QR)</span>
+            <span class="shot-cap">글 등록 시 15초 단독 재생</span>
           </button>
-          <button type="button" class="shot-btn" onclick="openLightbox('assets/moodwall-display-real.png', 'MoodWall — 평시 대형 LED 전광판 (/display, 2046×768 · 날씨 하늘 · 무드 예보)')">
+          <button type="button" class="shot-btn" onclick="openLightbox('assets/moodwall-display-real.png', 'MoodWall — 평시 대형 LED 전광판')">
             <div class="shot-frame wide-frame"><img src="assets/moodwall-display-real.png" alt="MoodWall 평시 대형 LED 전광판" /></div>
-            <span class="shot-cap">평시 전광판 (/display, 2046×768 · 날씨 하늘 · 무드 예보)</span>
+            <span class="shot-cap">평시 전광판 · 날씨 하늘 · 무드 예보</span>
           </button>
         </div>
         <div class="still-links">
           <span>현장 · 모바일 화면:</span>
-          <button type="button" onclick="openLightbox('assets/moodwall-led-photo.jpg', 'MoodWall — 전주대 도서관 실제 대형 LED 전광판 운영 현장 (학생 제출 구름 실시간 표시)')">도서관 LED 운영 현장 ↗</button>
-          <button type="button" onclick="openLightbox('assets/moodwall-student-real.png', 'MoodWall — 학생 QR 제출 화면 (/student)')">학생 QR 제출 화면 ↗</button>
+          <button type="button" onclick="openLightbox('assets/moodwall-led-photo.jpg', 'MoodWall — 도서관 대형 LED 운영 현장')">도서관 LED 운영 현장 ↗</button>
+          <button type="button" onclick="openLightbox('assets/moodwall-student-real.png', 'MoodWall — 학생 QR 제출 화면')">학생 QR 제출 화면 ↗</button>
         </div>
       </section>
 
       <section class="sub-block">
         <div class="sub-block-head">
           <h3>핵심 문제 정의와 해결</h3>
-          <span>도서관 대형 LED 현장 · 0원 운영 · 4인 팀 협업</span>
         </div>
 
         <article id="case-5" class="case-article">
@@ -2468,7 +2458,6 @@
       <section id="moodwall-roles" class="sub-block" style="scroll-margin-top:68px;">
         <div class="sub-block-head">
           <h3>4인 팀 역할 분담 구조</h3>
-          <span>4학년 2명 · 1학년 2명 · 영역별 책임 분리</span>
         </div>
         <div class="diagram-box">
           <svg viewBox="0 0 740 248" width="100%" xmlns="http://www.w3.org/2000/svg">
@@ -2547,7 +2536,6 @@
             <text x="672" y="225" font-size="8.6" text-anchor="middle" fill="#6b7280">함께 피드백</text>
           </svg>
         </div>
-        <p class="diagram-note">1학년 팀원들이 잡은 기본 배치 위에 프론트 디테일·LED 현장 최적화를 보완하고, 감정 모델 교체(SLM → Gemini → Claude Haiku)에도 깨지지 않도록 OpenAPI 계약 CI로 경계를 고정했습니다.</p>
       </section>
 
       <div class="detail-switch">
@@ -2563,11 +2551,9 @@
     <div class="wrap">
       <div class="detail-back-bar">
         <button type="button" class="back-btn" onclick="navigate('home')">← 프로젝트 목록으로</button>
-        <span style="color:var(--muted);">개발 · AI 활용 방식</span>
       </div>
 
       <h1 class="detail-title">개발 · AI 도구 쓰는 방식</h1>
-      <div class="detail-subtitle">겪으면서 직접 세운 검증 원칙 · 도구와 모델 분업 · 최종 교차 검증 루프</div>
       <p class="detail-intro">
         Fellomo와 MoodWall을 만들면서 AI 도구에 몇 번 데였습니다.
         주석만 보고 “안전하다”고 하거나, 맡은 일부만 보고 “남은 게 없다”고 끝내 버리거나, 현장 확인 없이 만든 인증을 다시 만들게 된 뒤부터는
@@ -2578,7 +2564,6 @@
       <section class="sub-block">
         <div class="sub-block-head">
           <h3>1. 내가 직접 맡는 일 vs AI 도구 역할 분업</h3>
-          <span>역할 분업 기준</span>
         </div>
         <div class="ai-role-grid">
           <div class="ai-role-card primary">
@@ -2604,7 +2589,6 @@
       <section class="sub-block">
         <div class="sub-block-head">
           <h3>2. 겪어 보고 직접 지시해 바꾼 습관 4가지</h3>
-          <span>AI에게 데인 실제 사례에서 나온 작업 규칙</span>
         </div>
         <ul class="intent-list">
           <li>
@@ -2629,8 +2613,7 @@
       <!-- Block 3: Workflow Pipeline Diagram -->
       <section class="sub-block">
         <div class="sub-block-head">
-          <h3>3. 실제 작업 흐름 (현장 확인 → 역할 분업 → 하네스 → 최종 교차 검증)</h3>
-          <span>규칙 문서 · 실행 훅 · 최종 총정리 교차 검증 루프</span>
+          <h3>3. 실제 작업 흐름</h3>
         </div>
         <div class="diagram-box">
           <svg viewBox="0 0 740 162" width="100%" xmlns="http://www.w3.org/2000/svg">
@@ -2684,11 +2667,10 @@
       <section class="sub-block">
         <div class="sub-block-head">
           <h3>4. 문제를 확인하고 닫는 방식</h3>
-          <span>직접 확인 → 원인 좁히기 → 수정 → 자동 검사 고정</span>
         </div>
         <ul class="d-list">
           <li><strong>실제 환경에서 먼저 눈으로 확인합니다</strong>: 도서관 2046×768 LED 앞에서의 구형 Chrome 80 깨짐·구름 끊김, 우즈베크어·베트남어 오역 대조, 62개 화면 배치·토스트 UX 모두 실제 화면과 출력에서 직접 확인한 뒤 고쳤습니다.</li>
-          <li><strong>확인한 것과 못 잰 것을 솔직히 구분합니다</strong>: 서류 자동화는 실제 건당 시간을 재지 않아 억지 수치를 붙이지 않고, 출시 전 부하 테스트나 현장 실기처럼 직접 확인한 범위만 결과로 적습니다.</li>
+          <li><strong>직접 잰 숫자만 남깁니다</strong>: 로컬 10만 건 부하 테스트, 브라우저 프로파일링, 테스트 스위트처럼 직접 재현해 숫자로 확인한 결과만 기준으로 삼습니다.</li>
           <li><strong>반복 실수는 자동 검사에 넣습니다</strong>: 7개 언어 키 누락, 화면 금지 문자열, OpenAPI 계약 깨짐, Redis 캐시 만료 후 DB 복원처럼 다시 터질 수 있는 항목은 테스트와 훅으로 묶어 뒀습니다.</li>
         </ul>
       </section>
