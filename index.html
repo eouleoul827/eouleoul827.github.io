@@ -2374,15 +2374,15 @@
       <div class="metric-strip">
         <div class="metric-cell">
           <div class="metric-num">메인 스레드 -78%</div>
-          <div class="metric-label">구름 30개 848→188ms (CPU 6x)<br/>GPU 애니메이션 · 시계 리렌더 분리</div>
+          <div class="metric-label">초당 점유 848→188ms/s (CPU 6x)<br/>비 단독 → 비+구름 30개 · GPU/memo</div>
         </div>
         <div class="metric-cell">
-          <div class="metric-num">5분 교체 QR</div>
-          <div class="metric-label">무인증 가벼운 참여<br/>외부 어뷰징 차단 타협</div>
+          <div class="metric-num">스냅샷 -93%</div>
+          <div class="metric-label">부분 인덱스 21.2→1.49ms (1만 건)<br/>PostgreSQL 단일 스택 · Procrastinate</div>
         </div>
         <div class="metric-cell">
           <div class="metric-num">도서관 실운영 · 0원</div>
-          <div class="metric-label">학기 중 전광판 실제 운영 (방학 휴지)<br/>도서관 PC Docker · Tailscale HTTPS</div>
+          <div class="metric-label">학기 중 전광판 운영 (방학 휴지)<br/>교내 PC · Tailscale Funnel HTTPS</div>
         </div>
         <div class="metric-cell">
           <div class="metric-num">48 + 16 · CI</div>
@@ -2394,7 +2394,7 @@
         <a href="#moodwall-roles"><b>역할</b> 4인 팀 구조도</a>
         <a href="#moodwall-why"><b>기획·생각</b> 왜 만들었나</a>
         <a href="#moodwall-screens"><b>전광판 화면</b> 2046×768 송출 2종</a>
-        <a href="#mw-case-1"><b>01</b> 0원 운영 · 배포</a>
+        <a href="#mw-case-1"><b>01</b> 0원 운영 · 백엔드 경량화</a>
         <a href="#mw-case-2"><b>02</b> 대형 LED 최적화 · 협업</a>
       </nav>
 
@@ -2489,7 +2489,7 @@
         </div>
         <p class="intent-lead">
           학교 도서관 대형 전광판은 원래 시험기간 개방 안내나 홍보영상만 띄우는 일방적인 화면이었습니다.
-          학생들이 직접 글을 올리고 함께 채워 가는 참여형 화면으로 바꾸려고 학부 연구생 4인 팀으로 만들어, 도서관에 설치해 학기 중 실제 운영했습니다.
+          학생들이 직접 글을 올리고 함께 채워 가는 참여형 화면으로 바꾸려고 학부 연구생 4인 팀으로 만들었습니다.
         </p>
         <ul class="intent-list">
           <li>
@@ -2522,45 +2522,45 @@
         </div>
 
         <article id="mw-case-1" class="case-article">
-          <div class="case-kicker">01 · 0원 운영 · 도서관 배포</div>
-          <h4 class="case-h4">서버 예산 없이 도서관 PC에 0원으로 띄우고, 직원이 바로 켜고 끄게 만들기</h4>
+          <div class="case-kicker">01 · 0원 운영 · 백엔드 경량화</div>
+          <h4 class="case-h4">예산·교내망 제약 속에서 도서관 PC 1대로 0원 운영하기</h4>
 
           <div class="diagram-box">
             <svg viewBox="0 0 700 94" width="100%" xmlns="http://www.w3.org/2000/svg">
               <defs><marker id="arrMw1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#374151"/></marker></defs>
               <rect x="6" y="12" width="206" height="68" rx="6" fill="#ffffff" stroke="#9ca3af"/>
-              <text x="109" y="34" font-size="9.6" font-weight="800" text-anchor="middle" fill="#111827">1. 5분 교체 서명 QR</text>
-              <text x="109" y="52" font-size="8.2" text-anchor="middle" fill="#4b5563">무인증 가벼운 참여 + 외부 어뷰징 차단</text>
+              <text x="109" y="34" font-size="9.5" font-weight="800" text-anchor="middle" fill="#111827">1. 5분 교체 서명 QR</text>
+              <text x="109" y="52" font-size="8.1" text-anchor="middle" fill="#4b5563">무인증 가벼운 참여 + 외부 어뷰징 차단</text>
               <line x1="212" y1="46" x2="240" y2="46" stroke="#374151" stroke-width="1.2" marker-end="url(#arrMw1)"/>
 
               <rect x="244" y="12" width="212" height="68" rx="6" fill="#eff6ff" stroke="#2563eb"/>
-              <text x="350" y="34" font-size="9.6" font-weight="800" text-anchor="middle" fill="#2563eb">2. 도서관 PC 0원 서버</text>
-              <text x="350" y="52" font-size="8.2" text-anchor="middle" fill="#374151">Docker Compose · Tailscale 고정 HTTPS</text>
+              <text x="350" y="34" font-size="9.5" font-weight="800" text-anchor="middle" fill="#2563eb">2. PG 단일 스택 · SSE·ACK</text>
+              <text x="350" y="52" font-size="8.1" text-anchor="middle" fill="#374151">Procrastinate 큐 · 부분 인덱스 -93%</text>
               <line x1="456" y1="46" x2="484" y2="46" stroke="#374151" stroke-width="1.2" marker-end="url(#arrMw1)"/>
 
               <rect x="488" y="12" width="206" height="68" rx="6" fill="#f9fafb" stroke="#374151"/>
-              <text x="591" y="34" font-size="9.6" font-weight="800" text-anchor="middle" fill="#111827">3. 직원용 원클릭 실행기</text>
-              <text x="591" y="52" font-size="8.2" text-anchor="middle" fill="#4b5563">송출·설정 분리 · 아이콘 하나로 시작/종료</text>
+              <text x="591" y="34" font-size="9.5" font-weight="800" text-anchor="middle" fill="#111827">3. 교내 PC 0원 배포 · 실행기</text>
+              <text x="591" y="52" font-size="8.1" text-anchor="middle" fill="#4b5563">Docker · Tailscale HTTPS · 원클릭 실행</text>
             </svg>
           </div>
 
           <div class="d-sec">
             <div class="d-sec-title">문제 정의</div>
             <p class="d-para">
-              재학생 본인인증을 붙이면 지나가다 한 줄 남기는 가벼운 참여가 깨지고, 반대로 아무 장치가 없으면 외부 어뷰징이 가능했습니다. 또 학교 프로젝트라 유료 클라우드 서버·도메인 예산이 없었고, <strong>비개발자 도서관 직원</strong>이 매일 직접 켜고 끌 수 있어야 했습니다.
+              초기에는 학교 측에서 재학생만 이용할 수 있게 하자는 요구가 있었지만, 학번·본인인증을 붙이면 지나가다 한 줄 남기는 가벼운 참여가 깨지고 반대로 아무 장치가 없으면 외부 어뷰징이 가능했습니다. 또 유료 클라우드·도메인 예산 없이 <strong>포트포워딩·고정 IP가 안 되는 교내 도서관 PC 1대</strong>에 올려야 했고, <strong>비개발자 도서관 직원</strong>이 매일 직접 켜고 끌 수 있어야 했습니다.
             </p>
           </div>
 
           <div class="d-sec">
             <div class="d-sec-title">해결 과정과 판단</div>
             <ul class="d-list">
-              <li><strong>5분 교체 서명 QR로 참여·보안 타협</strong>: 인증 대신 <strong>5분마다 교체되는 서명 QR(유효 10분)</strong>을 도입해 현장에 있는 학생만 가볍게 참여할 수 있게 팀과 관계자를 설득했습니다.</li>
-              <li><strong>도서관 PC + Tailscale Funnel 0원 운영</strong>: 도서관 상시 PC에 API·DB·워커를 <strong>Docker Compose</strong>로 묶고 <strong>Tailscale Funnel</strong>로 무료 고정 HTTPS를 연결해 서버·도메인 비용을 0원으로 맞췄습니다.</li>
-              <li><strong>송출·설정 화면 분리와 원클릭 실행기</strong>: 전광판 송출 화면과 설정 화면을 나누고, 도서관 직원이 바탕화면 아이콘 하나로 서비스를 켜고 끌 수 있는 원클릭 실행기를 만들었습니다.</li>
+              <li><strong>5분 교체 서명 QR로 참여·보안 타협</strong>: 지나가며 바로 참여하는 취지를 살려야 한다고 학교 측에 의견을 내고, 인증 대신 <strong>5분마다 교체되는 서명 QR(유효 10분)</strong>로 현장 방문자만 올릴 수 있게 타협안을 조율했습니다.</li>
+              <li><strong>PostgreSQL 단일 스택(Procrastinate · 부분 인덱스) &amp; SSE·ACK</strong>: 도서관 PC 1대 운영 환경에서 관리 컴포넌트를 줄이려고 별도 Redis 브로커 없이 PostgreSQL 기반 <strong>Procrastinate</strong> 비동기 워커로 AI 추론을 API에서 분리했습니다. 전광판 스냅샷 조회에는 노출 대상 전용 <strong>부분 인덱스</strong>를 걸어 1만 건 기준 Full Scan+정렬 <strong>21.2ms → 필요한 40행만 PK 조회 1.49ms(-93%)</strong>로 단축했고, 15초 단독 재생은 <strong>SSE + 완료 ACK + 단절 시 스냅샷 재동기화</strong>로 메시지 유실을 막았습니다.</li>
+              <li><strong>교내망 제약 해결(Tailscale Funnel) + 직원용 원클릭 실행기</strong>: 도서관 PC에 API·DB·워커를 <strong>Docker Compose</strong>로 묶고, 포트포워딩·고정 IP 없는 교내망에서 <strong>Tailscale Funnel</strong>로 무료 고정 HTTPS를 연결했습니다. 송출·설정 화면을 분리하고 바탕화면 아이콘 하나로 켜고 끄는 원클릭 실행기를 만들었습니다.</li>
             </ul>
           </div>
           <div class="cond-box">
-            <strong>운영</strong> · 전주대 도서관 상시 PC에 설치해 학기 중 실제 운영(현재 방학 중 휴지) · 별도 서버·도메인 비용 0원 유지
+            <strong>운영 · 검증</strong> · PostgreSQL 17 합성 1만 건 <code>EXPLAIN ANALYZE</code> 스냅샷 조회 <strong>21.2ms → 1.49ms(-93%)</strong> · 도서관 상시 PC 설치 후 별도 서버·도메인 비용 0원 유지
           </div>
         </article>
 
@@ -2576,7 +2576,7 @@
 
               <rect x="241" y="12" width="218" height="68" rx="6" fill="#eff6ff" stroke="#2563eb"/>
               <text x="350" y="34" font-size="9.5" font-weight="800" text-anchor="middle" fill="#2563eb">구름 끊김 개선 (-78%)</text>
-              <text x="350" y="52" font-size="8.2" text-anchor="middle" fill="#374151">GPU transform·opacity · React.memo</text>
+              <text x="350" y="52" font-size="8.2" text-anchor="middle" fill="#374151">Web Animations · React.memo</text>
 
               <rect x="476" y="12" width="218" height="68" rx="6" fill="#f9fafb" stroke="#9ca3af"/>
               <text x="585" y="34" font-size="9.5" font-weight="800" text-anchor="middle" fill="#111827">현장 시인성 · 계약 CI</text>
@@ -2587,7 +2587,7 @@
           <div class="d-sec">
             <div class="d-sec-title">문제 정의</div>
             <p class="d-para">
-              실제 2046×768 도서관 LED에 띄워 보니 HDMI 직결이 안 돼 구형 브라우저(<strong>NovaStar TU15Pro, Chromium 80~86</strong>)를 써야 했고, <code>aspect-ratio</code> 미지원으로 QR 박스가 무한 리사이즈됐습니다. 또 1초 시계 갱신마다 구름이 같이 다시 그려져 화면이 끊겼고, 4인 협업 중 감정 모델이 두 번 바뀌는 연동 부담도 있었습니다.
+              실제 2046×768 도서관 LED에 띄워 보니 HDMI 직결이 안 돼 구형 브라우저(<strong>NovaStar TU15Pro, Chromium 80~86</strong>)를 써야 했고, <code>aspect-ratio</code> 미지원으로 QR 박스가 무한 리사이즈됐습니다. 또 1초 시계 갱신과 반복 애니메이션이 메인 스레드 스타일 재계산을 유발해 화면이 끊겼고, 4인 협업 중 감정 모델이 두 번 바뀌는 연동 부담도 있었습니다.
             </p>
           </div>
 
@@ -2595,13 +2595,13 @@
             <div class="d-sec-title">해결 과정과 판단</div>
             <ul class="d-list">
               <li><strong>구형 Chrome 80 호환 · 원격 페어링</strong>: Chrome 80 호환 빌드와 폴리필, <code>aspect-ratio</code> 폴백을 넣고, 키보드가 없는 전광판 플레이어를 위해 URL 해시 원격 페어링을 붙였습니다.</li>
-              <li><strong>구름 끊김 개선 · 현장 LED 시인성 조정</strong>: 매 프레임 JS로 움직이던 구름을 GPU 가속 CSS 애니메이션(<code>transform·opacity</code>)으로 바꾸고 1초 시계와 <code>React.memo</code>로 분리해 메인 스레드 점유를 줄였습니다(CPU 6배 감속 기준 <strong>초당 848ms → 구름 30개 동시 188ms</strong>). 현장 LED 앞에서 1학년 팀원들과 글씨 크기·구름 대비·날씨 하늘·제이제이 컬러 QR을 직접 다시 맞췄습니다.</li>
+              <li><strong>구름 끊김 개선 · 현장 LED 시인성 조정</strong>: 반복 움직임을 GPU 가속 <code>Web Animations(transform·opacity)</code>로 옮기고 1초 시계와 <code>React.memo</code>로 분리해, CPU 6배 감속 기준 초당 메인 스레드 점유를 <strong>비 효과 단독 848ms/s → 비+구름 30개 동시 188ms/s(-78%)</strong>로 줄였습니다. 현장 LED 앞에서 1학년 팀원들과 글씨 크기·구름 대비·날씨 하늘·제이제이 컬러 QR을 직접 다시 맞췄습니다.</li>
               <li><strong>모델 교체에도 안 깨지는 계약 CI</strong>: 감정 모델이 두 번 바뀌는(SLM → Gemini → Claude Haiku) 동안 OpenAPI·JSON Schema 계약 CI로 프론트·백엔드 인터페이스를 고정했습니다.</li>
             </ul>
           </div>
 
           <div class="cond-box">
-            <strong>실기 · CI 검증</strong> · 실제 도서관 <strong>NovaStar TU15Pro 2046×768 LED 패널</strong>에서 페어링·QR·15초 재생·구름 흐름 확인 · DB 부분 인덱스 보완(1만 건 21.2ms→1.49ms) · 백엔드 <strong>48 pytest</strong> + 프론트 <strong>16 Vitest</strong> + OpenAPI 계약 CI 통과
+            <strong>실기 · CI 검증</strong> · 실제 도서관 <strong>NovaStar TU15Pro 2046×768 LED 패널</strong>에서 페어링·QR·15초 재생·구름 흐름 확인 · 백엔드 <strong>48 pytest</strong> + 프론트 <strong>16 Vitest</strong> + OpenAPI 계약 CI 통과
           </div>
         </article>
       </section>
