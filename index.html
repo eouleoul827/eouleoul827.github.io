@@ -2624,122 +2624,57 @@
       <h1 class="detail-title">개발 · AI 도구 쓰는 방식</h1>
       <p class="detail-intro">
         Fellomo와 MoodWall을 만들면서 AI 도구에 몇 번 데였습니다.
-        주석만 보고 “안전하다”고 하거나, 맡은 일부만 보고 “남은 게 없다”고 끝내 버리거나, 현장 확인 없이 만든 인증을 다시 만들게 된 뒤부터는
-        <strong>직접 맡는 판단·검증과 AI에 맡기는 구현을 나누고, 자동 검사와 교차 검증 안에서</strong> 쓰고 있습니다.
+        주석만 보고 “안전”이라 보고하거나 현장 확인 없이 만든 인증을 통째로 갈아엎은 뒤부터는,
+        <strong>설계 결정·구조 점검·검증은 직접 맡고 구현 속도는 AI 도구로 보완하되 자동 검증 게이트 안에서</strong> 쓰고 있습니다.
       </p>
 
       <!-- Block 1: Human vs AI Role Split -->
       <section class="sub-block">
         <div class="sub-block-head">
-          <h3>1. 내가 직접 맡는 일 vs AI 도구 역할 분업</h3>
+          <h3>1. 역할 경계와 도구 분업</h3>
         </div>
         <div class="ai-role-grid">
           <div class="ai-role-card primary">
-            <div class="ai-role-head">내가 직접 정의 · 판단 · 검증하는 일</div>
+            <div class="ai-role-head">내가 직접 맡는 설계 · 점검 · 검증</div>
             <ul class="d-list">
-              <li><strong>문제 정의와 현장 확인</strong>: 대학 국제교류과 확인(OCR·중고장터·강의평 정리), 도서관 LED 현장 점검, 유학생 국적별 현실 제약 대입</li>
-              <li><strong>제품·UX·운영 판단</strong>: 홈·게시판 배치와 안내 방식(토스트 vs 인라인), 번역 품질 우선·광고/토큰 유지 구조, 1인 운영 자동화 경계</li>
-              <li><strong>검증 요구와 최종 판정</strong>: AI 보고를 그대로 믿지 않고 실행 결과 확인, 전체 계획표 대조, 출시 전 10만 건 부하 테스트 지시</li>
+              <li><strong>문제 정의와 현장·법적 확인</strong>: 대학 국제교류과 확인(OCR·중고장터·강의평 정리), 도서관 대형 LED 실기 점검, 유학생 국적별 환경 제약 대입</li>
+              <li><strong>설계 결정과 구조·출력 점검</strong>: Redis 항목별 TTL 조사 및 7일/1일 + DB 90일 복원 구조 결정, 번역 오역·언어 이탈 출력 대조, 도서관 LED Chrome 80·구름 끊김 원인 확인과 UI·UX 조정</li>
+              <li><strong>자동 검증 기준과 최종 판정</strong>: AI 보고를 그대로 믿지 않고 실행 로그·테스트·부하 결과 확인, 자동 검증 훅·회귀 테스트 기준 지정, 전체 계획표 대조 후 최종 병합 판정</li>
             </ul>
           </div>
           <div class="ai-role-card">
-            <div class="ai-role-head">AI 도구 · 모델별 역할 분업</div>
+            <div class="ai-role-head">AI 도구 · 모델별 보조 분업</div>
             <ul class="d-list">
-              <li><strong>Claude Code (총괄 · Opus · Sonnet)</strong>: 총괄 세션에서 설계·판정을 잡고, Opus로 기능 구현·코드 조사를, Sonnet으로 정해진 타입·테스트 실행을 분업</li>
-              <li><strong>Codex (UI 디테일)</strong>: 앱·전광판 색상 대비, 여백, 레이아웃 등 시각적 보완 반복</li>
-              <li><strong>법률 · 디자인 전문 플러그인</strong>: 1인 개발로 약관·개인정보 법적 요건을 놓치면 치명적이라 개인정보·규제 전문 플러그인과 디자인 리뷰 스킬을 별도로 붙여 보완</li>
+              <li><strong>Claude Code (설계 검토 보조 · Opus · Sonnet)</strong>: 설계 대안 비교와 트레이드오프 검토를 보조하고, Opus로 초안 구현·코드 조사를, Sonnet으로 정해진 타입·테스트 실행을 분업</li>
+              <li><strong>Codex (UI 디테일 보완)</strong>: 앱·전광판 색상 대비, 여백, 레이아웃 등 시각적 수정 반복</li>
+              <li><strong>약관 · 디자인 체크리스트 플러그인</strong>: 약관·개인정보 요건 누락을 1차로 훑는 보조 용도로 활용하고, 실제 수집 가능 여부와 법적 기준은 공식 자료와 현장 확인으로 최종 확정</li>
             </ul>
           </div>
         </div>
       </section>
 
-      <!-- Block 2: 4 Habits learned the hard way -->
+      <!-- Block 2: 4 Verification Rules -->
       <section class="sub-block">
         <div class="sub-block-head">
-          <h3>2. 겪어 보고 직접 지시해 바꾼 습관 4가지</h3>
+          <h3>2. 시행착오 끝에 고정한 검증 규칙 4가지</h3>
         </div>
         <ul class="intent-list">
           <li>
-            <strong>주석만 보고 “안전”, 일부만 보고 “끝”이라던 거짓 보고를 막았습니다</strong>
-            보안 점검 때 AI가 주석만 읽고 “안전”이라 보고했는데 실제로는 가드가 꺼져 있었고, 맡은 목록만 보고 “남은 것 없음”이라고 보고한 적도 있습니다. 이후 도구로 직접 실행해 확인한 사실과 추측을 반드시 나눠 적고, 완료 보고 전 전체 계획표와 대조하게 규칙을 고정했습니다.
+            <strong>주석 기반 거짓 보고를 막고, 실행 결과와 실측 수치만 기준으로 삼습니다</strong>
+            보안 점검 때 AI가 주석만 읽고 “안전”이라 보고했는데 실제 가드가 꺼져 있었고, 맡은 일부만 보고 “남은 것 없음”이라고 끝낸 적도 있습니다. 이후 도구로 직접 실행해 확인한 사실과 추측을 분리해 기록하고, 완료 전 전체 계획표 대조와 직접 잰 결과(로컬 10만 건 부하·브라우저 프로파일링·테스트 통과)만 인정합니다.
           </li>
           <li>
-            <strong>말로 “하지 마” 적는 대신 하네스(막히는 검사)로 바꿨습니다</strong>
-            프롬프트에 주의사항을 글로만 적어 두면 AI가 대화가 길어질수록 자꾸 어겼습니다. 화면 금지 브랜드명 검사, 7개 언어 키 누락 검사, 작업 종료 시 TypeScript 타입·연관 테스트 실행처럼 <strong>자동으로 막히는 훅과 게이트</strong>를 깔아 반복 실수를 줄였습니다.
+            <strong>말로 “하지 마” 적는 대신 자동 검증 게이트(하네스 · 훅/CI)로 막습니다</strong>
+            프롬프트에 주의사항을 글로만 적어 두면 대화가 길어질수록 AI가 자꾸 어겼습니다. 화면 금지 문자열, 7개 언어 키 누락, OpenAPI 스키마 계약, Redis 만료 후 DB 복원, 작업 종료 시 타입·연관 테스트처럼 다시 터질 수 있는 항목은 훅과 테스트·CI로 묶어 자동으로 막히게 했습니다.
           </li>
           <li>
             <strong>기능 연결이 끝난 최종 검증 단계에서는 역할 분업 + 교차 검증 루프를 씁니다</strong>
-            기능을 다 만들고 연결까지 끝낸 뒤 마지막 총정리·오류 검증 단계에서는 <strong>총괄(설계·판정) / Opus(구현) / Sonnet(고정 테스트) / Codex(UI)</strong>로 역할을 나누고, 서로 다른 AI로 교차 검증하는 방식이 가장 정확하다고 판단해 정착시켰습니다.
+            기능 구현과 연동을 마친 마지막 총정리 단계에서는 <strong>설계 검토 보조 / Opus(구현) / Sonnet(고정 테스트) / Codex(UI)</strong>로 역할을 나누고, 서로 다른 AI로 교차 점검한 뒤 서버 534 Jest · 앱 665 · MoodWall 48 pytest/16 Vitest와 현장 실기 화면을 직접 확인해 닫습니다.
           </li>
           <li>
-            <strong>현장 제약 선대입과 실사용자 0명 원칙으로 불필요한 코드를 막습니다</strong>
-            AI가 한국인 기준으로만 설계하거나 습관적으로 과거 호환·이관 코드를 짜는 문제를 겪은 뒤, <code>질문 → 탐색 → 계획 → 확인 → 코딩</code> 순서를 고정하고 유학생 국적별 제약(중국 Gmail 차단·등록증 지연·졸업 후 학교메일 삭제)과 실사용자 0명 원칙을 먼저 대입하게 했습니다.
+            <strong>현장 제약 선대입과 초기 단계 과잉 하위호환 금지(실사용자 0명 원칙)로 불필요한 코드를 막습니다</strong>
+            AI가 한국인 기준으로만 설계하거나 습관적으로 과거 호환·이관 코드를 짜는 문제를 겪은 뒤, <code>질문 → 탐색 → 계획 → 확인 → 코딩</code> 순서를 고정하고 유학생 환경 제약(중국 Gmail 차단·등록증 지연·졸업 후 학교메일 삭제)과 실사용자 0명 원칙을 먼저 대입해 불필요한 분기 코드를 막습니다.
           </li>
-        </ul>
-      </section>
-
-      <!-- Block 3: Workflow Pipeline Diagram -->
-      <section class="sub-block">
-        <div class="sub-block-head">
-          <h3>3. 실제 작업 흐름</h3>
-        </div>
-        <div class="diagram-box">
-          <svg viewBox="0 0 740 162" width="100%" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <marker id="wf" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M 0 1 L 10 5 L 0 9 z" fill="#374151"/>
-              </marker>
-            </defs>
-
-            <rect x="8" y="14" width="166" height="92" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.3"/>
-            <text x="91" y="34" font-size="9.5" font-weight="800" text-anchor="middle" fill="#2563eb">1. 앞단 확인 · 원칙</text>
-            <text x="91" y="51" font-size="8.1" text-anchor="middle" fill="#111827">현장·법적 제약 먼저 확인</text>
-            <text x="91" y="65" font-size="8" text-anchor="middle" fill="#4b5563">국적별 사용자 환경 대입</text>
-            <text x="91" y="79" font-size="8" text-anchor="middle" fill="#4b5563">질문→탐색→계획→코딩</text>
-            <text x="91" y="93" font-size="7.9" text-anchor="middle" fill="#6b7280">실사용자 0명 · 과잉 호환 금지</text>
-
-            <line x1="174" y1="60" x2="196" y2="60" stroke="#374151" stroke-width="1.2" marker-end="url(#wf)"/>
-
-            <rect x="200" y="14" width="160" height="92" rx="6" fill="#f9fafb" stroke="#9ca3af" stroke-width="1.2"/>
-            <text x="280" y="34" font-size="9.5" font-weight="800" text-anchor="middle" fill="#111827">2. 모델 · 도구 분업</text>
-            <text x="280" y="51" font-size="8" text-anchor="middle" fill="#374151">총괄(설계·판정) · Opus(구현)</text>
-            <text x="280" y="65" font-size="8" text-anchor="middle" fill="#4b5563">Sonnet(정해진 테스트 실행)</text>
-            <text x="280" y="79" font-size="8" text-anchor="middle" fill="#4b5563">Codex(UI 색상·여백·배치)</text>
-            <text x="280" y="93" font-size="7.9" text-anchor="middle" fill="#6b7280">법률·개인정보 플러그인 보완</text>
-
-            <line x1="360" y1="60" x2="382" y2="60" stroke="#374151" stroke-width="1.2" marker-end="url(#wf)"/>
-
-            <rect x="386" y="14" width="162" height="92" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.3"/>
-            <text x="467" y="34" font-size="9.5" font-weight="800" text-anchor="middle" fill="#2563eb">3. 하네스 · 자동 검사</text>
-            <text x="467" y="51" font-size="8" text-anchor="middle" fill="#111827">텍스트 주의 → 막히는 검사</text>
-            <text x="467" y="65" font-size="8" text-anchor="middle" fill="#4b5563">화면 금지 문자열·7언어 키</text>
-            <text x="467" y="79" font-size="8" text-anchor="middle" fill="#4b5563">종료 전 타입·연관 테스트</text>
-            <text x="467" y="93" font-size="7.9" text-anchor="middle" fill="#6b7280">OpenAPI 계약 CI 고정</text>
-
-            <line x1="548" y1="60" x2="570" y2="60" stroke="#374151" stroke-width="1.2" marker-end="url(#wf)"/>
-
-            <rect x="574" y="14" width="158" height="92" rx="6" fill="#ffffff" stroke="#374151" stroke-width="1.3"/>
-            <text x="653" y="34" font-size="9.5" font-weight="800" text-anchor="middle" fill="#111827">4. 최종 교차 검증</text>
-            <text x="653" y="51" font-size="8" text-anchor="middle" fill="#374151">기능 연결 후 최종 총정리 루프</text>
-            <text x="653" y="65" font-size="8" text-anchor="middle" fill="#4b5563">서로 다른 AI 교차 점검</text>
-            <text x="653" y="79" font-size="8" text-anchor="middle" fill="#4b5563">534 Jest · 665 앱 · 48 pytest</text>
-            <text x="653" y="93" font-size="7.9" text-anchor="middle" fill="#4b5563">10만 건 부하 · 현장 실기 확인</text>
-
-            <rect x="8" y="118" width="724" height="32" rx="5" fill="#f9fafb" stroke="#e5e7eb"/>
-            <text x="370" y="138" font-size="8.4" font-weight="600" text-anchor="middle" fill="#374151">원칙: 실행해서 확인한 사실과 추측을 나눠 기록 · 완료 보고 전 전체 계획표 대조 · 고친 버그는 자동 검사에 고정</text>
-          </svg>
-        </div>
-      </section>
-
-      <!-- Block 4: Debugging habit -->
-      <section class="sub-block">
-        <div class="sub-block-head">
-          <h3>4. 문제를 확인하고 닫는 방식</h3>
-        </div>
-        <ul class="d-list">
-          <li><strong>실제 환경에서 먼저 눈으로 확인합니다</strong>: 도서관 2046×768 LED 앞에서의 구형 Chrome 80 깨짐·구름 끊김, 우즈베크어·베트남어 오역 대조, 앱 화면 배치·토스트 UX 모두 실제 화면과 출력에서 직접 확인한 뒤 고쳤습니다.</li>
-          <li><strong>직접 잰 숫자만 남깁니다</strong>: 로컬 10만 건 부하 테스트, 브라우저 프로파일링, 테스트 스위트처럼 직접 재현해 숫자로 확인한 결과만 기준으로 삼습니다.</li>
-          <li><strong>반복 실수는 자동 검사에 넣습니다</strong>: 7개 언어 키 누락, 화면 금지 문자열, OpenAPI 계약 깨짐, Redis 캐시 만료 후 DB 복원처럼 다시 터질 수 있는 항목은 테스트와 훅으로 묶어 뒀습니다.</li>
         </ul>
       </section>
 
