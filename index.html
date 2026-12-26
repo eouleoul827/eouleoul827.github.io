@@ -1048,7 +1048,7 @@
 
     .meta-row b { color: var(--ink); font-weight: 600; }
     .meta-row .sub { color: var(--muted); font-size: 13px; }
-    .meta-row .date { color: var(--subtle); font-size: 12.5px; white-space: nowrap; flex-shrink: 0; }
+    .meta-row .date { color: var(--muted); font-size: 12.5px; white-space: nowrap; flex-shrink: 0; }
 
     .stack-row {
       display: grid;
@@ -1529,6 +1529,64 @@
 
     .cond-box strong { color: var(--ink); font-weight: 600; }
 
+    .d-para + .d-para { margin-top: 10px; }
+
+    /* 사례 요약: 휴대폰에서는 세로로 쌓인다 */
+    .flow-steps {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 26px;
+      margin: 4px 0 20px;
+    }
+
+    .flow-steps li {
+      position: relative;
+      border: 1px solid var(--line-dark);
+      border-radius: 10px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .flow-steps li + li::before {
+      content: '→';
+      position: absolute;
+      left: -20px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .flow-steps span { font-size: 12.5px; color: var(--muted); font-weight: 600; }
+    .flow-steps b { font-size: 15px; color: var(--ink); letter-spacing: -0.02em; line-height: 1.45; }
+    .flow-steps em { font-style: normal; font-size: 13.2px; color: var(--body); line-height: 1.55; }
+    .flow-steps li.on { border-color: var(--accent); background: var(--accent-soft); }
+    .flow-steps li.on span { color: var(--accent); }
+
+    /* 기획 · 화면 · 서버 */
+    .layers { border-top: 1px solid var(--line); }
+    .layer {
+      display: grid;
+      grid-template-columns: 74px 1fr;
+      gap: 14px;
+      padding: 13px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .layer-k { font-size: 14px; font-weight: 700; color: var(--accent); line-height: 1.72; }
+    .layer p { font-size: 14.3px; color: var(--body); line-height: 1.72; }
+    .layer p strong { color: var(--ink); font-weight: 700; }
+    .phone-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin: 18px auto 0;
+      max-width: 760px;
+      align-items: start;
+    }
+
     /* Bottom project switcher */
     .detail-switch {
       margin-top: 48px;
@@ -1625,7 +1683,18 @@
       .admin-grid { grid-template-columns: 1fr; }
       .moodwall-grid { grid-template-columns: 1fr; }
       .shot-frame.student-aspect { max-width: 220px; }
-      .plain-table { display: block; overflow-x: auto; }
+      .plain-table { display: block; }
+      .plain-table thead { display: none; }
+      .plain-table tbody, .plain-table tr, .plain-table td { display: block; width: 100%; }
+      .plain-table tr { padding: 12px 0; border-bottom: 1px solid var(--line); }
+      .plain-table td { padding: 2px 0; border: none; }
+      .flow-steps { grid-template-columns: 1fr; gap: 24px; }
+      .flow-steps li + li::before { content: '↓'; left: 50%; top: -14px; transform: translate(-50%, -50%); }
+      .layer { grid-template-columns: 1fr; gap: 2px; }
+      .phone-grid-3 { display: flex; overflow-x: auto; gap: 12px; padding-bottom: 6px; scroll-snap-type: x proximity; }
+      .phone-grid-3 .shot-btn { flex: 0 0 68%; scroll-snap-align: start; }
+      .diagram-box svg { min-width: 860px; }
+      .diagram-box::before { content: '옆으로 밀어서 볼 수 있습니다 →'; display: block; position: sticky; left: 0; font-size: 12.5px; color: var(--muted); margin-bottom: 8px; }
       .nav { gap: 10px; font-size: 12.2px; }
     }
   </style>
@@ -1652,7 +1721,7 @@
       <section class="home-hero" aria-label="소개">
         <div>
           <h1 class="home-name">임철건</h1>
-          <div class="home-role">신입 풀스택 개발자</div>
+          <div class="home-role">신입 프로덕트 엔지니어 · 기획 · 프론트 · 백엔드</div>
         </div>
         <div>
           <p class="home-bio">
@@ -1722,7 +1791,7 @@
                 전주대 도서관 2046×768 대형 LED 전광판에 설치해 학기 중 실제 운영한 실시간 익명 감정 공유 서비스입니다. 백엔드·프론트 최적화와 현장 배포를 맡았습니다.
               </p>
               <div class="card-foot">
-                <span>React 19 · FastAPI · PostgreSQL 17 · SSE · Docker</span>
+                <span>React 19 · FastAPI · PostgreSQL 16 · SSE · Docker</span>
                 <a href="https://github.com/eouleoul827/moodwall" target="_blank" rel="noopener" class="card-ext" onclick="event.stopPropagation()">GitHub ↗</a>
               </div>
             </div>
@@ -1827,28 +1896,28 @@
       </div>
 
       <div class="metric-strip cols-3">
-        <div class="metric-cell">
-          <div class="metric-num">7개 언어 번역</div>
-          <div class="metric-label">제목 무료 사전번역 · 본문 선택<br/>Gemini 3.5 Flash-Lite · 오역 기준 정리</div>
-        </div>
-        <div class="metric-cell">
-          <div class="metric-num">하루 1시간 운영 목표</div>
-          <div class="metric-label">신고·서류 AI 1차 자동화<br/>AI 비용·손익 대시보드</div>
-        </div>
-        <a href="#fellomo-verify" class="metric-cell">
-          <div class="metric-num"><span>10만 건 부하 검증</span><span class="metric-jump">근거 ↓</span></div>
-          <div class="metric-label">BullMQ 동시성 4→8 (대기 p95 5,622→6ms)<br/>서버 534 Jest · 앱 665 자동 테스트</div>
+        <a href="#case-1" class="metric-cell">
+          <div class="metric-num"><span>만든 인증을 버림</span><span class="metric-jump">01 ↓</span></div>
+          <div class="metric-label">학교에 물어본 뒤 2만 5천 줄 삭제<br/>신분증 대신 재학증명서로</div>
+        </a>
+        <a href="#case-2" class="metric-cell">
+          <div class="metric-num"><span>글 검사 약 100원 → 18원</span><span class="metric-jump">02 ↓</span></div>
+          <div class="metric-label">글 하나를 검사하는 AI 값<br/>출시 전, 요금표로 계산한 값</div>
+        </a>
+        <a href="#case-3" class="metric-cell">
+          <div class="metric-num"><span>글에서 열리는 채팅방</span><span class="metric-jump">03 ↓</span></div>
+          <div class="metric-label">한 명만 와도 바로 열림<br/>기획부터 화면, 서버까지</div>
         </a>
       </div>
 
       <nav class="toc-strip" aria-label="Fellomo 상세 목차">
         <a href="#fellomo-why"><b>배경</b> 계기·현황</a>
-        <a href="#fellomo-screens"><b>동작·화면</b> 앱 시연 · 관리자 웹</a>
-        <a href="#case-1"><b>01</b> 번역 비용·품질</a>
-        <a href="#case-2"><b>02</b> 1인 운영 자동화</a>
-        <a href="#case-3"><b>03</b> 현장 확인·범위 정리</a>
-        <a href="#case-4"><b>04</b> 앱 화면·UX 정리</a>
-        <a href="#fellomo-tradeoffs"><b>판단</b> 덜어낸 기능</a>
+        <a href="#fellomo-screens"><b>화면</b> 앱 시연 · 관리자 웹</a>
+        <a href="#case-1"><b>01</b> 버린 인증</a>
+        <a href="#case-2"><b>02</b> AI 비용</a>
+        <a href="#case-3"><b>03</b> 글에서 채팅방</a>
+        <a href="#case-4"><b>04</b> 국기</a>
+        <a href="#fellomo-tradeoffs"><b>판단</b> 덜어낸 것 · 운영</a>
         <a href="#fellomo-arch"><b>구조</b> 시스템·보안</a>
         <a href="#fellomo-verify"><b>검증</b> 부하·테스트</a>
       </nav>
@@ -1865,7 +1934,7 @@
         <ul class="intent-list">
           <li>
             <strong>현재 상태 — 기능 개발·검증 완료, 2027년 2월 개강 전 공개 예정</strong>
-            핵심 기능 개발과 서버 534·앱 665 자동 테스트, 로컬 10만 건 부하 점검까지 마쳤습니다. 공개 전 유휴 비용을 줄이려고 AWS ECS를 잠시 내려 두었으며, 운영 서버 재가동과 <strong>Android·iOS 스토어 심사 후 개강 시점에 동시 공개</strong>할 예정입니다.
+            핵심 기능 개발과 로컬 10만 건 부하 점검까지 마쳤습니다. 공개 전 유휴 비용을 줄이려고 AWS ECS를 잠시 내려 두었으며, 운영 서버 재가동과 <strong>Android·iOS 스토어 심사 후 개강 시점에 동시 공개</strong>할 예정입니다.
           </li>
         </ul>
       </section>
@@ -1915,199 +1984,118 @@
         </div>
       </section>
 
-      <!-- 4 AUTHENTIC USER-DRIVEN PROBLEM-SOLVING CASES -->
+      <!-- 문제 해결 사례 -->
       <section class="sub-block">
         <div class="sub-block-head">
-          <h3>핵심 문제 정의와 해결</h3>
+          <h3>어떤 문제를 어떻게 풀었나</h3>
         </div>
 
-        <!-- CASE 01 -->
         <article id="case-1" class="case-article">
-          <div class="case-kicker">01 · 번역 비용 · 품질</div>
-          <h4 class="case-h4">번역 비용은 감당하고, 번역 품질은 지키기</h4>
+          <div class="case-kicker">01 · 현장 확인</div>
+          <h4 class="case-h4">다 만든 신분증 인증을 지웠습니다. 막 도착한 유학생에게는 등록증이 없었습니다</h4>
+          <ol class="flow-steps">
+            <li><span>먼저 만든 것</span><b>신분증 사진 · 휴대폰 인증</b><em>외국인등록증을 읽고 휴대폰으로 본인 확인</em></li>
+            <li><span>학교에 물어 안 것</span><b>등록증은 입국 두 달 뒤</b><em>한국 번호가 없는 학생도 많음</em></li>
+            <li class="on"><span>바꾼 것</span><b>이메일 + 재학증명서</b><em>입국 직후에도 가입할 수 있음</em></li>
+          </ol>
 
-          <div class="diagram-box">
-            <svg viewBox="0 0 700 98" width="100%" xmlns="http://www.w3.org/2000/svg">
-              <defs><marker id="arrC1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#374151"/></marker></defs>
-              <rect x="6" y="10" width="212" height="76" rx="6" fill="#eff6ff" stroke="#2563eb"/>
-              <text x="112" y="31" font-size="9.5" font-weight="800" text-anchor="middle" fill="#2563eb">1. 비용 · 유지 구조</text>
-              <text x="112" y="49" font-size="8.2" text-anchor="middle" fill="#111827">제목만 무료 사전번역</text>
-              <text x="112" y="64" font-size="8.1" text-anchor="middle" fill="#4b5563">본문 선택 번역 · 광고로 토큰 충전</text>
-              <line x1="218" y1="48" x2="240" y2="48" stroke="#374151" stroke-width="1.2" marker-end="url(#arrC1)"/>
-
-              <rect x="244" y="10" width="212" height="76" rx="6" fill="#ffffff" stroke="#374151"/>
-              <text x="350" y="31" font-size="9.5" font-weight="800" text-anchor="middle" fill="#111827">2. 번역 품질 · 오역 기준</text>
-              <text x="350" y="49" font-size="8.1" text-anchor="middle" fill="#374151">Gemini 3.5 Flash-Lite · 난문 3.8 Flash</text>
-              <text x="350" y="64" font-size="8.1" text-anchor="middle" fill="#4b5563">구어체·초성 기준 + 베트남 금액 검산</text>
-              <line x1="456" y1="48" x2="478" y2="48" stroke="#374151" stroke-width="1.2" marker-end="url(#arrC1)"/>
-
-              <rect x="482" y="10" width="212" height="76" rx="6" fill="#f9fafb" stroke="#9ca3af"/>
-              <text x="588" y="31" font-size="9.5" font-weight="800" text-anchor="middle" fill="#111827">3. 중복 · 메모리 제어</text>
-              <text x="588" y="49" font-size="8.2" text-anchor="middle" fill="#374151">동시 락 1회 호출 · 수정 시 7언어 삭제</text>
-              <text x="588" y="64" font-size="8.1" text-anchor="middle" fill="#4b5563">Redis 7일·1일 만료 → DB 90일 복원</text>
-            </svg>
+          <div class="d-sec">
+          <p class="d-para">익명 커뮤니티라서 진짜 학생인지 확인해야 했습니다. 그래서 외국인등록증 사진에서 글자를 읽는 기능(OCR)과 휴대폰 본인인증을 먼저 만들었습니다.</p>
+          <p class="d-para">그런데 전주대·원광대 국제교류과에 확인해 보니, 외국인등록증은 <strong>입국하고 두 달쯤 뒤에</strong> 나왔습니다. 그때까지 한국 번호가 없는 학생도 많았습니다. 주민등록증은 아예 수집할 수 없었습니다. 앱이 가장 필요한 학생이 가입할 수 없는 구조였습니다.</p>
           </div>
 
           <div class="d-sec">
-            <div class="d-sec-title">문제 정의</div>
-            <p class="d-para">
-              유학생 커뮤니티는 제목부터 모국어로 보여야 눌러 보게 되지만, 본문까지 전부 사전번역하면 혼자 감당하기 어려운 API 비용이 나옵니다. 반대로 저가 모델이나 직역에 기대면 한국 대학 구어체와 초성이 깨지고, 동시 요청 중복 호출과 90일 캐시 누적에 따른 Redis 메모리 부담까지 함께 풀어야 했습니다.
-            </p>
+            <div class="d-sec-title">어떻게 풀었나</div>
+          <div class="layers">
+            <div class="layer"><span class="layer-k">기획</span><p>확인하는 것을 신분증에서 <strong>재학증명서</strong>로 바꿨습니다. 이메일로 가입하고, 학교가 내준 서류로 재학을 확인합니다.</p></div>
+            <div class="layer"><span class="layer-k">화면</span><p>신분증 촬영과 휴대폰 인증 단계를 없앴습니다. 가입 때 닉네임을 묻던 단계도 뺐습니다. 서류를 올리는 화면에는 가려야 할 번호를 먼저 알려 줍니다.</p></div>
+            <div class="layer"><span class="layer-k">서버</span><p>안 쓰게 된 코드를 남겨 두지 않았습니다. <strong>서버 15,070줄과 앱 10,355줄</strong>을 지웠습니다. 서류에 등록번호 뒷자리나 여권번호가 보이면 반려하고 파일도 바로 지웁니다.</p></div>
           </div>
-
-          <div class="d-sec">
-            <div class="d-sec-title">해결 과정과 판단</div>
-            <ul class="d-list">
-              <li><strong>제목만 사전번역 · 본문 선택 + 광고 충전</strong>: 게시글 검수와 병렬로 제목만 7개 언어로 미리 번역하고, 본문은 보고 싶은 글만 눌러 번역하게 나눴습니다. 번역 시 토큰(캐시 히트 포함)이 차감되고 보상형 광고로 충전되는 1인 유지 구조를 잡았습니다.</li>
-              <li><strong>Google Gemini 3.5 계열 + 오역 기준</strong>: <code>Gemini 2.5 Flash-Lite</code>와 품질 차이가 커 <strong><code>Gemini 3.5 Flash-Lite</code></strong>를 기본으로 두고 어려운 문장만 <strong><code>Gemini 3.8 Flash</code></strong>로 올렸습니다. 기숙사 <code>KTX</code> 약자 오해, <code>선배님</code> 성별 창작, <code>ㅅㅂ→벌금</code>, <code>휴학→퇴학</code>, 반어법 기준을 프롬프트에 정리하고 베트남어 금액(<code>BigInt</code>) 검산도 보완했습니다.</li>
-              <li><strong>동시 락 · 수정 삭제 · Redis 7일/1일 축소</strong>: 동시 번역 요청 시 1회만 호출되도록 락을 걸고, 글 수정 시 7개 언어 캐시를 바로 삭제했습니다. 단일 Redis 메모리 포화를 막으려고 PostgreSQL 90일 원본은 두고 Redis 캐시만 게시글 7일 · 채팅 1일로 줄여, 만료 후에도 DB에서 재과금 없이 복원되게 바꿨습니다.</li>
-            </ul>
           </div>
 
           <div class="cond-box">
-            <strong>검증</strong> · 언어 이탈 20/20 검출(정상 영어 오탐 0건) · 게시글 7일/채팅 1일 TTL 및 Redis 만료 후 DB 복원(LLM 재호출 0회) · 동시 요청·글 수정 무효화 Jest 회귀 테스트 통과
+            <strong>배운 것</strong> · 코드보다 현장 확인이 먼저였어야 했습니다. 이후로는 중국에서 Gmail이 막히는 것, 졸업하면 학교 메일이 지워지는 것처럼 유학생이 실제로 겪는 조건부터 확인하고 만듭니다.
           </div>
         </article>
 
-        <!-- CASE 02 -->
         <article id="case-2" class="case-article">
-          <div class="case-kicker">02 · 1인 운영 자동화</div>
-          <h4 class="case-h4">하루 1시간 운영을 목표로 신고·서류·비용 자동화하기</h4>
+          <div class="case-kicker">02 · AI 비용</div>
+          <h4 class="case-h4">번역이 제일 비싼 줄 알았는데, 글 검사가 더 비쌌습니다</h4>
+          <ol class="flow-steps">
+            <li><span>세어 본 것</span><b>앱이 부르는 AI 전부</b><em>번역만이 아니라 검사까지</em></li>
+            <li><span>찾은 것</span><b>글 하나 검사에 약 100원</b><em>긴 검사 기준을 두세 번씩 보냄</em></li>
+            <li class="on"><span>바꾼 것</span><b>약 18원</b><em>모델을 나누고 한 번만 물음</em></li>
+          </ol>
 
-          <div class="diagram-box">
-            <svg viewBox="0 0 700 98" width="100%" xmlns="http://www.w3.org/2000/svg">
-              <rect x="6" y="10" width="218" height="76" rx="6" fill="#eff6ff" stroke="#2563eb"/>
-              <text x="115" y="31" font-size="9.5" font-weight="800" text-anchor="middle" fill="#2563eb">신고 AI 1차 조사</text>
-              <text x="115" y="49" font-size="8.2" text-anchor="middle" fill="#111827">Anthropic Claude 원문·이미지 요약</text>
-              <text x="115" y="64" font-size="8.1" text-anchor="middle" fill="#2563eb">'위반 아님' 자동 종결 끔 (사람 확정)</text>
-
-              <rect x="241" y="10" width="218" height="76" rx="6" fill="#ffffff" stroke="#374151"/>
-              <text x="350" y="31" font-size="9.5" font-weight="800" text-anchor="middle" fill="#111827">학교 서류 자동 판독</text>
-              <text x="350" y="49" font-size="8.2" text-anchor="middle" fill="#374151">AI 1차 판독 뒤 사람은 검토·승인만</text>
-              <text x="350" y="64" font-size="8.1" text-anchor="middle" fill="#2563eb">민감번호 노출 시 반려 + 즉시 삭제</text>
-
-              <rect x="476" y="10" width="218" height="76" rx="6" fill="#f9fafb" stroke="#9ca3af"/>
-              <text x="585" y="31" font-size="9.5" font-weight="800" text-anchor="middle" fill="#111827">비용 · 운영 사각지대 보완</text>
-              <text x="585" y="49" font-size="8.2" text-anchor="middle" fill="#374151">트래픽·AI 토큰 손익 대시보드</text>
-              <text x="585" y="64" font-size="8.1" text-anchor="middle" fill="#4b5563">수동 복구 · 신고 증거 90일 보관</text>
-            </svg>
+          <div class="d-sec">
+          <p class="d-para">Fellomo의 수입은 광고뿐입니다. 한 사람이 쓰는 AI 값이 그 사람이 보는 광고 수입보다 크면, 사용자가 늘수록 적자가 커집니다.</p>
+          <p class="d-para">처음에는 번역 값만 걱정했습니다. 그러다 “글 검사 같은 AI 값도 다 들어간 건가?” 하는 의문이 들어, 앱이 부르는 AI를 전부 찾아 하나씩 계산했습니다.</p>
+          <p class="d-para">더 비싼 쪽은 <strong>글 검사</strong>였습니다. 글이 올라오면 욕설이나 사기 글인지 AI가 먼저 봅니다. 이때 1만 6천 토큰쯤 되는 검사 기준을 글마다 두세 번씩 함께 보내고 있었습니다. 토큰은 AI가 글을 세는 단위이고, 요금도 토큰만큼 나옵니다. 그보다 열흘쯤 전에 어려운 글을 비싼 모델로 보내는 규칙을 넣으면서 값을 재 보지 않은 것도 원인이었습니다.</p>
           </div>
 
           <div class="d-sec">
-            <div class="d-sec-title">문제 정의</div>
-            <p class="d-para">
-              혼자 서비스를 운영하면서 신고 글 맥락을 일일이 읽고 재학증명서를 처음부터 대조하면 시간이 감당되지 않았습니다. 트래픽 대비 AI 손익 지표가 없었고, 비밀번호와 복구 메일을 둘 다 잃은 사용자 복구나 삭제된 채팅의 신고 증거 보존에도 빈틈이 있었습니다.
-            </p>
+            <div class="d-sec-title">어떻게 풀었나</div>
+          <div class="layers">
+            <div class="layer"><span class="layer-k">기획</span><p>비싼 모델(Gemini 3.8 Flash)을 모두 뺐습니다. 번역과 글 검사는 3.5 Flash-Lite, 댓글 검사는 더 싼 3.1 Flash-Lite가 맡습니다. 글 하나를 검사하는 값이 <strong>약 100원에서 18원</strong>으로, 댓글은 약 40원에서 6원으로 내려갑니다.</p></div>
+            <div class="layer"><span class="layer-k">서버</span><p>글 하나에 두세 번 묻던 검사를 한 번으로 합쳤습니다. 같은 글을 여러 명이 동시에 번역해도 <strong>AI는 한 번만</strong> 부르고 결과를 나눠 씁니다. 번역 결과는 DB에 90일 보관해서, 다시 볼 때는 AI 값이 들지 않습니다.</p></div>
+            <div class="layer"><span class="layer-k">화면</span><p>제목은 7개 언어로 미리 번역하고, 본문은 누른 글만 번역합니다. 남은 무료 번역량은 배터리 모양으로 보여 주고, 다 쓰면 광고를 보고 채울 수 있습니다.</p></div>
+            <div class="layer"><span class="layer-k">품질</span><p>싼 모델로 바꾸면 번역이 나빠지지 않을까요? 서버가 답의 언어와 금액이 맞는지 한 번 더 봅니다. 답을 못 받으면 다른 모델이 한 번 이어받고, 끝내 틀린 번역은 보여 주지 않습니다.</p></div>
           </div>
-
-          <div class="d-sec">
-            <div class="d-sec-title">해결 과정과 판단</div>
-            <ul class="d-list">
-              <li><strong>신고 AI 1차 조사 + 자동 종결 끄기</strong>: <code>Anthropic Claude</code>로 신고 원문·맥락·이미지를 1차 요약하고 명백한 위반만 자동 숨김 처리했습니다. 오탐으로 악성 글을 놓치지 않도록 <strong>'위반 아님' 자동 종결은 끄고</strong> 최종 판단은 운영자가 직접 보게 했습니다.</li>
-              <li><strong>학교 서류 AI 판독 + 민감번호 즉시 삭제</strong>: 재학증명서·학생증은 AI 1차 판독 뒤 사람은 검토·승인만 하게 줄였고, 등록번호 뒷자리나 여권번호가 보이면 반려와 동시에 파일을 즉시 삭제하게 막았습니다.</li>
-              <li><strong>비용 대시보드 · 운영 사각지대 보완</strong>: 관리자 웹에 트래픽·AI 토큰 손익 대시보드를 두고, 계정·메일 동시 분실 수동 복구 도구, 채팅 삭제 시 신고 증거 90일 격리 보관, 정지 회원 재인증 차단까지 묶었습니다.</li>
-            </ul>
           </div>
 
           <div class="cond-box">
-            <strong>검증</strong> · 신고 '위반 아님' 자동 종결 차단 · 서류 민감번호 노출 시 반려+파일 즉시 삭제 · 정지 회원 재인증 차단 등 운영 회귀 Jest 테스트 통과
+            <strong>숫자의 조건</strong> · 출시 전이라 실제 청구액이 아니라 2027년 요금표로 계산한 값입니다. · 우즈베크어 번역이 다른 언어로 나온 20건을 모두 걸러 냈고, 정상 영어를 잘못 거른 것은 0건이었습니다.
           </div>
         </article>
 
-        <!-- CASE 03 -->
         <article id="case-3" class="case-article">
-          <div class="case-kicker">03 · 현장 확인 · 범위 정리</div>
-          <h4 class="case-h4">대학 현장 확인 뒤 인증을 바꾸고, 안 맞는 기능 덜어내기</h4>
-
-          <div class="diagram-box">
-            <svg viewBox="0 0 700 108" width="100%" xmlns="http://www.w3.org/2000/svg">
-              <defs><marker id="arrC3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#374151"/></marker></defs>
-              <rect x="6" y="14" width="198" height="78" rx="6" fill="#f9fafb" stroke="#9ca3af"/>
-              <text x="105" y="34" font-size="9.3" font-weight="800" text-anchor="middle" fill="#4b5563">초기 과잉 설계</text>
-              <text x="105" y="51" font-size="8" text-anchor="middle" fill="#6b7280">외국인등록증·주민증 OCR</text>
-              <text x="105" y="65" font-size="8" text-anchor="middle" fill="#6b7280">휴대폰 본인인증</text>
-              <text x="105" y="79" font-size="8" text-anchor="middle" fill="#6b7280">강의평 · 중고장터</text>
-              <line x1="204" y1="53" x2="232" y2="53" stroke="#374151" stroke-width="1.2" marker-end="url(#arrC3)"/>
-
-              <rect x="236" y="14" width="224" height="78" rx="6" fill="#eff6ff" stroke="#2563eb"/>
-              <text x="348" y="34" font-size="9.3" font-weight="800" text-anchor="middle" fill="#2563eb">대학 현장 · 법령 직접 확인</text>
-              <text x="348" y="51" font-size="8" text-anchor="middle" fill="#111827">전주대·원광대 국제교류과 확인</text>
-              <text x="348" y="65" font-size="8" text-anchor="middle" fill="#374151">등록증 2달 지연 · 한국 번호 없음</text>
-              <text x="348" y="79" font-size="8" text-anchor="middle" fill="#374151">주민증 수집 불가 · 중국 Gmail 차단</text>
-              <line x1="460" y1="53" x2="488" y2="53" stroke="#374151" stroke-width="1.2" marker-end="url(#arrC3)"/>
-
-              <rect x="492" y="14" width="202" height="78" rx="6" fill="#ffffff" stroke="#374151"/>
-              <text x="593" y="34" font-size="9.3" font-weight="800" text-anchor="middle" fill="#111827">핵심 집중 · 출시 범위 축소</text>
-              <text x="593" y="51" font-size="8" text-anchor="middle" fill="#4b5563">이메일 + 재학증명서 인증</text>
-              <text x="593" y="65" font-size="8" text-anchor="middle" fill="#4b5563">핵심 4개 게시판 · 채팅 집중</text>
-              <text x="593" y="79" font-size="8" text-anchor="middle" fill="#4b5563">Android·iOS 동시 출시 범위 고정</text>
-            </svg>
-          </div>
+          <div class="case-kicker">03 · 새 기능</div>
+          <h4 class="case-h4">글만 읽고 나가지 않게, 글에서 바로 채팅방이 열리게 했습니다</h4>
 
           <div class="d-sec">
-            <div class="d-sec-title">문제 정의</div>
-            <p class="d-para">
-              초기에는 현장 확인 없이 외국인등록증·주민등록증 OCR과 휴대폰 본인인증, 강의평·중고장터까지 함께 만들었습니다. 전주대·원광대 국제교류과에 직접 확인해 보니 <strong>외국인등록증은 입국 두 달 뒤에 나오고 한국 명의 휴대폰이 없는 유학생이 많았으며, 주민등록증 수집 자체가 법적으로 불가능</strong>했습니다.
-            </p>
+          <p class="d-para">게시판은 글을 읽고 댓글을 달면 끝납니다. 저는 심심할 때 들어와 떠들고, 다음 날 또 오고 싶은 앱을 만들고 싶었습니다.</p>
+          <p class="d-para">처음에는 실제로 만나는 모임을 돕는 방향도 생각했습니다. 하지만 앱이 한쪽으로 너무 치우친다고 보고 접었습니다. 대신 이미 읽고 있는 글에서 버튼 하나로 대화가 시작되게 했습니다.</p>
           </div>
 
+          <div class="phone-grid-3">
+            <button type="button" class="shot-btn" onclick="openLightbox('assets/fellomo-gather-1-1226.png', 'Fellomo — 베트남 학생이 보는 한국어 글')">
+              <div class="shot-frame phone-still"><img src="assets/fellomo-gather-1-1226.png" alt="베트남어 화면에서 본 모집 글과 참여하기 버튼" /></div>
+              <span class="shot-cap">베트남 학생이 보는 한국어 글</span>
+            </button>
+            <button type="button" class="shot-btn" onclick="openLightbox('assets/fellomo-gather-2-1226.png', 'Fellomo — 한 명이 오자 글쓴이 화면에 방이 열림')">
+              <div class="shot-frame phone-still"><img src="assets/fellomo-gather-2-1226.png" alt="글쓴이 화면에서 두 자리가 차고 방이 열린 모습" /></div>
+              <span class="shot-cap">한 명이 오자 글쓴이 화면에 방이 열림</span>
+            </button>
+            <button type="button" class="shot-btn" onclick="openLightbox('assets/fellomo-gather-3-1226.png', 'Fellomo — 글에서 이어진 채팅방')">
+              <div class="shot-frame phone-still"><img src="assets/fellomo-gather-3-1226.png" alt="글에서 열린 그룹 채팅방" /></div>
+              <span class="shot-cap">글에서 이어진 채팅방</span>
+            </button>
+          </div>
+          <p class="diagram-note" style="text-align:center;">앱 화면에 예시 글을 넣은 모습입니다.</p>
+
           <div class="d-sec">
-            <div class="d-sec-title">해결 과정과 판단</div>
-            <ul class="d-list">
-              <li><strong>이메일 + 재학증명서 인증으로 전환</strong>: 만들어 둔 신분증 OCR·휴대폰 본인인증 코드와 DB 테이블을 지우고, 입국 직후 유학생도 바로 가입할 수 있는 <strong>이메일 + 재학증명서 인증</strong>으로 바꿨습니다.</li>
-              <li><strong>강의평·중고장터 삭제와 핵심 기능 집중</strong>: 강의평은 외국인 전용 트랙 한계로 실효성이 낮고, 중고장터는 법령상 휴대폰 번호 수집이 필요해 유학생 현실과 충돌해 삭제했습니다. 핵심 4개 게시판·채팅에 집중해 Android·iOS 동시 출시 범위로 정리했습니다.</li>
-              <li><strong>국적별 현실 제약 고정</strong>: 중국 내 Gmail 차단, 외국인등록증 지연, 졸업 후 학교메일 삭제 같은 유학생 환경 조건을 이후 모든 기능·약관 검토 기준으로 고정했습니다.</li>
-            </ul>
+            <div class="d-sec-title">어떻게 풀었나</div>
+          <div class="layers">
+            <div class="layer"><span class="layer-k">기획</span><p>몇 명이 모이면 방을 열어야 할까요? 처음에는 네 명으로 잡았습니다. 그런데 초반에는 사람이 적어, 세 명까지 모이고 끝나는 글이 많을 것 같았습니다. 그래서 <strong>한 명만 와도 바로 열리게</strong> 바꿨습니다. 자리가 남으면 나중에 온 사람도 들어옵니다. 버튼 이름도 약속처럼 들리는 “같이 할래요” 대신 “참여하기”로 정했습니다.</p></div>
+            <div class="layer"><span class="layer-k">화면</span><p>남은 자리를 캐릭터 얼굴과 빈 동그라미로 보여 줍니다. 누가 들어오면 <strong>새로고침하지 않아도</strong> 보고 있는 사람의 화면이 함께 바뀝니다. 방이 열려도 읽던 화면에서 억지로 옮기지 않습니다.</p></div>
+            <div class="layer"><span class="layer-k">서버</span><p>두 사람이 동시에 누르면 방이 두 개 생길 수 있습니다. 그래서 먼저 온 요청이 끝날 때까지 그 글의 모집 정보를 잠그고, 다음 사람은 이미 열린 방으로 들여보냅니다. 방 만들기와 자리 배정, 알림 저장은 한 묶음(트랜잭션)이라 중간에 실패하면 <strong>아무것도 남지 않습니다</strong>.</p></div>
+          </div>
           </div>
 
           <div class="cond-box">
-            <strong>결과</strong> · OCR · 휴대폰 본인인증 · 강의평 · 중고장터 코드 및 DB 테이블 정리 완료 · 개인정보·국외이전 동의 문구와 앱 실제 동작 정합 확인
+            <strong>확인</strong> · 동시에 눌러도 방이 하나만 열리는지, 방 만들기에 실패하면 흔적이 남지 않는지 실제 PostgreSQL에 붙인 테스트로 지킵니다. · 아직 공개 전이라 사용 결과는 없습니다.
           </div>
         </article>
 
-        <!-- CASE 04 -->
         <article id="case-4" class="case-article">
-          <div class="case-kicker">04 · 앱 화면 · UX 정리</div>
-          <h4 class="case-h4">유학생이 쓰기 편하게 앱 화면과 UX 다듬기</h4>
-
-          <div class="diagram-box">
-            <svg viewBox="0 0 700 98" width="100%" xmlns="http://www.w3.org/2000/svg">
-              <rect x="6" y="10" width="218" height="76" rx="6" fill="#eff6ff" stroke="#2563eb"/>
-              <text x="115" y="31" font-size="9.5" font-weight="800" text-anchor="middle" fill="#2563eb">화면 배치 · 여백 통일</text>
-              <text x="115" y="49" font-size="8.2" text-anchor="middle" fill="#111827">홈·게시판·프로필·하단탭 재정리</text>
-              <text x="115" y="64" font-size="8.1" text-anchor="middle" fill="#374151">모노크롬 · 8/16/24px · 검색 이동</text>
-
-              <rect x="241" y="10" width="218" height="76" rx="6" fill="#ffffff" stroke="#374151"/>
-              <text x="350" y="31" font-size="9.5" font-weight="800" text-anchor="middle" fill="#111827">안내 방식 · 문구 원칙</text>
-              <text x="350" y="49" font-size="8.2" text-anchor="middle" fill="#4b5563">긴 안내 인라인 · 짧은 확인 토스트</text>
-              <text x="350" y="64" font-size="8.1" text-anchor="middle" fill="#4b5563">과잉 설명 · 강압 약관 · 닉네임 단계 정리</text>
-
-              <rect x="476" y="10" width="218" height="76" rx="6" fill="#f9fafb" stroke="#9ca3af"/>
-              <text x="585" y="31" font-size="9.5" font-weight="800" text-anchor="middle" fill="#111827">유학생 · 채팅 · 광고 UX</text>
-              <text x="585" y="49" font-size="8.2" text-anchor="middle" fill="#374151">국기 그룹 채팅만 표시 · 2D 모찌 아바타</text>
-              <text x="585" y="64" font-size="8.1" text-anchor="middle" fill="#4b5563">공지 무료번역 · 네이티브 광고 배치</text>
-            </svg>
-          </div>
+          <div class="case-kicker">04 · 짧은 판단</div>
+          <h4 class="case-h4">국기는 그룹 채팅에서만 보입니다</h4>
 
           <div class="d-sec">
-            <div class="d-sec-title">문제 정의</div>
-            <p class="d-para">
-              화면과 7개 언어가 늘어나면서 홈·게시판 여백과 안내 방식이 제각각이 됐고, 긴 안내가 토스트로 떴다 사라지거나 과잉 설명 문구가 화면을 어지럽혔습니다. 익명 글 국기 표시에 따른 차별 우려, 가입 단계 닉네임 이탈, 잦은 전면 광고도 정리해야 했습니다.
-            </p>
+          <p class="d-para">국적이 보이면 같은 글도 다르게 읽힐 수 있습니다. 처음에는 한 명뿐인 나라도 국기를 보이기로 했다가 이틀 만에 되돌렸습니다. 한 명뿐이면 국기가 곧 이름표가 되기 때문입니다.</p>
+          <p class="d-para">지금은 글과 댓글에서 국기를 빼고, 대화하러 들어온 그룹 채팅에서만 보여 줍니다. 그것도 같은 학교에 같은 나라 회원이 <strong>다섯 명 이상</strong>일 때만입니다. 화면에서 가리는 것으로 끝내지 않고, 글과 1:1 채팅에는 <strong>서버가 국적 값을 아예 보내지 않게</strong> 했습니다.</p>
           </div>
 
-          <div class="d-sec">
-            <div class="d-sec-title">해결 과정과 판단</div>
-            <ul class="d-list">
-              <li><strong>홈·게시판 배치와 여백 통일</strong>: 홈·게시판·프로필·하단 탭을 모노크롬·라인 아이콘·8/16/24px 여백으로 다시 잡고, 게시판 검색을 필터 줄로 옮기며 안 읽은 게시판 <code>N</code> 배지를 넣었습니다.</li>
-              <li><strong>안내 방식 기준과 문구 정리</strong>: 긴 안내는 화면 안에 고정하고 짧은 완료 확인만 토스트로 통일했습니다. 과잉 설명 문구, 강압적 약관 UX, 가입 시 닉네임 입력(승인 뒤 설정으로 이동)을 걷어냈습니다.</li>
-              <li><strong>유학생 환경에 맞춘 채팅·광고 UX</strong>: 차별 우려를 줄이려고 익명 글·댓글에는 국기를 숨기고 <strong>그룹 채팅에만 표시</strong>했습니다. 2D 모찌 캐릭터 아바타를 넣고, 공지는 무료로 열리게 했으며, 전면 광고를 줄이는 대신 본문–댓글 사이 네이티브 광고로 옮겼습니다.</li>
-            </ul>
-          </div>
-
-          <div class="cond-box">
-            <strong>검증</strong> · Android·iOS 앱 <strong>665개 자동 테스트</strong>(7언어 키 누락·접근성 대비·터치 영역 포함) 통과
-          </div>
         </article>
       </section>
 
@@ -2126,27 +2114,34 @@
           </thead>
           <tbody>
             <tr>
-              <td><b>신분증 OCR · 휴대폰 본인인증</b></td>
-              <td>구현 후 폐기</td>
-              <td>대학 국제교류과 확인으로 입국 2달 지연·휴대폰 미개통·법령 수집 불가를 확인해 삭제하고, <b>이메일 + 재학증명서 인증</b>으로 전환했습니다.</td>
-            </tr>
-            <tr>
               <td><b>강의평 · 중고장터</b></td>
-              <td>구현 후 삭제</td>
-              <td>강의평은 외국인 전용 트랙 한계, 중고장터는 법적 휴대폰 번호 요구와 충돌해 삭제하고 <b>핵심 4개 게시판·채팅</b> 중심으로 Android·iOS 동시 출시 범위를 정리했습니다.</td>
+              <td>만든 뒤 삭제</td>
+              <td>강의평은 외국인 전용 트랙에서 쓸모가 적었고, 중고장터는 법에 따라 휴대폰 번호를 받아야 해 번호가 없는 유학생과 맞지 않았습니다. <b>게시판 4개와 채팅</b>에 집중했습니다.</td>
             </tr>
             <tr>
-              <td><b>AI 신고 '위반 아님' 자동 종결</b></td>
-              <td>비활성화</td>
-              <td>1차 조사 요약·숨김은 Anthropic Claude로 자동화하되, 오탐으로 악성 글을 놓치지 않도록 <b>최종 종결은 사람 검토</b>로 남겼습니다.</td>
+              <td><b>AI가 신고를 끝까지 처리</b></td>
+              <td>끔</td>
+              <td>AI가 “문제없음”이라고 잘못 판단하면 나쁜 글이 그대로 남습니다. 원문과 맥락 정리는 AI에 맡기되, <b>결론은 사람</b>이 냅니다.</td>
             </tr>
             <tr>
-              <td><b>Google Gemini 2.5 Flash-Lite 단독 사용</b></td>
-              <td>Gemini 3.5 계열 채택</td>
-              <td>비용보다 번역 품질 차이가 커 <b>Gemini 3.5 Flash-Lite(난문 3.8 Flash)</b>를 선택하되, <b>제목만 사전번역·본문 선택·광고 충전</b>으로 1인 유지 비용을 맞췄습니다.</td>
+              <td><b>비싼 AI 모델 함께 쓰기</b></td>
+              <td>뺌</td>
+              <td>더 싼 모델 둘로 나누고, 서버가 언어와 금액을 한 번 더 확인하는 쪽을 골랐습니다. (사례 02)</td>
             </tr>
           </tbody>
         </table>
+      </section>
+
+      <section id="fellomo-ops" class="sub-block" style="scroll-margin-top:68px;">
+        <div class="sub-block-head">
+          <h3>혼자 운영하려고 만든 것</h3>
+        </div>
+        <ul class="d-list">
+          <li><strong>신고</strong>: AI가 원문과 앞뒤 맥락을 먼저 정리하고, 저는 그 내용을 보고 결정합니다.</li>
+          <li><strong>학교 서류</strong>: AI가 재학증명서를 읽어 확인할 내용을 채우고, 저는 검토하고 승인합니다.</li>
+          <li><strong>비용과 오류</strong>: 관리자 웹에서 모델별 AI 비용과 서버 오류를 함께 봅니다.</li>
+        </ul>
+        <div class="cond-box">하루 1시간 안에 운영을 끝내는 것이 목표입니다. 아직 공개 전이라 실제 시간은 재지 못했습니다.</div>
       </section>
 
       <!-- SYSTEM ARCHITECTURE TREE/LAYER DIAGRAM -->
@@ -2166,7 +2161,7 @@
             <text x="12" y="16" font-size="9.5" font-weight="700" fill="#6b7280">CLIENTS</text>
             <rect x="12" y="24" width="440" height="44" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
             <text x="232" y="42" font-size="10.4" font-weight="800" text-anchor="middle" fill="#111827">Mobile App · React Native 0.86 (Expo SDK 57 · iOS / Android)</text>
-            <text x="232" y="57" font-size="8.6" text-anchor="middle" fill="#2563eb">7개 언어 · TanStack Query · Socket.IO · 앱 665테스트</text>
+            <text x="232" y="57" font-size="8.6" text-anchor="middle" fill="#2563eb">7개 언어 · TanStack Query · Socket.IO</text>
 
             <rect x="468" y="24" width="260" height="44" rx="6" fill="#f9fafb" stroke="#9ca3af" stroke-width="1.2"/>
             <text x="598" y="42" font-size="10.2" font-weight="700" text-anchor="middle" fill="#111827">Admin Web · React 18 (Vite)</text>
@@ -2179,7 +2174,7 @@
 
             <!-- Layer 2: NestJS Backend -->
             <rect x="12" y="96" width="716" height="92" rx="8" fill="#ffffff" stroke="#374151" stroke-width="1.3"/>
-            <text x="24" y="114" font-size="10" font-weight="800" fill="#111827">NestJS 11 Backend · 24개 도메인 모듈 · 534개 Jest 스펙</text>
+            <text x="24" y="114" font-size="10" font-weight="800" fill="#111827">NestJS 11 Backend</text>
 
             <rect x="24" y="123" width="166" height="54" rx="5" fill="#f9fafb" stroke="#d1d5db"/>
             <text x="107" y="139" font-size="9.2" font-weight="800" text-anchor="middle" fill="#111827">인증 · 보안 계층</text>
@@ -2194,7 +2189,7 @@
             <rect x="376" y="123" width="174" height="54" rx="5" fill="#eff6ff" stroke="#93c5fd"/>
             <text x="463" y="139" font-size="9.2" font-weight="800" text-anchor="middle" fill="#111827">LLM 번역 · 자동 검수</text>
             <text x="463" y="153" font-size="8" text-anchor="middle" fill="#2563eb">7개 언어 사전번역 · 언어/금액 가드</text>
-            <text x="463" y="166" font-size="8" text-anchor="middle" fill="#4b5563">Lua 예산·킬스위치 · 2단계 검수</text>
+            <text x="463" y="166" font-size="8" text-anchor="middle" fill="#4b5563">예산 상한 · 사진과 글 검수</text>
 
             <rect x="560" y="123" width="156" height="54" rx="5" fill="#f9fafb" stroke="#d1d5db"/>
             <text x="638" y="139" font-size="9.2" font-weight="800" text-anchor="middle" fill="#111827">커뮤니티 · 캠퍼스</text>
@@ -2208,7 +2203,7 @@
 
             <!-- Layer 3: Data & Infra -->
             <rect x="12" y="216" width="236" height="62" rx="6" fill="#ffffff" stroke="#9ca3af"/>
-            <text x="130" y="235" font-size="9.6" font-weight="800" text-anchor="middle" fill="#111827">PostgreSQL (50 엔티티 · 6 스키마)</text>
+            <text x="130" y="235" font-size="9.6" font-weight="800" text-anchor="middle" fill="#111827">PostgreSQL</text>
             <text x="130" y="250" font-size="8.2" text-anchor="middle" fill="#4b5563">행 수준 보안(RLS) · 트랜잭션 Outbox</text>
             <text x="130" y="264" font-size="8.2" text-anchor="middle" fill="#6b7280">번역 원본 90일 보존 · 부하 검증</text>
 
@@ -2246,7 +2241,7 @@
 
             <rect x="182" y="25" width="174" height="58" rx="6" fill="#eff6ff" stroke="#2563eb"/>
             <text x="269" y="45" font-size="9.3" font-weight="800" text-anchor="middle" fill="#2563eb">2. AI 텍스트·이미지 판정</text>
-            <text x="269" y="59" font-size="8" text-anchor="middle" fill="#374151">경량·정밀 분기 · 실패 복구</text>
+            <text x="269" y="59" font-size="8" text-anchor="middle" fill="#374151">글은 한 번에 판정 · 실패하면 재검사</text>
             <text x="269" y="72" font-size="8" text-anchor="middle" fill="#4b5563">통과 글만 BullMQ 사전번역</text>
             <line x1="356" y1="54" x2="378" y2="54" stroke="#374151" stroke-width="1.2" marker-end="url(#bm)"/>
 
@@ -2299,19 +2294,19 @@
           </thead>
           <tbody>
             <tr>
-              <td><b>BullMQ 워커 동시성</b></td>
-              <td>로컬 격리 환경 · 합성 250ms 작업 초당 24건 (LLM 목업)</td>
-              <td><code>concurrency 4</code>에서 대기열 69 · 대기 p95 <b>5,622ms</b>까지 밀리던 병목을 확인하고, <code>concurrency 8</code>로 올려 대기열 1 · 대기 p95 <b>6ms</b>로 안정화했습니다.</td>
+              <td><b>번역 대기열</b><br/>BullMQ</td>
+              <td>내 PC · 250ms 걸리는 가짜 작업을 1초에 24건</td>
+              <td>동시에 4건씩 처리하면 1초에 16건밖에 못 끝내, 일이 밀리며 대기 시간(95% 기준)이 <b>5,622ms</b>까지 늘었습니다. 8건으로 늘리자 <b>6ms</b>로 줄었습니다.</td>
             </tr>
             <tr>
-              <td><b>10만 건 피드 조회</b></td>
-              <td>로컬 PostgreSQL 게시글 10만 건 · 19개 시나리오</td>
-              <td>피드 <code>COUNT</code> p95(592.7ms → 커버링 인덱스 실험 162.6ms)를 확인해 출시 초기 Kafka·샤딩 같은 과잉 인프라가 불필요함을 검증했습니다.</td>
+              <td><b>글 10만 건 조회</b></td>
+              <td>내 PC의 PostgreSQL · 상황 19가지</td>
+              <td>글 수를 세는 조회가 가장 느렸습니다(95% 기준 592.7ms). 인덱스를 바꾼 실험에서 162.6ms까지 줄었습니다. 이 규모에서는 Kafka나 DB 나누기가 아직 필요 없다고 판단했습니다.</td>
             </tr>
             <tr>
-              <td><b>자동 회귀 테스트</b></td>
-              <td>백엔드 Jest · 모바일 자동 테스트</td>
-              <td>서버 <b>534개 Jest</b>(Redis 만료 후 DB 복원·신고 자동종결 차단·서류 즉시 삭제 등)와 Android·iOS <b>665개 자동 테스트</b>로 핵심 회귀를 점검합니다.</td>
+              <td><b>자동 테스트</b></td>
+              <td>2026년 12월 26일 기준</td>
+              <td>테스트 파일은 <b>서버 687개, 앱 420개</b>입니다. 7개 언어 문구 누락, 글자 대비, 서류 즉시 삭제처럼 다시 깨지기 쉬운 것을 지킵니다.</td>
             </tr>
           </tbody>
         </table>
@@ -2338,7 +2333,7 @@
             학생이 QR로 한 줄 글을 남기면 비동기 검수·감정 분석을 거쳐 2046×768 대형 전광판에
             15초 단독 재생된 뒤 당일 구름과 무드 예보로 쌓이는 서비스로, 전주대 도서관에서 학기 중 실제 운영했습니다.
           </p>
-          <div class="fh-stack">React 19 · FastAPI · PostgreSQL 17 · Procrastinate · SSE · Docker</div>
+          <div class="fh-stack">React 19 · FastAPI · PostgreSQL 16 · Procrastinate · SSE · Docker</div>
           <div class="fh-actions">
             <a href="#moodwall-sheet-top" class="fh-btn-primary">본문 내려보기 ↓</a>
             <a href="https://github.com/eouleoul827/moodwall" target="_blank" rel="noopener" class="fh-btn-ghost">GitHub ↗</a>
@@ -2372,30 +2367,32 @@
       </div>
 
       <div class="metric-strip">
+        <a href="#mw-case-1" class="metric-cell">
+          <div class="metric-num"><span>로그인 없이 참여</span><span class="metric-jump">01 ↓</span></div>
+          <div class="metric-label">5분마다 바뀌는 QR로<br/>학교 요구와 타협</div>
+        </a>
+        <a href="#mw-case-2" class="metric-cell">
+          <div class="metric-num"><span>12.1초 → 0.2초</span><span class="metric-jump">02 ↓</span></div>
+          <div class="metric-label">글 24건 중 10건이 실패한 원인<br/>현장에서 찾아 고침</div>
+        </a>
+        <a href="#mw-case-3" class="metric-cell">
+          <div class="metric-num"><span>화면 부담 -78%</span><span class="metric-jump">03 ↓</span></div>
+          <div class="metric-label">구름 끊김 개선<br/>1초에 848ms → 188ms</div>
+        </a>
         <div class="metric-cell">
-          <div class="metric-num">메인 스레드 -78%</div>
-          <div class="metric-label">초당 점유 848→188ms/s (CPU 6x)<br/>비 단독 → 비+구름 30개 · GPU/memo</div>
-        </div>
-        <div class="metric-cell">
-          <div class="metric-num">스냅샷 -93%</div>
-          <div class="metric-label">부분 인덱스 21.2→1.49ms (1만 건)<br/>PostgreSQL 단일 스택 · Procrastinate</div>
-        </div>
-        <div class="metric-cell">
-          <div class="metric-num">도서관 실운영 · 0원</div>
-          <div class="metric-label">학기 중 전광판 운영 (방학 휴지)<br/>교내 PC · Tailscale Funnel HTTPS</div>
-        </div>
-        <div class="metric-cell">
-          <div class="metric-num">48 + 16 · CI</div>
-          <div class="metric-label">백엔드 pytest · 프론트 Vitest<br/>OpenAPI 스키마 계약 CI</div>
+          <div class="metric-num">운영비 0원</div>
+          <div class="metric-label">도서관 PC 한 대로 운영<br/>학기 중 전광판 (방학에는 쉼)</div>
         </div>
       </div>
 
       <nav class="toc-strip" aria-label="MoodWall 상세 목차">
-        <a href="#moodwall-roles"><b>역할</b> 4인 팀 구조도</a>
-        <a href="#moodwall-why"><b>기획·생각</b> 왜 만들었나</a>
-        <a href="#moodwall-screens"><b>전광판 화면</b> 2046×768 송출 2종</a>
-        <a href="#mw-case-1"><b>01</b> 0원 운영 · 백엔드 경량화</a>
-        <a href="#mw-case-2"><b>02</b> 대형 LED 최적화 · 협업</a>
+        <a href="#moodwall-roles"><b>역할</b> 4인 팀</a>
+        <a href="#moodwall-why"><b>배경</b> 왜 만들었나</a>
+        <a href="#moodwall-screens"><b>화면</b> 전광판 2종</a>
+        <a href="#mw-case-1"><b>01</b> 로그인 없는 참여</a>
+        <a href="#mw-case-2"><b>02</b> 24건 중 10건 실패</a>
+        <a href="#mw-case-3"><b>03</b> 전광판에서만 난 문제</a>
+        <a href="#moodwall-more"><b>그 밖에</b> 0원 운영</a>
       </nav>
 
       <!-- TREE DIAGRAM FOR MOODWALL ROLE SPLIT -->
@@ -2430,7 +2427,7 @@
             <rect x="6" y="140" width="112" height="98" rx="6" fill="#ffffff" stroke="#93c5fd" stroke-width="1.2"/>
             <text x="62" y="159" font-size="9.8" font-weight="800" text-anchor="middle" fill="#111827">백엔드 · DB 전체</text>
             <line x1="18" y1="167" x2="106" y2="167" stroke="#e5e7eb"/>
-            <text x="62" y="183" font-size="8.6" text-anchor="middle" fill="#4b5563">FastAPI · PG 17</text>
+            <text x="62" y="183" font-size="8.6" text-anchor="middle" fill="#4b5563">FastAPI · PG 16</text>
             <text x="62" y="197" font-size="8.6" text-anchor="middle" fill="#4b5563">Alembic · 부분 인덱스</text>
             <text x="62" y="211" font-size="8.6" text-anchor="middle" fill="#4b5563">Procrastinate 큐</text>
             <text x="62" y="225" font-size="8.6" text-anchor="middle" fill="#4b5563">SSE · ACK · 인증</text>
@@ -2448,7 +2445,7 @@
             <line x1="258" y1="167" x2="346" y2="167" stroke="#e5e7eb"/>
             <text x="302" y="183" font-size="8.6" text-anchor="middle" fill="#4b5563">OpenAPI 스키마</text>
             <text x="302" y="197" font-size="8.6" text-anchor="middle" fill="#4b5563">OpenAPI 계약 검증 CI</text>
-            <text x="302" y="211" font-size="8.6" text-anchor="middle" fill="#4b5563">48 pytest · 16 Vitest</text>
+            <text x="302" y="211" font-size="8.6" text-anchor="middle" fill="#4b5563">pytest · Vitest</text>
             <text x="302" y="225" font-size="8.6" text-anchor="middle" fill="#4b5563">GitHub Actions</text>
 
             <rect x="366" y="140" width="112" height="98" rx="6" fill="#ffffff" stroke="#93c5fd" stroke-width="1.2"/>
@@ -2518,92 +2515,93 @@
 
       <section class="sub-block">
         <div class="sub-block-head">
-          <h3>핵심 문제 정의와 해결</h3>
+          <h3>어떤 문제를 어떻게 풀었나</h3>
         </div>
 
         <article id="mw-case-1" class="case-article">
-          <div class="case-kicker">01 · 0원 운영 · 백엔드 경량화</div>
-          <h4 class="case-h4">예산·교내망 제약 속에서 도서관 PC 1대로 0원 운영하기</h4>
+          <div class="case-kicker">01 · 참여와 보안 사이</div>
+          <h4 class="case-h4">재학생만 쓰게 하자는 요구를, 로그인 없이 풀었습니다</h4>
+          <ol class="flow-steps">
+            <li><span>학교의 요구</span><b>재학생만 쓸 수 있게</b><em>그러려면 학번이나 본인인증이 필요</em></li>
+            <li><span>걱정한 것</span><b>아무도 안 쓸 수 있음</b><em>지나가다 한 줄 남기는 서비스</em></li>
+            <li class="on"><span>타협한 것</span><b>5분마다 바뀌는 QR</b><em>전광판 앞에서 찍으면 바로 참여</em></li>
+          </ol>
 
-          <div class="diagram-box">
-            <svg viewBox="0 0 700 94" width="100%" xmlns="http://www.w3.org/2000/svg">
-              <defs><marker id="arrMw1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#374151"/></marker></defs>
-              <rect x="6" y="12" width="206" height="68" rx="6" fill="#ffffff" stroke="#9ca3af"/>
-              <text x="109" y="34" font-size="9.5" font-weight="800" text-anchor="middle" fill="#111827">1. 5분 교체 서명 QR</text>
-              <text x="109" y="52" font-size="8.1" text-anchor="middle" fill="#4b5563">무인증 가벼운 참여 + 외부 어뷰징 차단</text>
-              <line x1="212" y1="46" x2="240" y2="46" stroke="#374151" stroke-width="1.2" marker-end="url(#arrMw1)"/>
-
-              <rect x="244" y="12" width="212" height="68" rx="6" fill="#eff6ff" stroke="#2563eb"/>
-              <text x="350" y="34" font-size="9.5" font-weight="800" text-anchor="middle" fill="#2563eb">2. PG 단일 스택 · SSE·ACK</text>
-              <text x="350" y="52" font-size="8.1" text-anchor="middle" fill="#374151">Procrastinate 큐 · 부분 인덱스 -93%</text>
-              <line x1="456" y1="46" x2="484" y2="46" stroke="#374151" stroke-width="1.2" marker-end="url(#arrMw1)"/>
-
-              <rect x="488" y="12" width="206" height="68" rx="6" fill="#f9fafb" stroke="#374151"/>
-              <text x="591" y="34" font-size="9.5" font-weight="800" text-anchor="middle" fill="#111827">3. 교내 PC 0원 배포 · 실행기</text>
-              <text x="591" y="52" font-size="8.1" text-anchor="middle" fill="#4b5563">Docker · Tailscale HTTPS · 원클릭 실행</text>
-            </svg>
+          <div class="d-sec">
+          <p class="d-para">학교는 재학생만 글을 올릴 수 있기를 원했습니다. 하지만 도서관을 지나가다 한 줄 남기는 서비스에 학번이나 본인인증을 붙이면, 아무도 쓰지 않을 것 같았습니다.</p>
+          <p class="d-para">그렇다고 아무 장치도 없으면 QR 사진 한 장으로 학교 밖에서도 계속 글을 올릴 수 있습니다.</p>
           </div>
 
           <div class="d-sec">
-            <div class="d-sec-title">문제 정의</div>
-            <p class="d-para">
-              초기에는 학교 측에서 재학생만 이용할 수 있게 하자는 요구가 있었지만, 학번·본인인증을 붙이면 지나가다 한 줄 남기는 가벼운 참여가 깨지고 반대로 아무 장치가 없으면 외부 어뷰징이 가능했습니다. 또 유료 클라우드·도메인 예산 없이 <strong>포트포워딩·고정 IP가 안 되는 교내 도서관 PC 1대</strong>에 올려야 했고, <strong>비개발자 도서관 직원</strong>이 매일 직접 켜고 끌 수 있어야 했습니다.
-            </p>
+            <div class="d-sec-title">어떻게 풀었나</div>
+          <div class="layers">
+            <div class="layer"><span class="layer-k">기획</span><p>전광판이 학교 한가운데 있다는 점을 쓰기로 했습니다. <strong>QR이 계속 바뀌면</strong> 로그인이 없어도 전광판을 보는 사람 위주로 참여하게 됩니다. 이렇게 학교에 의견을 내고 타협했습니다.</p></div>
+            <div class="layer"><span class="layer-k">서버</span><p>QR은 5분마다 바뀌고, 만들어진 지 10분이 지나면 쓸 수 없습니다. QR 안에는 서버만 만들 수 있는 서명이 들어 있어, 시간을 고치거나 흉내 내면 거절합니다.</p></div>
+            <div class="layer"><span class="layer-k">화면</span><p>그런데 글이 크게 나올 때 함께 뜨는 작은 QR이 전광판에서 읽히지 않았습니다. LED는 점이 커서, QR 한 칸이 점 1.16개 크기로 그려지며 뭉개졌기 때문입니다. <strong>한 칸을 점 3개에 딱 맞춰</strong> 그리게 바꾸자 읽혔습니다.</p></div>
+          </div>
           </div>
 
-          <div class="d-sec">
-            <div class="d-sec-title">해결 과정과 판단</div>
-            <ul class="d-list">
-              <li><strong>5분 교체 서명 QR로 참여·보안 타협</strong>: 지나가며 바로 참여하는 취지를 살려야 한다고 학교 측에 의견을 내고, 인증 대신 <strong>5분마다 교체되는 서명 QR(유효 10분)</strong>로 현장 방문자만 올릴 수 있게 타협안을 조율했습니다.</li>
-              <li><strong>PostgreSQL 단일 스택(Procrastinate · 부분 인덱스) &amp; SSE·ACK</strong>: 도서관 PC 1대 운영 환경에서 관리 컴포넌트를 줄이려고 별도 Redis 브로커 없이 PostgreSQL 기반 <strong>Procrastinate</strong> 비동기 워커로 AI 추론을 API에서 분리했습니다. 전광판 스냅샷 조회에는 노출 대상 전용 <strong>부분 인덱스</strong>를 걸어 1만 건 기준 Full Scan+정렬 <strong>21.2ms → 필요한 40행만 PK 조회 1.49ms(-93%)</strong>로 단축했고, 15초 단독 재생은 <strong>SSE + 완료 ACK + 단절 시 스냅샷 재동기화</strong>로 메시지 유실을 막았습니다.</li>
-              <li><strong>교내망 제약 해결(Tailscale Funnel) + 직원용 원클릭 실행기</strong>: 도서관 PC에 API·DB·워커를 <strong>Docker Compose</strong>로 묶고, 포트포워딩·고정 IP 없는 교내망에서 <strong>Tailscale Funnel</strong>로 무료 고정 HTTPS를 연결했습니다. 송출·설정 화면을 분리하고 바탕화면 아이콘 하나로 켜고 끄는 원클릭 실행기를 만들었습니다.</li>
-            </ul>
-          </div>
           <div class="cond-box">
-            <strong>운영 · 검증</strong> · PostgreSQL 17 합성 1만 건 <code>EXPLAIN ANALYZE</code> 스냅샷 조회 <strong>21.2ms → 1.49ms(-93%)</strong> · 도서관 상시 PC 설치 후 별도 서버·도메인 비용 0원 유지
+            <strong>남은 한계</strong> · 10분 안에 QR 사진을 받은 사람은 밖에서도 들어올 수 있습니다. 시간이 지난 뒤에도 계속 올리는 일을 막는 선에서 정했습니다.
           </div>
         </article>
 
         <article id="mw-case-2" class="case-article">
-          <div class="case-kicker">02 · 대형 LED 최적화 · 팀 협업</div>
-          <h4 class="case-h4">도서관 대형 LED의 구형 브라우저 깨짐과 구름 끊김 해결하기</h4>
+          <div class="case-kicker">02 · 운영 중에 난 문제</div>
+          <h4 class="case-h4">글 24건 중 10건이 실패했습니다. AI 문제가 아니었습니다</h4>
+          <ol class="flow-steps">
+            <li><span>나타난 일</span><b>24건 중 10건 실패</b><em>모두 4초쯤에서 끊김</em></li>
+            <li><span>진짜 원인</span><b>주소 찾기에 12.1초</b><em>답이 없는 DNS에 먼저 물음</em></li>
+            <li class="on"><span>고친 뒤</span><b>0.2초 안팎</b><em>학교 DNS에 바로 물음</em></li>
+          </ol>
 
-          <div class="diagram-box">
-            <svg viewBox="0 0 700 94" width="100%" xmlns="http://www.w3.org/2000/svg">
-              <rect x="6" y="12" width="218" height="68" rx="6" fill="#ffffff" stroke="#374151"/>
-              <text x="115" y="34" font-size="9.5" font-weight="800" text-anchor="middle" fill="#111827">Chrome 80 · 원격 페어링</text>
-              <text x="115" y="52" font-size="8.2" text-anchor="middle" fill="#4b5563">폴리필 · aspect-ratio 폴백 · URL 해시</text>
+          <div class="d-sec">
+          <p class="d-para">2026년 12월 9일, 도서관 전광판에 올라온 글 24건 중 10건이 검수를 마치지 못했습니다. 실패한 글은 모두 4초쯤에서 끊겼습니다.</p>
+          <p class="d-para">글이 올라오면 AI가 먼저 검수합니다. 그러려면 AI 서버의 주소부터 찾아야 하는데, 이 일을 하는 것이 DNS입니다. 이름을 주소로 바꿔 주는 전화번호부 같은 것입니다.</p>
+          <p class="d-para">도서관 PC는 답이 없는 DNS에 먼저 묻고 있었습니다. 그래서 처음 찾는 주소는 <strong>12.1초</strong>가 걸렸습니다. 그런데 서버를 담아 돌리는 Docker는 <strong>4초</strong>면 포기합니다. 한동안 조용하다가 들어온 첫 글이 실패한 까닭입니다.</p>
+          <p class="d-para">검수 서버가 학교 DNS에 바로 묻게 바꾸자 <strong>0.14~0.23초</strong>로 줄었습니다. 학교 DNS 주소가 바뀌면 같은 일이 또 생길 수 있어서, 확인하고 고치는 방법을 운영 문서에 적어 두었습니다.</p>
+          </div>
 
-              <rect x="241" y="12" width="218" height="68" rx="6" fill="#eff6ff" stroke="#2563eb"/>
-              <text x="350" y="34" font-size="9.5" font-weight="800" text-anchor="middle" fill="#2563eb">구름 끊김 개선 (-78%)</text>
-              <text x="350" y="52" font-size="8.2" text-anchor="middle" fill="#374151">Web Animations · React.memo</text>
 
-              <rect x="476" y="12" width="218" height="68" rx="6" fill="#f9fafb" stroke="#9ca3af"/>
-              <text x="585" y="34" font-size="9.5" font-weight="800" text-anchor="middle" fill="#111827">현장 시인성 · 계약 CI</text>
-              <text x="585" y="52" font-size="8.2" text-anchor="middle" fill="#4b5563">LED 앞 대비 조정 · OpenAPI 스키마 고정</text>
-            </svg>
+          <div class="cond-box">
+            <strong>기록</strong> · <a href="https://github.com/eouleoul827/moodwall/commit/e38f1cef5c89a20de286c15f737cc416d353b6dc" target="_blank" rel="noopener" style="color:var(--accent);font-weight:600;">고친 커밋 보기 ↗</a>
+          </div>
+        </article>
+
+        <article id="mw-case-3" class="case-article">
+          <div class="case-kicker">03 · 현장에서만 보인 문제</div>
+          <h4 class="case-h4">전광판에 띄우자 화면이 깨지고 끊겼습니다</h4>
+
+          <div class="d-sec">
+          <p class="d-para">전광판에는 PC 화면을 바로 연결할 수 없었습니다. 전광판 전용 재생기를 써야 했는데, 그 안의 브라우저는 몇 해 전 버전(Chromium 80~86)이었습니다.</p>
           </div>
 
           <div class="d-sec">
-            <div class="d-sec-title">문제 정의</div>
-            <p class="d-para">
-              실제 2046×768 도서관 LED에 띄워 보니 HDMI 직결이 안 돼 구형 브라우저(<strong>NovaStar TU15Pro, Chromium 80~86</strong>)를 써야 했고, <code>aspect-ratio</code> 미지원으로 QR 박스가 무한 리사이즈됐습니다. 또 1초 시계 갱신과 반복 애니메이션이 메인 스레드 스타일 재계산을 유발해 화면이 끊겼고, 4인 협업 중 감정 모델이 두 번 바뀌는 연동 부담도 있었습니다.
-            </p>
+            <div class="d-sec-title">무엇을 고쳤나</div>
+          <div class="layers">
+            <div class="layer"><span class="layer-k">깨짐</span><p>가로세로 비율을 맞추는 기능이 옛 브라우저에 없어, QR과 QR 상자가 서로 크기를 바꾸며 끝없이 다시 그려졌습니다. 상자의 너비만 보고 크기를 정하게 고쳤습니다.</p></div>
+            <div class="layer"><span class="layer-k">끊김</span><p>1초마다 시계가 바뀔 때 구름까지 모두 다시 그리고 있었습니다. 시계와 구름을 나누고, 구름과 비의 움직임은 그래픽 장치가 맡게 했습니다. 1초 가운데 화면을 그리느라 쓰는 시간이 <strong>848ms에서 188ms</strong>로 줄었습니다.</p></div>
+            <div class="layer"><span class="layer-k">글씨</span><p>LED 앞에 서서 1학년 팀원들과 글씨 크기, 구름 색, 날씨 하늘을 다시 맞췄습니다.</p></div>
           </div>
-
-          <div class="d-sec">
-            <div class="d-sec-title">해결 과정과 판단</div>
-            <ul class="d-list">
-              <li><strong>구형 Chrome 80 호환 · 원격 페어링</strong>: Chrome 80 호환 빌드와 폴리필, <code>aspect-ratio</code> 폴백을 넣고, 키보드가 없는 전광판 플레이어를 위해 URL 해시 원격 페어링을 붙였습니다.</li>
-              <li><strong>구름 끊김 개선 · 현장 LED 시인성 조정</strong>: 반복 움직임을 GPU 가속 <code>Web Animations(transform·opacity)</code>로 옮기고 1초 시계와 <code>React.memo</code>로 분리해, CPU 6배 감속 기준 초당 메인 스레드 점유를 <strong>비 효과 단독 848ms/s → 비+구름 30개 동시 188ms/s(-78%)</strong>로 줄였습니다. 현장 LED 앞에서 1학년 팀원들과 글씨 크기·구름 대비·날씨 하늘·제이제이 컬러 QR을 직접 다시 맞췄습니다.</li>
-              <li><strong>모델 교체에도 안 깨지는 계약 CI</strong>: 감정 모델이 두 번 바뀌는(SLM → Gemini → Claude Haiku) 동안 OpenAPI·JSON Schema 계약 CI로 프론트·백엔드 인터페이스를 고정했습니다.</li>
-            </ul>
           </div>
 
           <div class="cond-box">
-            <strong>실기 · CI 검증</strong> · 실제 도서관 <strong>NovaStar TU15Pro 2046×768 LED 패널</strong>에서 페어링·QR·15초 재생·구름 흐름 확인 · 백엔드 <strong>48 pytest</strong> + 프론트 <strong>16 Vitest</strong> + OpenAPI 계약 CI 통과
+            <strong>숫자의 조건</strong> · CPU를 6배 느리게 하고 쟀습니다. 848ms는 비만 내릴 때, 188ms는 비와 구름 30개가 함께 움직일 때입니다. · 실제 도서관 전광판(NovaStar TU15Pro)에서 QR과 15초 재생, 구름 움직임을 확인했습니다.
           </div>
         </article>
+      </section>
+
+      <section id="moodwall-more" class="sub-block" style="scroll-margin-top:68px;">
+        <div class="sub-block-head">
+          <h3>그 밖에 한 일</h3>
+        </div>
+        <ul class="d-list">
+          <li><strong>운영비 0원</strong>: 유료 서버와 도메인 없이 도서관 PC 한 대에 모두 올렸습니다. 학교 망은 밖에서 바로 들어올 수 없어서, Tailscale Funnel로 무료 고정 주소를 만들었습니다.</li>
+          <li><strong>직원이 직접 켜고 끄기</strong>: 개발자가 아닌 도서관 직원도 바탕화면 아이콘으로 켜고, 끄고, 업데이트할 수 있습니다.</li>
+          <li><strong>프로그램 수 줄이기</strong>: PC 한 대로 돌려야 해서 Redis를 따로 두지 않고, PostgreSQL 하나로 데이터와 작업 대기열(Procrastinate)을 함께 처리했습니다.</li>
+          <li><strong>전광판 조회</strong>: 글 1만 건을 넣고 재니 21.2ms가 걸려, 보여 줄 글만 담은 인덱스로 1.49ms까지 줄였습니다. 하루 글 수를 생각하면 지금은 체감되지 않는 차이입니다. (속도는 PostgreSQL 17.8에서 쟀습니다.)</li>
+          <li><strong>팀 약속을 자동으로 확인</strong>: 감정 모델이 두 번 바뀌는 동안(자체 모델 → Gemini → Claude Haiku) 화면과 서버가 주고받는 형식을 CI가 확인하게 해, 서로의 작업이 깨지지 않게 했습니다.</li>
+        </ul>
       </section>
 
       <div class="detail-switch">
@@ -2669,7 +2667,7 @@
           </li>
           <li>
             <strong>기능 연결이 끝난 최종 검증 단계에서는 역할 분업 + 교차 검증 루프를 씁니다</strong>
-            기능 구현과 연동을 마친 마지막 총정리 단계에서는 <strong>설계 검토 보조 / Opus(구현) / Sonnet(고정 테스트) / Codex(UI)</strong>로 역할을 나누고, 서로 다른 AI로 교차 점검한 뒤 서버 534 Jest · 앱 665 · MoodWall 48 pytest/16 Vitest와 현장 실기 화면을 직접 확인해 닫습니다.
+            기능 구현과 연동을 마친 마지막 총정리 단계에서는 <strong>설계 검토 보조 / Opus(구현) / Sonnet(고정 테스트) / Codex(UI)</strong>로 역할을 나누고, 서로 다른 AI로 교차 점검한 뒤 자동 테스트 결과와 현장 실기 화면을 직접 확인해 닫습니다.
           </li>
           <li>
             <strong>현장 제약 선대입과 초기 단계 과잉 하위호환 금지(실사용자 0명 원칙)로 불필요한 코드를 막습니다</strong>
@@ -2785,13 +2783,13 @@
 
     function syncFromHash() {
       const h = (window.location.hash || '').replace(/^#/, '');
-      if (h === 'fellomo' || h === 'fellomo-sheet-top' || h === 'fellomo-why' || h === 'fellomo-demo' || h === 'fellomo-arch' || h === 'fellomo-screens' || h === 'fellomo-backend' || h === 'fellomo-tradeoffs' || h === 'fellomo-verify') {
+      if (h === 'fellomo' || h === 'fellomo-sheet-top' || h === 'fellomo-why' || h === 'fellomo-demo' || h === 'fellomo-arch' || h === 'fellomo-screens' || h === 'fellomo-backend' || h === 'fellomo-tradeoffs' || h === 'fellomo-ops' || h === 'fellomo-verify') {
         showView('fellomo', h === 'fellomo' ? null : h, false);
-      } else if (h === 'moodwall' || h === 'moodwall-sheet-top' || h === 'moodwall-why' || h === 'moodwall-screens' || h === 'moodwall-roles') {
+      } else if (h === 'moodwall' || h === 'moodwall-sheet-top' || h === 'moodwall-why' || h === 'moodwall-screens' || h === 'moodwall-roles' || h === 'moodwall-more') {
         showView('moodwall', h === 'moodwall' ? null : h, false);
       } else if (h === 'case-1' || h === 'case-2' || h === 'case-3' || h === 'case-4') {
         showView('fellomo', h, false);
-      } else if (h === 'mw-case-1' || h === 'mw-case-2') {
+      } else if (h === 'mw-case-1' || h === 'mw-case-2' || h === 'mw-case-3') {
         showView('moodwall', h, false);
       } else if (h === 'case-5' || h === 'case-6' || h === 'case-7') {
         showView('moodwall', 'mw-case-1', false);
