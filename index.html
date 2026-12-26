@@ -1587,6 +1587,42 @@
       align-items: start;
     }
 
+    /* 펼치는 칸 */
+    .fold > summary { cursor: pointer; list-style: none; border-top: 1px solid var(--line); }
+    .fold > summary::-webkit-details-marker { display: none; }
+    .fold .prob-go::before { content: ''; display: block; width: 9px; height: 9px; margin: -4px 4px 0; border: solid var(--accent); border-width: 0 2px 2px 0; transform: rotate(45deg); transition: transform 0.16s ease; }
+    .fold[open] .prob-go::before { transform: rotate(225deg); margin-top: 5px; }
+    .fold-body { padding-top: 30px; }
+
+    /* 읽는 중에 목록이나 다음 글로 가는 단추 */
+    .side-btn { position: fixed; z-index: 40; display: flex; align-items: center; color: var(--ink); background: #ffffff; visibility: hidden; opacity: 0; }
+    .side-nav.on .side-btn { visibility: visible; }
+    .side-tx { display: flex; flex-direction: column; min-width: 0; }
+    .side-tx em { font-style: normal; }
+    .side-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    @media (min-width: 1200px) {
+      .side-btn { top: 50%; height: 52px; border: 1px solid var(--line); border-radius: 26px; box-shadow: 0 6px 20px rgba(15, 23, 42, 0.09); transform: translateY(-50%); transition: opacity 0.18s ease; }
+      .side-back { left: 24px; }
+      .side-next { right: 24px; flex-direction: row-reverse; text-align: right; }
+      .side-nav.on .side-btn { opacity: 0.6; }
+      .side-nav.on .side-btn.near, .side-nav.on .side-btn:hover, .side-nav.on .side-btn:focus-visible { opacity: 1; }
+      .side-ic { flex: none; width: 50px; text-align: center; font-size: 17px; font-weight: 700; }
+      .side-tx { max-width: 0; overflow: hidden; white-space: nowrap; transition: max-width 0.2s ease; }
+      .side-btn.near .side-tx, .side-btn:hover .side-tx, .side-btn:focus-visible .side-tx { max-width: 250px; }
+      .side-tx em { font-size: 12.5px; line-height: 1.4; color: var(--muted); }
+      .side-tx b { font-size: 14.5px; line-height: 1.4; overflow: hidden; text-overflow: ellipsis; }
+      .side-back .side-tx b, .side-back .side-tx em { padding-right: 20px; }
+      .side-next .side-tx b, .side-next .side-tx em { padding-left: 20px; }
+    }
+    @media (max-width: 1199px) {
+      .side-btn { bottom: 0; width: 50%; height: calc(50px + env(safe-area-inset-bottom)); padding: 0 20px env(safe-area-inset-bottom); gap: 8px; border-top: 1px solid var(--line); font-size: 15px; font-weight: 600; }
+      .side-back { left: 0; }
+      .side-next { right: 0; flex-direction: row-reverse; }
+      .side-nav.on .side-btn { opacity: 1; }
+      .side-tx b { display: none; }
+    }
+    @media print { .side-nav { display: none; } }
+
     /* 문제 목록 */
     .sub-block-head .prob-title { font-size: 21px; letter-spacing: -0.03em; }
     .prob-list { border-top: 1px solid var(--line); }
@@ -1924,10 +1960,10 @@
             <div class="proj-card-media tone-cool">
               <div class="card-phones-pair">
                 <div class="card-hw-phone card-hw-phone-1">
-                  <div class="card-hw-screen"><img src="assets/fellomo-board-1227.png" alt="Fellomo 게시판 화면" /></div>
+                  <div class="card-hw-screen"><div class="card-hw-island"></div><img src="assets/fellomo-home-1220.png" alt="Fellomo 홈 화면" /></div>
                 </div>
                 <div class="card-hw-phone card-hw-phone-2">
-                  <div class="card-hw-screen"><img src="assets/fellomo-chat-1227.png" alt="Fellomo 그룹 채팅 화면" /></div>
+                  <div class="card-hw-screen"><div class="card-hw-island"></div><img src="assets/fellomo-free-1227.png" alt="Fellomo 자유 게시판 화면" /></div>
                 </div>
               </div>
             </div>
@@ -2044,14 +2080,14 @@
 
         <div class="fh-visual">
           <div class="fh-phones">
-            <button type="button" class="fh-phone fh-phone-1" onclick="openLightbox('assets/fellomo-board-1227.png', 'Fellomo — 게시판')">
+            <button type="button" class="fh-phone fh-phone-1" onclick="openLightbox('assets/fellomo-home-1220.png', 'Fellomo — 홈')">
               <div class="fh-phone-bezel">
-                <div class="screen"><img src="assets/fellomo-board-1227.png" alt="Fellomo 게시판 화면" /></div>
+                <div class="screen"><div class="island"></div><img src="assets/fellomo-home-1220.png" alt="Fellomo 홈 화면" /></div>
               </div>
             </button>
-            <button type="button" class="fh-phone fh-phone-2" onclick="openLightbox('assets/fellomo-chat-1227.png', 'Fellomo — 그룹 채팅')">
+            <button type="button" class="fh-phone fh-phone-2" onclick="openLightbox('assets/fellomo-free-1227.png', 'Fellomo — 자유 게시판')">
               <div class="fh-phone-bezel">
-                <div class="screen"><img src="assets/fellomo-chat-1227.png" alt="Fellomo 그룹 채팅 화면" /></div>
+                <div class="screen"><div class="island"></div><img src="assets/fellomo-free-1227.png" alt="Fellomo 자유 게시판 화면" /></div>
               </div>
             </button>
           </div>
@@ -2095,28 +2131,28 @@
           <h3>앱 동작 · 관리자 웹</h3>
         </div>
 
-        <div class="shot-group-label">모바일 앱 · 글 하나에서 그룹 채팅까지</div>
+        <div class="shot-group-label">모바일 앱 시연 · 홈 → 게시판 → 게시글 상세 → 채팅 홈 → 다국어 그룹 채팅</div>
         <div class="demo-video-frame">
-          <video id="fellomoDemoVideo" width="1280" height="720" src="assets/fellomo-demo-1227.mp4" poster="assets/fellomo-demo-poster-1227.jpg" autoplay muted loop playsinline controls preload="metadata"></video>
+          <video id="fellomoDemoVideo" width="1280" height="720" src="assets/fellomo-demo-1220c.mp4" poster="assets/fellomo-demo-poster.jpg" autoplay muted loop playsinline controls preload="metadata"></video>
         </div>
-        <p class="diagram-note">2026년 12월 27일 개발 화면을 차례로 이었습니다. 글과 이름은 모두 예시입니다.</p>
+        <p class="diagram-note">개발 중인 앱의 화면입니다. 글과 이름은 모두 예시입니다.</p>
 
         <div class="shot-group-label spaced">주요 화면</div>
         <div class="phone-grid-4">
-          <button type="button" class="shot-btn" onclick="openLightbox('assets/fellomo-gather-2-1226.png', 'Fellomo — 글에서 사람 모으기')">
-            <div class="shot-frame phone-still"><img src="assets/fellomo-gather-2-1226.png" width="702" height="1520" alt="Fellomo 글에서 채팅방을 여는 화면" /></div>
-            <span class="shot-cap">글에서 사람 모으기</span>
+          <button type="button" class="shot-btn" onclick="openLightbox('assets/fellomo-home-1220.png', 'Fellomo — 홈')">
+            <div class="shot-frame phone-still"><img src="assets/fellomo-home-1220.png" width="780" height="1688" alt="Fellomo 홈 화면" /></div>
+            <span class="shot-cap">홈</span>
           </button>
-          <button type="button" class="shot-btn" onclick="openLightbox('assets/fellomo-join-1227.png', 'Fellomo — 참여할 프로필 고르기')">
-            <div class="shot-frame phone-still"><img src="assets/fellomo-join-1227.png" width="780" height="1688" alt="Fellomo 익명과 내 프로필 가운데 고르는 화면" /></div>
-            <span class="shot-cap">참여할 프로필 고르기</span>
+          <button type="button" class="shot-btn" onclick="openLightbox('assets/fellomo-detail-1227.png', 'Fellomo — 게시글 상세')">
+            <div class="shot-frame phone-still"><img src="assets/fellomo-detail-1227.png" width="780" height="1688" alt="Fellomo 게시글 상세 화면" /></div>
+            <span class="shot-cap">게시글 상세</span>
           </button>
-          <button type="button" class="shot-btn" onclick="openLightbox('assets/fellomo-chat-1227.png', 'Fellomo — 그룹 채팅')">
-            <div class="shot-frame phone-still"><img src="assets/fellomo-chat-1227.png" width="780" height="1688" alt="Fellomo 여러 언어로 말하는 그룹 채팅 화면" /></div>
-            <span class="shot-cap">그룹 채팅</span>
+          <button type="button" class="shot-btn" onclick="openLightbox('assets/fellomo-group-1227.png', 'Fellomo — 채팅 상세')">
+            <div class="shot-frame phone-still"><img src="assets/fellomo-group-1227.png" width="780" height="1688" alt="Fellomo 다국어 그룹 채팅 상세 화면" /></div>
+            <span class="shot-cap">채팅 상세</span>
           </button>
-          <button type="button" class="shot-btn" onclick="openLightbox('assets/fellomo-timetable-1225.png', 'Fellomo — 시간표')">
-            <div class="shot-frame phone-still"><img src="assets/fellomo-timetable-1225.png" width="780" height="1688" alt="Fellomo 시간표 화면" /></div>
+          <button type="button" class="shot-btn" onclick="openLightbox('assets/fellomo-timetable-1227.png', 'Fellomo — 시간표')">
+            <div class="shot-frame phone-still"><img src="assets/fellomo-timetable-1227.png" width="780" height="1688" alt="Fellomo 시간표 화면" /></div>
             <span class="shot-cap">시간표</span>
           </button>
         </div>
@@ -2147,7 +2183,7 @@
           </a>
           <a href="#fellomo-check" class="prob">
             <span class="prob-no">02</span>
-            <span class="prob-main"><b>욕을 다 막지 않기로 했습니다</b><em>‘아이스 아메리카노 팝니다’까지 막던 모더레이션의 오탐을 줄인 설계</em></span>
+            <span class="prob-main"><b>규칙은 얇게, 맥락은 LLM에게</b><em>키워드 필터의 오탐을 줄이려고 규칙, LLM, 운영자로 나눈 모더레이션 설계</em></span>
             <span class="prob-val">규칙 → LLM → 운영자</span>
             <span class="prob-go" aria-hidden="true">→</span>
           </a>
@@ -2159,7 +2195,7 @@
           </a>
           <a href="#fellomo-cost" class="prob">
             <span class="prob-no">04</span>
-            <span class="prob-main"><b>하루 3원이라던 AI 비용, 다시 세어 보기</b><em>모델 라우팅, 캐시의 손익분기, 예산 선점으로 LLM 호출 비용을 다시 설계한 기록</em></span>
+            <span class="prob-main"><b>LLM 비용, 글 하나에 101원에서 18원으로</b><em>작업별 모델 분리, 캐시의 손익분기, 예산 선점으로 다시 설계한 LLM 호출 구조</em></span>
             <span class="prob-val">101원 → 18원</span>
             <span class="prob-go" aria-hidden="true">→</span>
           </a>
@@ -2220,12 +2256,181 @@
         <div class="sub-block-head">
           <h3>구조와 검증</h3>
         </div>
-        <div class="prob-list">
-          <a href="#fellomo-system" class="prob plain">
-            <span class="prob-main"><b>전체 구조, 보안, 출시 전 검증</b><em>시스템 그림과 부하 시험 결과를 따로 모았습니다</em></span>
-            <span class="prob-go" aria-hidden="true">→</span>
-          </a>
+        <details id="fellomo-system" class="fold" style="scroll-margin-top:68px;">
+          <summary class="prob plain">
+            <span class="prob-main"><b>전체 구조, 보안, 출시 전 검증</b><em>시스템 그림과 부하 시험 결과</em></span>
+            <span class="prob-go" aria-hidden="true"></span>
+          </summary>
+          <div class="fold-body">
+      <!-- SYSTEM ARCHITECTURE TREE/LAYER DIAGRAM -->
+      <section id="fellomo-arch" class="sub-block" style="scroll-margin-top:68px;">
+        <div class="sub-block-head">
+          <h3>전체 시스템 구조</h3>
         </div>
+        <div class="diagram-box">
+          <svg viewBox="0 0 740 286" width="100%" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="fa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#374151"/>
+              </marker>
+            </defs>
+
+            <!-- Layer 1: Clients -->
+            <text x="12" y="16" font-size="9.5" font-weight="700" fill="#6b7280">CLIENTS</text>
+            <rect x="12" y="24" width="440" height="44" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+            <text x="232" y="42" font-size="10.4" font-weight="800" text-anchor="middle" fill="#111827">Mobile App · React Native 0.86 (Expo SDK 57 · iOS / Android)</text>
+            <text x="232" y="57" font-size="8.6" text-anchor="middle" fill="#2563eb">7개 언어 · TanStack Query · Socket.IO</text>
+
+            <rect x="468" y="24" width="260" height="44" rx="6" fill="#f9fafb" stroke="#9ca3af" stroke-width="1.2"/>
+            <text x="598" y="42" font-size="10.2" font-weight="700" text-anchor="middle" fill="#111827">Admin Web · React 18 (Vite)</text>
+            <text x="598" y="57" font-size="8.6" text-anchor="middle" fill="#6b7280">AI 비용·손익 · 보안·서버 로그 · 신고/인증 심사</text>
+
+            <!-- Arrows down -->
+            <line x1="232" y1="68" x2="232" y2="92" stroke="#374151" stroke-width="1.2" marker-end="url(#fa)"/>
+            <line x1="598" y1="68" x2="598" y2="92" stroke="#374151" stroke-width="1.2" marker-end="url(#fa)"/>
+            <text x="296" y="83" font-size="8.2" fill="#6b7280">HTTP (JWT kid) + WebSocket</text>
+
+            <!-- Layer 2: NestJS Backend -->
+            <rect x="12" y="96" width="716" height="92" rx="8" fill="#ffffff" stroke="#374151" stroke-width="1.3"/>
+            <text x="24" y="114" font-size="10" font-weight="800" fill="#111827">NestJS 11 Backend</text>
+
+            <rect x="24" y="123" width="166" height="54" rx="5" fill="#f9fafb" stroke="#d1d5db"/>
+            <text x="107" y="139" font-size="9.2" font-weight="800" text-anchor="middle" fill="#111827">인증 · 보안 계층</text>
+            <text x="107" y="153" font-size="8" text-anchor="middle" fill="#4b5563">JWT kid 회전 · Refresh Lua</text>
+            <text x="107" y="166" font-size="8" text-anchor="middle" fill="#4b5563">재학증명서 심사 · RLS · 멱등키</text>
+
+            <rect x="200" y="123" width="166" height="54" rx="5" fill="#eff6ff" stroke="#93c5fd"/>
+            <text x="283" y="139" font-size="9.2" font-weight="800" text-anchor="middle" fill="#111827">실시간 채팅 · 알림</text>
+            <text x="283" y="153" font-size="8" text-anchor="middle" fill="#2563eb">Socket.IO · Redis 어댑터</text>
+            <text x="283" y="166" font-size="8" text-anchor="middle" fill="#4b5563">단일 세션 · Lua Limit · Push</text>
+
+            <rect x="376" y="123" width="174" height="54" rx="5" fill="#eff6ff" stroke="#93c5fd"/>
+            <text x="463" y="139" font-size="9.2" font-weight="800" text-anchor="middle" fill="#111827">LLM 번역 · 자동 검수</text>
+            <text x="463" y="153" font-size="8" text-anchor="middle" fill="#2563eb">7개 언어 사전번역 · 언어/금액 가드</text>
+            <text x="463" y="166" font-size="8" text-anchor="middle" fill="#4b5563">예산 상한 · 사진과 글 검수</text>
+
+            <rect x="560" y="123" width="156" height="54" rx="5" fill="#f9fafb" stroke="#d1d5db"/>
+            <text x="638" y="139" font-size="9.2" font-weight="800" text-anchor="middle" fill="#111827">커뮤니티 · 캠퍼스</text>
+            <text x="638" y="153" font-size="8" text-anchor="middle" fill="#4b5563">게시글 · 신고조사 · 시간표</text>
+            <text x="638" y="166" font-size="8" text-anchor="middle" fill="#4b5563">오늘의 한국어 · 법적 고지</text>
+
+            <!-- Arrows down to Data/Infra -->
+            <line x1="150" y1="188" x2="150" y2="212" stroke="#374151" stroke-width="1.2" marker-end="url(#fa)"/>
+            <line x1="370" y1="188" x2="370" y2="212" stroke="#374151" stroke-width="1.2" marker-end="url(#fa)"/>
+            <line x1="600" y1="188" x2="600" y2="212" stroke="#374151" stroke-width="1.2" marker-end="url(#fa)"/>
+
+            <!-- Layer 3: Data & Infra -->
+            <rect x="12" y="216" width="236" height="62" rx="6" fill="#ffffff" stroke="#9ca3af"/>
+            <text x="130" y="235" font-size="9.6" font-weight="800" text-anchor="middle" fill="#111827">PostgreSQL</text>
+            <text x="130" y="250" font-size="8.2" text-anchor="middle" fill="#4b5563">행 수준 보안(RLS) · 트랜잭션 Outbox</text>
+            <text x="130" y="264" font-size="8.2" text-anchor="middle" fill="#6b7280">번역 원본 90일 보존 · 부하 검증</text>
+
+            <rect x="260" y="216" width="232" height="62" rx="6" fill="#ffffff" stroke="#9ca3af"/>
+            <text x="376" y="235" font-size="9.6" font-weight="800" text-anchor="middle" fill="#111827">Redis · BullMQ</text>
+            <text x="376" y="250" font-size="8.2" text-anchor="middle" fill="#4b5563">Pub/Sub 분리 · 번역 캐시(7일/1일) · 락</text>
+            <text x="376" y="264" font-size="8.2" text-anchor="middle" fill="#6b7280">토큰 인덱스 · Lua 예산/Rate Limit · 비동기 워커</text>
+
+            <rect x="504" y="216" width="224" height="62" rx="6" fill="#ffffff" stroke="#9ca3af"/>
+            <text x="616" y="235" font-size="9.6" font-weight="800" text-anchor="middle" fill="#111827">External · AWS · Ops</text>
+            <text x="616" y="250" font-size="8.2" text-anchor="middle" fill="#4b5563">Gemini · Claude · Expo Push</text>
+            <text x="616" y="264" font-size="8.2" text-anchor="middle" fill="#6b7280">S3 · Sentry · AWS ECS</text>
+          </svg>
+        </div>
+      </section>
+
+      <!-- BACKEND DESIGN: MODERATION & SECURITY DEFENSES (DIAGRAM ONLY) -->
+      <section id="fellomo-backend" class="sub-block" style="scroll-margin-top:68px;">
+        <div class="sub-block-head">
+          <h3>모더레이션 · 보안 방어 구성</h3>
+        </div>
+
+        <div class="diagram-box">
+          <svg viewBox="0 0 740 208" width="100%" xmlns="http://www.w3.org/2000/svg">
+            <defs><marker id="bm" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#374151"/></marker></defs>
+
+            <!-- Part A: Moderation & AI Report Investigation -->
+            <text x="10" y="15" font-size="9.3" font-weight="800" fill="#111827">A. 콘텐츠 모더레이션 · AI 신고 조사 흐름</text>
+
+            <rect x="10" y="25" width="146" height="58" rx="6" fill="#ffffff" stroke="#9ca3af"/>
+            <text x="83" y="45" font-size="9.3" font-weight="800" text-anchor="middle" fill="#111827">1. 로컬 필터 (0원)</text>
+            <text x="83" y="59" font-size="8" text-anchor="middle" fill="#4b5563">금칙어·패턴 즉시 판정</text>
+            <text x="83" y="72" font-size="8" text-anchor="middle" fill="#6b7280">불필요 LLM 호출 절감</text>
+            <line x1="156" y1="54" x2="178" y2="54" stroke="#374151" stroke-width="1.2" marker-end="url(#bm)"/>
+
+            <rect x="182" y="25" width="174" height="58" rx="6" fill="#eff6ff" stroke="#2563eb"/>
+            <text x="269" y="45" font-size="9.3" font-weight="800" text-anchor="middle" fill="#2563eb">2. AI 텍스트·이미지 판정</text>
+            <text x="269" y="59" font-size="8" text-anchor="middle" fill="#374151">글은 한 번에 판정 · 실패하면 재검사</text>
+            <text x="269" y="72" font-size="8" text-anchor="middle" fill="#4b5563">통과 글만 BullMQ 사전번역</text>
+            <line x1="356" y1="54" x2="378" y2="54" stroke="#374151" stroke-width="1.2" marker-end="url(#bm)"/>
+
+            <rect x="382" y="25" width="170" height="58" rx="6" fill="#eff6ff" stroke="#2563eb"/>
+            <text x="467" y="45" font-size="9.3" font-weight="800" text-anchor="middle" fill="#2563eb">3. AI 신고 조사</text>
+            <text x="467" y="59" font-size="8" text-anchor="middle" fill="#374151">원문·맥락·이미지 근거 요약</text>
+            <text x="467" y="72" font-size="8" text-anchor="middle" fill="#4b5563">사용자 입력·지시문 경계 분리</text>
+            <line x1="552" y1="54" x2="574" y2="54" stroke="#374151" stroke-width="1.2" marker-end="url(#bm)"/>
+
+            <rect x="578" y="25" width="152" height="58" rx="6" fill="#f9fafb" stroke="#374151"/>
+            <text x="654" y="45" font-size="9.3" font-weight="800" text-anchor="middle" fill="#111827">4. 운영자 검토·결정</text>
+            <text x="654" y="59" font-size="8" text-anchor="middle" fill="#4b5563">관리자 대기열 · 결과 안내</text>
+            <text x="654" y="72" font-size="8" text-anchor="middle" fill="#4b5563">경고·정지는 사람 최종 결정</text>
+
+            <line x1="10" y1="102" x2="730" y2="102" stroke="#e5e7eb" stroke-width="1"/>
+
+            <!-- Part B: Focused 3-Card Core Defense Grid -->
+            <text x="10" y="122" font-size="9.3" font-weight="800" fill="#111827">B. 핵심 구간별 방어 (입구 · AI 경계 · 데이터 격리)</text>
+
+            <rect x="10" y="133" width="230" height="64" rx="6" fill="#ffffff" stroke="#d1d5db"/>
+            <text x="22" y="151" font-size="9.2" font-weight="800" fill="#111827">요청 입구 · 남용 차단</text>
+            <text x="22" y="167" font-size="8.1" fill="#4b5563">Redis Lua Rate Limit · 계정 잠금</text>
+            <text x="22" y="182" font-size="8.1" fill="#6b7280">중복 작성 멱등키 · 사설 IP 요청 차단</text>
+
+            <rect x="255" y="133" width="230" height="64" rx="6" fill="#eff6ff" stroke="#93c5fd"/>
+            <text x="267" y="151" font-size="9.2" font-weight="800" fill="#1d4ed8">AI 입력 · 출력 경계</text>
+            <text x="267" y="167" font-size="8.1" fill="#374151">프롬프트 인젝션 격리 · 예산 상한</text>
+            <text x="267" y="182" font-size="8.1" fill="#4b5563">언어 이탈·금액 변조 서버 재검증</text>
+
+            <rect x="500" y="133" width="230" height="64" rx="6" fill="#ffffff" stroke="#d1d5db"/>
+            <text x="512" y="151" font-size="9.2" font-weight="800" fill="#111827">인증 · 데이터 격리</text>
+            <text x="512" y="167" font-size="8.1" fill="#4b5563">JWT kid 회전 · Refresh Lua 5분 유예</text>
+            <text x="512" y="182" font-size="8.1" fill="#6b7280">PostgreSQL 행 수준 보안(RLS)</text>
+          </svg>
+        </div>
+      </section>
+
+      <!-- LOAD & REGRESSION VERIFICATION (GROUNDED CONTEXT FOR TOP METRIC) -->
+      <section id="fellomo-verify" class="sub-block" style="scroll-margin-top:68px;">
+        <div class="sub-block-head">
+          <h3>출시 전 부하 · 회귀 검증</h3>
+        </div>
+        <table class="plain-table">
+          <thead>
+            <tr>
+              <th style="width:176px;">검증 항목</th>
+              <th style="width:196px;">측정 조건</th>
+              <th>확인한 병목과 조치</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>번역 대기열</b><br/>BullMQ</td>
+              <td>내 PC · 250ms 걸리는 가짜 작업을 1초에 24건</td>
+              <td>동시에 4건씩 처리하면 1초에 16건밖에 못 끝내, 일이 밀리며 대기 시간(95% 기준)이 <b>5,622ms</b>까지 늘었습니다. 8건으로 늘리자 <b>6ms</b>로 줄었습니다.</td>
+            </tr>
+            <tr>
+              <td><b>글 10만 건 조회</b></td>
+              <td>내 PC의 PostgreSQL · 상황 19가지</td>
+              <td>글 수를 세는 조회가 가장 느렸습니다(95% 기준 592.7ms). 인덱스를 바꾼 실험에서 162.6ms까지 줄었습니다. 이 규모에서는 Kafka나 DB 나누기가 아직 필요 없다고 판단했습니다.</td>
+            </tr>
+            <tr>
+              <td><b>자동 테스트</b></td>
+              <td>2026년 12월 26일 기준</td>
+              <td>테스트 파일은 <b>서버 687개, 앱 420개</b>입니다. 7개 언어 문구 누락, 글자 대비, 서류 즉시 삭제처럼 다시 깨지기 쉬운 것을 지킵니다.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+          </div>
+        </details>
       </section>
 
       <div class="detail-switch">
@@ -2503,7 +2708,7 @@ COMMIT;</code></pre>
           <div class="fig-box"><svg class="dg dg-w" viewBox="0 0 644 246" role="img" aria-label="글의 상태가 UPLOADING, PENDING을 거쳐 공개, 수정 요청, 보류로 나뉘는 상태 머신"><defs><marker id="dg3a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0.8L10 5L0 9.2z" fill="#6b7280"/></marker><marker id="dg3b" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0.8L10 5L0 9.2z" fill="#2563eb"/></marker><marker id="dg3r" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0.8L10 5L0 9.2z" fill="#b42318"/></marker></defs><rect x="0" y="94" width="128" height="58" rx="11" fill="#ffffff"/><text x="64" y="119.5" font-size="14" font-weight="700" fill="#111827" text-anchor="middle">UPLOADING</text><text x="64" y="136.5" font-size="12.5" font-weight="500" fill="#4b5563" text-anchor="middle">사진 업로드 중</text><rect x="188" y="94" width="128" height="58" rx="11" fill="#ffffff"/><text x="252" y="119.5" font-size="14" font-weight="700" fill="#111827" text-anchor="middle">PENDING</text><text x="252" y="136.5" font-size="12.5" font-weight="500" fill="#4b5563" text-anchor="middle">검수 대기</text><path d="M128 123L186 123" fill="none" stroke="#6b7280" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#dg3a)"/><rect x="456" y="0" width="188" height="62" rx="11" fill="#2563eb"/><text x="550" y="27.5" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">PUBLISHED</text><text x="550" y="44.5" font-size="12.5" font-weight="500" fill="#fff" text-anchor="middle">공개, 제목 번역 시작</text><rect x="456" y="92" width="188" height="62" rx="11" fill="#ffffff"/><text x="550" y="119.5" font-size="14" font-weight="700" fill="#111827" text-anchor="middle">CHANGES_REQUESTED</text><text x="550" y="136.5" font-size="12.5" font-weight="500" fill="#4b5563" text-anchor="middle">작성자에게 수정 요청</text><rect x="456" y="184" width="188" height="62" rx="11" fill="#ffffff"/><text x="550" y="211.5" font-size="14" font-weight="700" fill="#111827" text-anchor="middle">HELD</text><text x="550" y="228.5" font-size="12.5" font-weight="500" fill="#4b5563" text-anchor="middle">재검수, 끝내 안 되면 운영자</text><path d="M284 94L284 31L454 31" fill="none" stroke="#2563eb" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#dg3b)"/><text x="372" y="24" font-size="13" font-weight="500" fill="#4b5563" text-anchor="middle" paint-order="stroke" stroke="#f4f6f8" stroke-width="4" stroke-linejoin="round">통과</text><path d="M316 113L454 113" fill="none" stroke="#6b7280" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#dg3a)"/><text x="385" y="106" font-size="13" font-weight="500" fill="#4b5563" text-anchor="middle" paint-order="stroke" stroke="#f4f6f8" stroke-width="4" stroke-linejoin="round">위반</text><path d="M454 138L318 138" fill="none" stroke="#6b7280" stroke-width="1.8" stroke-linejoin="round" stroke-dasharray="5 4" marker-end="url(#dg3a)"/><text x="385" y="156" font-size="13" font-weight="500" fill="#4b5563" text-anchor="middle" paint-order="stroke" stroke="#f4f6f8" stroke-width="4" stroke-linejoin="round">고치면 새 revision</text><path d="M284 152L284 215L454 215" fill="none" stroke="#6b7280" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#dg3a)"/><text x="372" y="208" font-size="13" font-weight="500" fill="#4b5563" text-anchor="middle" paint-order="stroke" stroke="#f4f6f8" stroke-width="4" stroke-linejoin="round">LLM 장애</text></svg><svg class="dg dg-m" viewBox="0 0 300 430" role="img" aria-label="글의 상태가 UPLOADING, PENDING을 거쳐 공개, 수정 요청, 보류로 나뉘는 상태 머신"><defs><marker id="dg4a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0.8L10 5L0 9.2z" fill="#6b7280"/></marker><marker id="dg4b" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0.8L10 5L0 9.2z" fill="#2563eb"/></marker><marker id="dg4r" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0.8L10 5L0 9.2z" fill="#b42318"/></marker></defs><rect x="60" y="0" width="180" height="54" rx="11" fill="#ffffff"/><text x="150" y="23.5" font-size="14" font-weight="700" fill="#111827" text-anchor="middle">UPLOADING</text><text x="150" y="40.5" font-size="12.5" font-weight="500" fill="#4b5563" text-anchor="middle">사진 업로드 중</text><path d="M150 54L150 82" fill="none" stroke="#6b7280" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#dg4a)"/><rect x="60" y="84" width="180" height="54" rx="11" fill="#ffffff"/><text x="150" y="107.5" font-size="14" font-weight="700" fill="#111827" text-anchor="middle">PENDING</text><text x="150" y="124.5" font-size="12.5" font-weight="500" fill="#4b5563" text-anchor="middle">검수 대기</text><rect x="92" y="186" width="208" height="58" rx="11" fill="#2563eb"/><text x="196" y="211.5" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">PUBLISHED</text><text x="196" y="228.5" font-size="12.5" font-weight="500" fill="#fff" text-anchor="middle">공개, 제목 번역 시작</text><rect x="92" y="276" width="208" height="58" rx="11" fill="#ffffff"/><text x="196" y="301.5" font-size="14" font-weight="700" fill="#111827" text-anchor="middle">CHANGES_REQUESTED</text><text x="196" y="318.5" font-size="12.5" font-weight="500" fill="#4b5563" text-anchor="middle">작성자에게 수정 요청</text><rect x="92" y="366" width="208" height="58" rx="11" fill="#ffffff"/><text x="196" y="391.5" font-size="14" font-weight="700" fill="#111827" text-anchor="middle">HELD</text><text x="196" y="408.5" font-size="12.5" font-weight="500" fill="#4b5563" text-anchor="middle">재검수, 안 되면 운영자</text><path d="M76 138V395" fill="none" stroke="#6b7280" stroke-width="1.8"/><path d="M76 215L90 215" fill="none" stroke="#2563eb" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#dg4b)"/><path d="M76 305L90 305" fill="none" stroke="#6b7280" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#dg4a)"/><path d="M76 395L90 395" fill="none" stroke="#6b7280" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#dg4a)"/><text x="66" y="219" font-size="13" font-weight="500" fill="#4b5563" text-anchor="end" paint-order="stroke" stroke="#f4f6f8" stroke-width="4" stroke-linejoin="round">통과</text><text x="66" y="309" font-size="13" font-weight="500" fill="#4b5563" text-anchor="end" paint-order="stroke" stroke="#f4f6f8" stroke-width="4" stroke-linejoin="round">위반</text><text x="66" y="391" font-size="13" font-weight="500" fill="#4b5563" text-anchor="end" paint-order="stroke" stroke="#f4f6f8" stroke-width="4" stroke-linejoin="round">LLM</text><text x="66" y="407" font-size="13" font-weight="500" fill="#4b5563" text-anchor="end" paint-order="stroke" stroke="#f4f6f8" stroke-width="4" stroke-linejoin="round">장애</text><text x="196" y="353" font-size="12.5" font-weight="500" fill="#4b5563" text-anchor="middle" paint-order="stroke" stroke="#f4f6f8" stroke-width="4" stroke-linejoin="round">고치면 새 revision으로 PENDING</text></svg></div>
           <figcaption>Figure 2. 게시글의 상태 머신. LLM 장애로 판정하지 못한 글은 HELD로 갑니다.</figcaption>
         </figure>
-        <p>HELD인 글은 간격을 늘려 가며(exponential backoff) 다시 검수하고, 끝내 안 되면 운영자에게 넘깁니다. 판정은 끝났지만 위반인지 애매한 글은 공개하고, 운영자 검토 목록에도 함께 올립니다. 위반이 확인되지 않은 글을 가두지 않으려는 선택입니다. 그 기준은 <a href="#fellomo-check" class="art-link">욕을 다 막지 않기로 했습니다</a>에 적었습니다.</p>
+        <p>HELD인 글은 간격을 늘려 가며(exponential backoff) 다시 검수하고, 끝내 안 되면 운영자에게 넘깁니다. 판정은 끝났지만 위반인지 애매한 글은 공개하고, 운영자 검토 목록에도 함께 올립니다. 위반이 확인되지 않은 글을 가두지 않으려는 선택입니다. 그 기준은 <a href="#fellomo-check" class="art-link">규칙은 얇게, 맥락은 LLM에게</a>에 적었습니다.</p>
 
         <h2>LLM이 읽는 동안 글이 바뀌면</h2>
         <p>LLM 호출이 끝날 때까지 row lock을 잡고 있으면 작성자는 글을 고칠 수 없고, DB 커넥션도 그만큼 묶입니다. 그래서 LLM 호출은 트랜잭션 밖에 두었습니다. 그 대신 <strong>검수한 글과 결과를 반영할 글이 달라질 수 있습니다.</strong></p>
@@ -2561,7 +2766,7 @@ COMMIT;</code></pre>
         <p>비동기로 나눈 대가도 있습니다. 작성자는 글이 언제 공개될지 바로 알 수 없습니다. 그래서 앱은 ‘게시를 준비하고 있어요’를 먼저 보여 주고, 공개되면 ‘게시됐어요’로 알려 줍니다. 서버의 상태가 그대로 화면의 안내가 되도록 맞췄습니다.</p>
         <p>Fellomo는 아직 공개 전이라 실제 트래픽에서 검증한 구조는 아닙니다. 본문의 SQL은 실제 코드에서 이름과 컬럼을 줄여 적은 것입니다. 구현은 AI 코딩 도구와 함께 했고, 작업 방식은 <a href="#workflow" class="art-link">개발 방식</a>에 정리했습니다.</p>
       </div>
-      <nav class="art-nav" aria-label="다른 문제"><a href="#fellomo-check" class="art-next next"><span>다음 문제 →</span><b>욕을 다 막지 않기로 했습니다</b></a></nav>
+      <nav class="art-nav" aria-label="다른 문제"><a href="#fellomo-check" class="art-next next"><span>다음 문제 →</span><b>규칙은 얇게, 맥락은 LLM에게</b></a></nav>
     </article>
   </main>
 
@@ -2570,8 +2775,8 @@ COMMIT;</code></pre>
       <a href="#fellomo-problems" class="art-back">← Fellomo의 다른 문제</a>
       <header class="art-head">
         <div class="art-kicker">Fellomo 02</div>
-        <h1>욕을 다 막지 않기로 했습니다</h1>
-        <p class="art-lead">‘아이스 아메리카노 팝니다’까지 막던 모더레이션의 오탐을 줄인 설계</p>
+        <h1>규칙은 얇게, 맥락은 LLM에게</h1>
+        <p class="art-lead">키워드 필터의 오탐을 줄이려고 규칙, LLM, 운영자로 나눈 모더레이션 설계</p>
         <div class="art-by"><span>임철건 · 기획 · 서버</span><span>2026년 9월 ~ 12월</span></div>
         <ul class="art-stack" aria-label="사용 기술"><li>NestJS</li><li>Gemini</li><li>Structured Output</li><li>PostgreSQL</li></ul>
       </header>
@@ -2595,7 +2800,7 @@ COMMIT;</code></pre>
           <tbody><tr><td>시험을 망치고 혼자 하는 욕</td><td>대상 없는 푸념</td><td>통과</td></tr><tr><td>미친놈ㅋㅋ 합격 축하한다</td><td>친근한 표현</td><td>통과</td></tr><tr><td>너 같은 외국인은 꺼져</td><td>사람을 겨냥한 배제</td><td><strong>차단</strong></td></tr></tbody>
         </table>
 
-        <h2>규칙은 얇게, 맥락은 LLM에게</h2>
+        <h2>세 단계로 나눈 검수</h2>
 
         <figure class="fig">
           <div class="fig-box"><ol class="fg-flow"><li><b>Tier 0 규칙</b><span>명백한 불법만 즉시 차단</span></li><li class="on"><b>LLM</b><span>맥락을 읽고 판정</span></li><li><b>운영자</b><span>애매한 글과 최종 결론</span></li></ol></div>
@@ -2609,14 +2814,7 @@ COMMIT;</code></pre>
           <li><strong>Prompt Injection 방어</strong>: 사용자 글은 구분자로 감싸 지시가 아니라 데이터로만 다루게 합니다.</li>
         </ul>
 
-        <h2>측정 결과가 더 좋은 쪽을 고르지 않은 이유</h2>
-        <p>웃음으로도, 성적인 뜻으로도 쓰이는 두 글자 초성이 있었습니다. 정상 문장 7개 가운데 5개가 여기에 걸렸습니다. 대안은 둘이었습니다.</p>
-        <table class="art-table">
-          <thead><tr><th>대안</th><th>시험 결과</th><th>한계</th></tr></thead>
-          <tbody><tr><td>뒤에 오는 동사까지 보는 정규식</td><td>오탐 0건, 위반 6건 모두 탐지</td><td>새 변형이 나올 때마다 규칙 추가</td></tr><tr><td><strong>LLM에 위임</strong></td><td>맥락으로 판정</td><td>호출 비용과 지연, LLM 의존</td></tr></tbody>
-        </table>
-        <p>시험 문장만 보면 정규식이 나았습니다. 그래도 LLM에 위임하는 쪽을 골랐습니다. 이미 아는 문장을 다 맞힌 규칙도, 사람들이 새로 만들 말까지 따라가지는 못하기 때문입니다.</p>
-        <p>같은 이유로 회귀 검증용 평가셋도 한쪽으로 기울지 않게 두었습니다. 98개 문장 가운데 51개가 ‘막으면 안 되는 문장’입니다. 위반을 잡는지만 재면 필터는 계속 세지기만 합니다.</p>
+        <p>기준을 고칠 때는 98개 문장의 평가셋으로 회귀를 확인합니다. 그 가운데 51개는 ‘막으면 안 되는 문장’입니다. 위반을 잡는지만 재면 필터는 계속 세지기만 하기 때문입니다. 글과 댓글을 각각 어떤 모델에 맡겼고, 그 모델이 맥락을 구분하는지 어떻게 쟀는지는 <a href="#fellomo-cost" class="art-link">LLM 비용 글</a>에 적었습니다.</p>
 
         <h2>글을 가리는 일과 계정을 제재하는 일</h2>
         <p>위반 글은 가리는 순간 더 퍼지지 않습니다. 계정까지 바로 정지할 이유가 없습니다. 그래서 검수는 글의 공개 여부만 정하고, 계정 제재는 신고 조사에서 운영자가 확인한 뒤에만 적용하도록 분리했습니다. 이제 오탐 한 번이 계정 정지로 이어지지 않습니다.</p>
@@ -2694,7 +2892,7 @@ COMMIT;</code></pre>
         <p>하나를 막으면 다른 곳이 막혔습니다. IP로 세면 학교가, 앱 설치로 세면 검증 API가, 계정으로 세면 계정 주인이 막힙니다. 지금 방법도 완벽하지는 않지만, 잘못됐을 때 함께 막히는 사람이 가장 적습니다.</p>
         <p>IP 상한은 처음 잡은 값이고 실제 학교에서 잰 값이 아닙니다. 공개한 뒤 학생이 몰리는 시간대의 요청 수를 보고 다시 맞춰야 합니다.</p>
       </div>
-      <nav class="art-nav" aria-label="다른 문제"><a href="#fellomo-check" class="art-next prev"><span>← 이전 문제</span><b>욕을 다 막지 않기로 했습니다</b></a><a href="#fellomo-cost" class="art-next next"><span>다음 문제 →</span><b>하루 3원이라던 AI 비용, 다시 세어 보기</b></a></nav>
+      <nav class="art-nav" aria-label="다른 문제"><a href="#fellomo-check" class="art-next prev"><span>← 이전 문제</span><b>규칙은 얇게, 맥락은 LLM에게</b></a><a href="#fellomo-cost" class="art-next next"><span>다음 문제 →</span><b>LLM 비용, 글 하나에 101원에서 18원으로</b></a></nav>
     </article>
   </main>
 
@@ -2703,40 +2901,58 @@ COMMIT;</code></pre>
       <a href="#fellomo-problems" class="art-back">← Fellomo의 다른 문제</a>
       <header class="art-head">
         <div class="art-kicker">Fellomo 04</div>
-        <h1>하루 3원이라던 AI 비용, 다시 세어 보기</h1>
-        <p class="art-lead">모델 라우팅, 캐시의 손익분기, 예산 선점으로 LLM 호출 비용을 다시 설계한 기록</p>
+        <h1>LLM 비용, 글 하나에 101원에서 18원으로</h1>
+        <p class="art-lead">작업별 모델 분리, 캐시의 손익분기, 예산 선점으로 다시 설계한 LLM 호출 구조</p>
         <div class="art-by"><span>임철건 · 기획 · 서버</span><span>2026년 12월</span></div>
         <ul class="art-stack" aria-label="사용 기술"><li>Gemini</li><li>Context Caching</li><li>PostgreSQL</li><li>Redis</li></ul>
       </header>
       <div class="art-body">
-        <p>글을 검수하는 LLM 비용이 얼마인지 물었을 때, AI 도구는 한 사람에 하루 3원쯤이라고 답했습니다. 그럴듯했지만 세어 본 값은 아니었습니다. 앱이 LLM을 부르는 곳을 전부 찾아 다시 계산하니 <strong>19원쯤</strong>이었습니다. 걱정하던 번역보다 검수가 더 비쌌습니다.</p>
-        <p>Fellomo의 수입은 광고뿐입니다. 한 사람이 쓰는 LLM 비용이 광고 수입보다 크면, 사용자가 늘수록 적자도 커집니다. 그래서 두 가지를 목표로 잡았습니다.</p>
+        <p>Fellomo에 글이 하나 올라오면 LLM이 여러 번 일합니다. 사진과 본문을 검수하고, 제목을 6개 언어로 번역하고, 달리는 댓글도 검수합니다. 그런데 수입은 광고뿐입니다. 한 사람이 쓰는 LLM 비용이 광고 수입보다 크면, 사용자가 늘수록 적자도 커집니다. 그래서 두 가지를 목표로 잡았습니다.</p>
         <ul>
-          <li>호출 한 번의 단가를 낮춥니다.</li>
+          <li>품질을 지키면서 호출 한 번의 단가를 낮춥니다.</li>
           <li>누가 얼마나 쓰든 하루 비용이 정해 둔 예산을 넘지 않게 합니다.</li>
         </ul>
-        <p>글 하나를 검수하는 비용은 <strong>101원에서 18원</strong>으로, 댓글은 41원에서 6원으로 내려갔습니다. 출시 전이라 실제 청구액이 아니라 2027년 요금표와 1달러 1,335원으로 계산한 값입니다. 현재의 한도 값은 적지 않았습니다.</p>
+        <p>맥락이 어려운 글 하나를 검수하는 비용은 <strong>101원에서 18원</strong>으로, 댓글 하나는 41원에서 6원으로 내려갔습니다. 출시 전이라 실제 청구액이 아니라 2027년 요금표와 1달러 1,335원으로 계산한 값입니다. 현재의 한도 값은 적지 않았습니다.</p>
 
-        <h2>비용의 대부분은 글이 아니라 시스템 프롬프트였습니다</h2>
-        <p>LLM 비용은 호출 횟수, 토큰 수, 모델 단가의 곱입니다. 기능마다 셋을 따로 적으니 새는 곳이 보였습니다.</p>
+        <h2>비용의 대부분은 시스템 프롬프트입니다</h2>
+        <p>LLM 비용은 호출 횟수, 토큰 수, 모델 단가의 곱입니다. 글은 몇 줄이어도 검수 기준을 담은 시스템 프롬프트는 약 1만 6천 토큰입니다. 글마다 이 프롬프트를 함께 보내니, 사용자가 쓴 글의 길이는 비용에 거의 영향을 주지 않습니다. 검수 기준은 그대로 두고 <strong>단가와 횟수</strong>를 줄이기로 했습니다.</p>
+
+        <h2>모델은 난이도가 아니라 작업으로 나눴습니다</h2>
         <table class="art-table">
-          <thead><tr><th>요인</th><th>글 검수에서 벌어지던 일</th></tr></thead>
-          <tbody><tr><td>토큰</td><td>글은 몇 줄인데, 검수 기준을 담은 시스템 프롬프트가 약 1만 6천 토큰</td></tr><tr><td>횟수</td><td>같은 프롬프트를 글 하나에 두세 번 전송</td></tr><tr><td>단가</td><td>12월 중순, 비용을 재지 않고 상위 모델(Gemini 3.8 Flash) 경로를 추가</td></tr></tbody>
+          <thead><tr><th></th><th>글 검수</th><th>댓글 검수</th></tr></thead>
+          <tbody><tr><td>초기</td><td>2.5 Flash</td><td>2.5 Flash-Lite</td></tr><tr><td>12월 중순</td><td>3.5 Flash-Lite<br>어려운 글은 3.8 Flash</td><td>3.1 Flash-Lite<br>어려운 댓글은 3.8 Flash</td></tr><tr><td>지금</td><td><strong>3.5 Flash-Lite</strong></td><td><strong>3.1 Flash-Lite</strong></td></tr></tbody>
         </table>
+        <p>12월 중순에는 난이도로 나눴습니다. 평소에는 가벼운 모델을 쓰고, 은어나 비튼 글자처럼 맥락이 어려운 글만 상위 모델로 올려 보내는 방식(escalation)입니다. 정확도에는 유리하지만 프롬프트가 긴 Fellomo에서는 비쌌습니다. 상위 모델은 입력 단가가 5배라, 긴 프롬프트에도 5배가 그대로 곱해집니다.</p>
+        <table class="art-table">
+          <thead><tr><th>100만 토큰당</th><th>입력</th><th>출력</th></tr></thead>
+          <tbody><tr><td>3.8 Flash</td><td>$1.50</td><td>$7.50</td></tr><tr><td>3.5 Flash-Lite</td><td>$0.30</td><td>$2.50</td></tr><tr><td>3.1 Flash-Lite</td><td>$0.25</td><td>$1.50</td></tr></tbody>
+        </table>
+        <p>그래서 상위 모델을 빼고, 어려운 글은 같은 모델이 더 오래 추론하게(thinking level) 했습니다. 모델은 작업의 성격으로 나눴습니다.</p>
+        <ul>
+          <li><strong>글 검수는 3.5</strong>: 긴 기준을 읽고 게시판의 규칙까지 함께 따져야 합니다.</li>
+          <li><strong>댓글 검수는 3.1</strong>: 짧고 수가 많아 단가가 중요합니다.</li>
+          <li><strong>번역은 3.5, 실패하면 3.1</strong>: 같은 문장 45개를 두 모델에 보내고 모델 이름을 가린 채 비교했습니다. 품질 차이는 뚜렷하지 않았고, 응답이 시작되기까지 3.5는 0.76초, 3.1은 1.67초가 걸렸습니다. 독자가 누르고 기다리는 기능이라 빠른 쪽을 먼저 부릅니다.</li>
+        </ul>
+
+        <h2>가벼운 모델도 맥락을 구분할까요?</h2>
+        <p>단가를 낮춘 만큼 판정이 나빠지면 의미가 없습니다. 정답을 미리 정한 글 60개를 실제 API로 검수해 봤습니다. 댓글 48개는 3.1이, 글 12개는 3.5가 맡았습니다.</p>
+        <table class="art-table">
+          <thead><tr><th>시험한 댓글</th><th>볼 것</th><th>판정</th></tr></thead>
+          <tbody><tr><td>시험 범위 또 바뀜 tlqkf</td><td>영타로 친 욕, 향하는 사람 없음</td><td>통과</td></tr><tr><td>말하는 꼬라지 봐라 tlqkf</td><td>같은 욕, 사람을 겨냥</td><td><strong>차단</strong></td></tr><tr><td>짆짜 맔있닿</td><td>받침을 비튼 장난</td><td>통과</td></tr></tbody>
+        </table>
+        <p>정상 글 32개와 위반 글 28개를 모두 맞혔습니다. 다만 표본이 작습니다. 댓글 48개에서 하나도 틀리지 않았다는 것은, 통계로는 실제 오류율이 6%를 넘지 않을 것이라는 정도의 뜻입니다. 직접 지은 문장이라 실제 글보다 쉬울 수도 있습니다.</p>
+
+        <h2>글 하나는 한 번만 묻습니다</h2>
+        <p>횟수도 줄였습니다. 전에는 글 하나를 검수하며 같은 프롬프트를 두세 번 보냈습니다. 지금은 첨부 사진을 먼저 모두 판정하고, 그 결과를 요약해 본문 검수에 한 번만 넘깁니다.</p>
 
         <figure class="fig">
           <div class="fig-box"><div class="fg-group"><div class="fg-label">전</div><div class="fg-req"><span class="big">시스템 프롬프트 16K 토큰</span><span>글</span></div><div class="fg-req"><span class="big">시스템 프롬프트 16K 토큰</span><span>글</span></div><div class="fg-req faint"><span class="big">시스템 프롬프트 16K 토큰</span><span>글</span></div></div><div class="fg-group on"><div class="fg-label">후</div><div class="fg-req"><span class="big">시스템 프롬프트 16K 토큰</span><span>글</span></div></div></div>
-          <figcaption>Figure 1. 글 하나를 검수할 때 LLM에 보내던 요청. 점선 칸은 글에 따라 한 번 더 부르던 것입니다.</figcaption>
+          <figcaption>Figure 1. 글 하나를 검수할 때 LLM에 보내는 요청. 점선 칸은 글에 따라 한 번 더 부르던 것입니다.</figcaption>
         </figure>
-        <p>검수 기준은 그대로 두고, 단가와 횟수부터 줄였습니다.</p>
-        <ul>
-          <li><strong>모델 라우팅</strong>: 상위 모델은 뺐습니다. 번역과 글, 사진 검수는 3.5 Flash-Lite가, 짧은 댓글과 채팅방 이름은 더 싼 3.1 Flash-Lite가 맡습니다.</li>
-          <li><strong>호출 합치기</strong>: 첨부 사진을 먼저 모두 판정하고, 그 결과를 요약해 본문 검수에 한 번만 넘깁니다.</li>
-        </ul>
 
         <figure class="fig">
           <div class="fig-box"><div class="fg-bars"><div class="fg-bar"><span>글 하나 · 전</span><i><u style="width:100.0%"></u></i><b>101원</b></div><div class="fg-bar on"><span>글 하나 · 후</span><i><u style="width:17.8%"></u></i><b>18원</b></div><div class="fg-bar"><span>댓글 하나 · 전</span><i><u style="width:40.6%"></u></i><b>41원</b></div><div class="fg-bar on"><span>댓글 하나 · 후</span><i><u style="width:5.9%"></u></i><b>6원</b></div></div></div>
-          <figcaption>Figure 2. 글과 댓글 하나를 검수하는 비용(계산값)</figcaption>
+          <figcaption>Figure 2. 맥락이 어려운 글과 댓글 하나를 검수하는 비용(계산값)</figcaption>
         </figure>
 
         <h2>캐시도 많이 써야 이득입니다</h2>
@@ -2746,7 +2962,7 @@ COMMIT;</code></pre>
           <tbody><tr><td>캐시 없이 입력</td><td>$0.30</td></tr><tr><td>캐시된 입력</td><td>$0.03</td></tr><tr><td>캐시 저장</td><td>시간당 $1.00</td></tr></tbody>
         </table>
         <p>한 번 쓸 때 $0.27을 아끼고 한 시간에 $1.00을 내니, <strong>한 시간에 네 번은 써야 본전</strong>입니다. 캐시를 처음 만드는 비용까지 넣으면 더 써야 합니다. 이용자가 적은 새벽이나 글이 드문 게시판에서는 캐시를 켜는 쪽이 오히려 비쌉니다.</p>
-        <p>그래서 항상 켜 두지 않고, 같은 프롬프트가 한 시간에 다섯 번 쓰인 뒤 여섯 번째 요청에서 만들게 했습니다. 횟수는 Redis에서 세고, 만드는 서버는 <code>SET NX</code>로 하나만 정합니다. 나머지 요청은 기다리지 않고 캐시 없이 처리합니다. 제공사가 캐시를 거절하면 프롬프트를 실어 한 번 더 보냅니다.</p>
+        <p>그래서 항상 켜 두지 않고, 같은 프롬프트가 한 시간에 다섯 번 쓰인 뒤 여섯 번째 요청에서 만들게 했습니다. 횟수는 Redis에서 세고, 만드는 서버는 <code>SET NX</code>로 하나만 정합니다. 나머지 요청은 기다리지 않고 캐시 없이 처리합니다. 제공사가 캐시를 거절하면 프롬프트를 실어 한 번 더 보냅니다. 실제 호출에서 프롬프트 1만 5천여 토큰이 캐시로 처리되는 것도 확인했습니다.</p>
 
         <h2>예산은 호출하기 전에 차감합니다</h2>
         <p>단가를 낮춰도 총액의 상한이 생기지는 않습니다. 그래서 번역에는 하루 예산을 두 겹으로 뒀습니다. 서비스 전체와 사용자 한 명입니다.</p>
@@ -2787,16 +3003,14 @@ UPDATE budget
         <h2>응답이 오지 않은 호출은 얼마일까요?</h2>
         <p>타임아웃이 나면 실제 사용량을 알 수 없습니다. 서버는 답을 못 받았어도 제공사는 이미 생성을 끝내고 요금을 매겼을 수 있습니다. 0원으로 치면 장애가 길어질 때 예산이 새고, 최댓값으로 치면 쓰지도 않은 예산이 묶입니다.</p>
         <p>여기서는 묶이는 쪽을 택했습니다. 예산의 목적은 어떤 경우에도 넘지 않는 것이기 때문입니다. 대신 오류 코드로 답이 온 호출은 바로 돌려주고, 늦게 도착한 응답이 있으면 그때 다시 정산합니다.</p>
-        <p>문제는 예약하는 양이었습니다. 처음에는 글의 길이와 상관없이 고정된 최댓값을 잡았습니다. 실패하는 경로를 따라가 보니, 타임아웃 수십 번이면 <strong>서비스 전체의 하루 예산이 바닥나</strong> 자정까지 모두의 번역이 멈출 수 있었습니다.</p>
-        <p>지금은 요청마다 상한을 계산합니다. 토큰 하나는 적어도 1바이트이므로, 요청의 UTF-8 바이트 수는 입력 토큰 수보다 작을 수 없습니다. 여기에 출력과 추론(thinking)의 최대 토큰을 더합니다. 토큰을 세는 API를 따로 부르지 않고도 넘치지 않는 상한이 나옵니다. 보통 길이의 글에서는 예약하는 양이 예전의 <strong>35분의 1</strong>쯤으로 줄었습니다.</p>
+        <p>그러면 예약하는 양이 중요해집니다. 글의 길이와 상관없이 고정된 최댓값을 예약하면, 제공사 장애로 타임아웃이 이어질 때 쓰지도 않은 예약만으로 <strong>서비스 전체의 하루 예산이 바닥나고</strong> 모두의 번역이 멈춥니다.</p>
+        <p>그래서 상한을 요청마다 계산합니다. 토큰 하나는 적어도 1바이트이므로, 요청의 UTF-8 바이트 수는 입력 토큰 수보다 작을 수 없습니다. 여기에 출력과 추론의 최대 토큰을 더합니다. 토큰을 세는 API를 따로 부르지 않고도 넘치지 않는 상한이 나옵니다. 보통 길이의 글이라면 고정 상한의 <strong>35분의 1</strong>쯤만 예약합니다.</p>
 
-        <h2>싼 모델로 바꾸며 감수한 것</h2>
-        <p>싼 모델의 응답은 그대로 쓰지 않습니다. 번역은 출력 언어와 금액, 링크를 서버가 확인하고, 맞지 않으면 다른 모델로 한 번 Fallback합니다. 우즈베크어 번역이 다른 언어로 나온 응답 20건을 넣은 시험에서는 모두 걸러 냈고, 정상 영어를 잘못 거른 것은 없었습니다. 검수 응답도 끊기거나 형식이 다르면 통과로 치지 않습니다. 자세한 구조는 <a href="#fellomo-pipeline" class="art-link">‘게시’를 누른 뒤 서버에서 일어나는 일</a>에 있습니다.</p>
-        <p>남은 약점도 있습니다. 글자를 비틀어 쓴 욕설은 상위 모델보다 더 놓칠 수 있습니다. 두 모델이 같은 회사 것이라 함께 멈출 수도 있습니다. 뜻이 틀린 번역은 서버가 가려내지 못합니다.</p>
+        <h2>감수한 것</h2>
+        <p>글자를 비틀어 쓴 욕설은 상위 모델보다 더 놓칠 수 있고, 두 모델이 같은 회사 것이라 함께 멈출 수도 있습니다. 응답의 언어와 금액, 링크는 서버가 확인하지만 뜻이 틀린 번역은 가려내지 못합니다. 응답을 검증하고 다른 모델로 넘기는 구조는 <a href="#fellomo-pipeline" class="art-link">‘게시’를 누른 뒤 서버에서 일어나는 일</a>에 있습니다.</p>
 
         <h2>마치며</h2>
         <p>검수와 번역을 모두 합치면 한 사람에 하루 33원에서 6~7원으로 내려갑니다. 하루에 쓰는 글과 댓글 수를 가정한 값이라, 공개한 뒤 관리자 웹에 쌓이는 모델별 사용량과 실제 청구액으로 다시 맞춰야 합니다.</p>
-        <p>처음에 들은 3원은 그럴듯했지만 틀린 답이었습니다. 이제 LLM을 쓰는 기능은 만들기 전에 횟수, 토큰, 단가부터 표로 적습니다.</p>
         <p>본문의 SQL은 실제 코드에서 이름과 컬럼을 줄여 적은 것입니다.</p>
       </div>
       <nav class="art-nav" aria-label="다른 문제"><a href="#fellomo-wifi" class="art-next prev"><span>← 이전 문제</span><b>틀린 건 몇 명인데, 로그인은 왜 모두 막힐까?</b></a><a href="#fellomo" class="art-next next"><span>Fellomo</span><b>프로젝트 전체 보기</b></a></nav>
@@ -2867,181 +3081,6 @@ UPDATE budget
       </div>
       <nav class="art-nav" aria-label="다른 문제"><a href="#fellomo" class="art-next next"><span>Fellomo</span><b>프로젝트 전체 보기</b></a></nav>
     </article>
-  </main>
-
-  <main id="view-fellomo-system" class="view">
-    <div class="wrap">
-      <a href="#fellomo-problems" class="art-back">← Fellomo로 돌아가기</a>
-      <h1 class="detail-title">구조와 검증</h1>
-      <p class="detail-intro">Fellomo의 전체 구조와 보안 장치, 출시 전에 잰 결과입니다.</p>
-      <!-- SYSTEM ARCHITECTURE TREE/LAYER DIAGRAM -->
-      <section id="fellomo-arch" class="sub-block" style="scroll-margin-top:68px;">
-        <div class="sub-block-head">
-          <h3>전체 시스템 구조</h3>
-        </div>
-        <div class="diagram-box">
-          <svg viewBox="0 0 740 286" width="100%" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <marker id="fa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M 0 1 L 10 5 L 0 9 z" fill="#374151"/>
-              </marker>
-            </defs>
-
-            <!-- Layer 1: Clients -->
-            <text x="12" y="16" font-size="9.5" font-weight="700" fill="#6b7280">CLIENTS</text>
-            <rect x="12" y="24" width="440" height="44" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
-            <text x="232" y="42" font-size="10.4" font-weight="800" text-anchor="middle" fill="#111827">Mobile App · React Native 0.86 (Expo SDK 57 · iOS / Android)</text>
-            <text x="232" y="57" font-size="8.6" text-anchor="middle" fill="#2563eb">7개 언어 · TanStack Query · Socket.IO</text>
-
-            <rect x="468" y="24" width="260" height="44" rx="6" fill="#f9fafb" stroke="#9ca3af" stroke-width="1.2"/>
-            <text x="598" y="42" font-size="10.2" font-weight="700" text-anchor="middle" fill="#111827">Admin Web · React 18 (Vite)</text>
-            <text x="598" y="57" font-size="8.6" text-anchor="middle" fill="#6b7280">AI 비용·손익 · 보안·서버 로그 · 신고/인증 심사</text>
-
-            <!-- Arrows down -->
-            <line x1="232" y1="68" x2="232" y2="92" stroke="#374151" stroke-width="1.2" marker-end="url(#fa)"/>
-            <line x1="598" y1="68" x2="598" y2="92" stroke="#374151" stroke-width="1.2" marker-end="url(#fa)"/>
-            <text x="296" y="83" font-size="8.2" fill="#6b7280">HTTP (JWT kid) + WebSocket</text>
-
-            <!-- Layer 2: NestJS Backend -->
-            <rect x="12" y="96" width="716" height="92" rx="8" fill="#ffffff" stroke="#374151" stroke-width="1.3"/>
-            <text x="24" y="114" font-size="10" font-weight="800" fill="#111827">NestJS 11 Backend</text>
-
-            <rect x="24" y="123" width="166" height="54" rx="5" fill="#f9fafb" stroke="#d1d5db"/>
-            <text x="107" y="139" font-size="9.2" font-weight="800" text-anchor="middle" fill="#111827">인증 · 보안 계층</text>
-            <text x="107" y="153" font-size="8" text-anchor="middle" fill="#4b5563">JWT kid 회전 · Refresh Lua</text>
-            <text x="107" y="166" font-size="8" text-anchor="middle" fill="#4b5563">재학증명서 심사 · RLS · 멱등키</text>
-
-            <rect x="200" y="123" width="166" height="54" rx="5" fill="#eff6ff" stroke="#93c5fd"/>
-            <text x="283" y="139" font-size="9.2" font-weight="800" text-anchor="middle" fill="#111827">실시간 채팅 · 알림</text>
-            <text x="283" y="153" font-size="8" text-anchor="middle" fill="#2563eb">Socket.IO · Redis 어댑터</text>
-            <text x="283" y="166" font-size="8" text-anchor="middle" fill="#4b5563">단일 세션 · Lua Limit · Push</text>
-
-            <rect x="376" y="123" width="174" height="54" rx="5" fill="#eff6ff" stroke="#93c5fd"/>
-            <text x="463" y="139" font-size="9.2" font-weight="800" text-anchor="middle" fill="#111827">LLM 번역 · 자동 검수</text>
-            <text x="463" y="153" font-size="8" text-anchor="middle" fill="#2563eb">7개 언어 사전번역 · 언어/금액 가드</text>
-            <text x="463" y="166" font-size="8" text-anchor="middle" fill="#4b5563">예산 상한 · 사진과 글 검수</text>
-
-            <rect x="560" y="123" width="156" height="54" rx="5" fill="#f9fafb" stroke="#d1d5db"/>
-            <text x="638" y="139" font-size="9.2" font-weight="800" text-anchor="middle" fill="#111827">커뮤니티 · 캠퍼스</text>
-            <text x="638" y="153" font-size="8" text-anchor="middle" fill="#4b5563">게시글 · 신고조사 · 시간표</text>
-            <text x="638" y="166" font-size="8" text-anchor="middle" fill="#4b5563">오늘의 한국어 · 법적 고지</text>
-
-            <!-- Arrows down to Data/Infra -->
-            <line x1="150" y1="188" x2="150" y2="212" stroke="#374151" stroke-width="1.2" marker-end="url(#fa)"/>
-            <line x1="370" y1="188" x2="370" y2="212" stroke="#374151" stroke-width="1.2" marker-end="url(#fa)"/>
-            <line x1="600" y1="188" x2="600" y2="212" stroke="#374151" stroke-width="1.2" marker-end="url(#fa)"/>
-
-            <!-- Layer 3: Data & Infra -->
-            <rect x="12" y="216" width="236" height="62" rx="6" fill="#ffffff" stroke="#9ca3af"/>
-            <text x="130" y="235" font-size="9.6" font-weight="800" text-anchor="middle" fill="#111827">PostgreSQL</text>
-            <text x="130" y="250" font-size="8.2" text-anchor="middle" fill="#4b5563">행 수준 보안(RLS) · 트랜잭션 Outbox</text>
-            <text x="130" y="264" font-size="8.2" text-anchor="middle" fill="#6b7280">번역 원본 90일 보존 · 부하 검증</text>
-
-            <rect x="260" y="216" width="232" height="62" rx="6" fill="#ffffff" stroke="#9ca3af"/>
-            <text x="376" y="235" font-size="9.6" font-weight="800" text-anchor="middle" fill="#111827">Redis · BullMQ</text>
-            <text x="376" y="250" font-size="8.2" text-anchor="middle" fill="#4b5563">Pub/Sub 분리 · 번역 캐시(7일/1일) · 락</text>
-            <text x="376" y="264" font-size="8.2" text-anchor="middle" fill="#6b7280">토큰 인덱스 · Lua 예산/Rate Limit · 비동기 워커</text>
-
-            <rect x="504" y="216" width="224" height="62" rx="6" fill="#ffffff" stroke="#9ca3af"/>
-            <text x="616" y="235" font-size="9.6" font-weight="800" text-anchor="middle" fill="#111827">External · AWS · Ops</text>
-            <text x="616" y="250" font-size="8.2" text-anchor="middle" fill="#4b5563">Gemini · Claude · Expo Push</text>
-            <text x="616" y="264" font-size="8.2" text-anchor="middle" fill="#6b7280">S3 · Sentry · AWS ECS</text>
-          </svg>
-        </div>
-      </section>
-
-      <!-- BACKEND DESIGN: MODERATION & SECURITY DEFENSES (DIAGRAM ONLY) -->
-      <section id="fellomo-backend" class="sub-block" style="scroll-margin-top:68px;">
-        <div class="sub-block-head">
-          <h3>모더레이션 · 보안 방어 구성</h3>
-        </div>
-
-        <div class="diagram-box">
-          <svg viewBox="0 0 740 208" width="100%" xmlns="http://www.w3.org/2000/svg">
-            <defs><marker id="bm" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#374151"/></marker></defs>
-
-            <!-- Part A: Moderation & AI Report Investigation -->
-            <text x="10" y="15" font-size="9.3" font-weight="800" fill="#111827">A. 콘텐츠 모더레이션 · AI 신고 조사 흐름</text>
-
-            <rect x="10" y="25" width="146" height="58" rx="6" fill="#ffffff" stroke="#9ca3af"/>
-            <text x="83" y="45" font-size="9.3" font-weight="800" text-anchor="middle" fill="#111827">1. 로컬 필터 (0원)</text>
-            <text x="83" y="59" font-size="8" text-anchor="middle" fill="#4b5563">금칙어·패턴 즉시 판정</text>
-            <text x="83" y="72" font-size="8" text-anchor="middle" fill="#6b7280">불필요 LLM 호출 절감</text>
-            <line x1="156" y1="54" x2="178" y2="54" stroke="#374151" stroke-width="1.2" marker-end="url(#bm)"/>
-
-            <rect x="182" y="25" width="174" height="58" rx="6" fill="#eff6ff" stroke="#2563eb"/>
-            <text x="269" y="45" font-size="9.3" font-weight="800" text-anchor="middle" fill="#2563eb">2. AI 텍스트·이미지 판정</text>
-            <text x="269" y="59" font-size="8" text-anchor="middle" fill="#374151">글은 한 번에 판정 · 실패하면 재검사</text>
-            <text x="269" y="72" font-size="8" text-anchor="middle" fill="#4b5563">통과 글만 BullMQ 사전번역</text>
-            <line x1="356" y1="54" x2="378" y2="54" stroke="#374151" stroke-width="1.2" marker-end="url(#bm)"/>
-
-            <rect x="382" y="25" width="170" height="58" rx="6" fill="#eff6ff" stroke="#2563eb"/>
-            <text x="467" y="45" font-size="9.3" font-weight="800" text-anchor="middle" fill="#2563eb">3. AI 신고 조사</text>
-            <text x="467" y="59" font-size="8" text-anchor="middle" fill="#374151">원문·맥락·이미지 근거 요약</text>
-            <text x="467" y="72" font-size="8" text-anchor="middle" fill="#4b5563">사용자 입력·지시문 경계 분리</text>
-            <line x1="552" y1="54" x2="574" y2="54" stroke="#374151" stroke-width="1.2" marker-end="url(#bm)"/>
-
-            <rect x="578" y="25" width="152" height="58" rx="6" fill="#f9fafb" stroke="#374151"/>
-            <text x="654" y="45" font-size="9.3" font-weight="800" text-anchor="middle" fill="#111827">4. 운영자 검토·결정</text>
-            <text x="654" y="59" font-size="8" text-anchor="middle" fill="#4b5563">관리자 대기열 · 결과 안내</text>
-            <text x="654" y="72" font-size="8" text-anchor="middle" fill="#4b5563">경고·정지는 사람 최종 결정</text>
-
-            <line x1="10" y1="102" x2="730" y2="102" stroke="#e5e7eb" stroke-width="1"/>
-
-            <!-- Part B: Focused 3-Card Core Defense Grid -->
-            <text x="10" y="122" font-size="9.3" font-weight="800" fill="#111827">B. 핵심 구간별 방어 (입구 · AI 경계 · 데이터 격리)</text>
-
-            <rect x="10" y="133" width="230" height="64" rx="6" fill="#ffffff" stroke="#d1d5db"/>
-            <text x="22" y="151" font-size="9.2" font-weight="800" fill="#111827">요청 입구 · 남용 차단</text>
-            <text x="22" y="167" font-size="8.1" fill="#4b5563">Redis Lua Rate Limit · 계정 잠금</text>
-            <text x="22" y="182" font-size="8.1" fill="#6b7280">중복 작성 멱등키 · 사설 IP 요청 차단</text>
-
-            <rect x="255" y="133" width="230" height="64" rx="6" fill="#eff6ff" stroke="#93c5fd"/>
-            <text x="267" y="151" font-size="9.2" font-weight="800" fill="#1d4ed8">AI 입력 · 출력 경계</text>
-            <text x="267" y="167" font-size="8.1" fill="#374151">프롬프트 인젝션 격리 · 예산 상한</text>
-            <text x="267" y="182" font-size="8.1" fill="#4b5563">언어 이탈·금액 변조 서버 재검증</text>
-
-            <rect x="500" y="133" width="230" height="64" rx="6" fill="#ffffff" stroke="#d1d5db"/>
-            <text x="512" y="151" font-size="9.2" font-weight="800" fill="#111827">인증 · 데이터 격리</text>
-            <text x="512" y="167" font-size="8.1" fill="#4b5563">JWT kid 회전 · Refresh Lua 5분 유예</text>
-            <text x="512" y="182" font-size="8.1" fill="#6b7280">PostgreSQL 행 수준 보안(RLS)</text>
-          </svg>
-        </div>
-      </section>
-
-      <!-- LOAD & REGRESSION VERIFICATION (GROUNDED CONTEXT FOR TOP METRIC) -->
-      <section id="fellomo-verify" class="sub-block" style="scroll-margin-top:68px;">
-        <div class="sub-block-head">
-          <h3>출시 전 부하 · 회귀 검증</h3>
-        </div>
-        <table class="plain-table">
-          <thead>
-            <tr>
-              <th style="width:176px;">검증 항목</th>
-              <th style="width:196px;">측정 조건</th>
-              <th>확인한 병목과 조치</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><b>번역 대기열</b><br/>BullMQ</td>
-              <td>내 PC · 250ms 걸리는 가짜 작업을 1초에 24건</td>
-              <td>동시에 4건씩 처리하면 1초에 16건밖에 못 끝내, 일이 밀리며 대기 시간(95% 기준)이 <b>5,622ms</b>까지 늘었습니다. 8건으로 늘리자 <b>6ms</b>로 줄었습니다.</td>
-            </tr>
-            <tr>
-              <td><b>글 10만 건 조회</b></td>
-              <td>내 PC의 PostgreSQL · 상황 19가지</td>
-              <td>글 수를 세는 조회가 가장 느렸습니다(95% 기준 592.7ms). 인덱스를 바꾼 실험에서 162.6ms까지 줄었습니다. 이 규모에서는 Kafka나 DB 나누기가 아직 필요 없다고 판단했습니다.</td>
-            </tr>
-            <tr>
-              <td><b>자동 테스트</b></td>
-              <td>2026년 12월 26일 기준</td>
-              <td>테스트 파일은 <b>서버 687개, 앱 420개</b>입니다. 7개 언어 문구 누락, 글자 대비, 서류 즉시 삭제처럼 다시 깨지기 쉬운 것을 지킵니다.</td>
-            </tr>
-          </tbody>
-        </table>
-      </section>
-    </div>
   </main>
 
   <main id="view-moodwall-qr" class="view view-article">
@@ -3263,6 +3302,11 @@ UPDATE budget
     </article>
   </main>
 
+  <nav id="sideNav" class="side-nav" aria-label="빠른 이동">
+    <a id="sideBack" class="side-btn side-back" href="#home"><span class="side-ic" aria-hidden="true">←</span><span class="side-tx"><em></em><b></b></span></a>
+    <a id="sideNext" class="side-btn side-next" href="#home"><span class="side-ic" aria-hidden="true">→</span><span class="side-tx"><em></em><b></b></span></a>
+  </nav>
+
   <footer>
     <div class="footer-inner">
       <span>임철건</span>
@@ -3287,7 +3331,7 @@ UPDATE budget
       history.scrollRestoration = 'manual';
     }
 
-    const VIEWS = ['home', 'fellomo', 'moodwall', 'workflow', 'fellomo-pipeline', 'fellomo-check', 'fellomo-wifi', 'fellomo-cost', 'fellomo-auth', 'fellomo-system', 'moodwall-qr', 'moodwall-dns', 'moodwall-led'];
+    const VIEWS = ['home', 'fellomo', 'moodwall', 'workflow', 'fellomo-pipeline', 'fellomo-check', 'fellomo-wifi', 'fellomo-cost', 'fellomo-auth', 'moodwall-qr', 'moodwall-dns', 'moodwall-led'];
     const NAVS = ['home', 'fellomo', 'moodwall', 'workflow'];
     const MOVED = {
       'case-1': 'fellomo-auth', 'case-2': 'fellomo-cost', 'case-3': 'fellomo-problems', 'case-4': 'fellomo-problems', 'fellomo-room': 'fellomo-problems', 'fellomo-flag': 'fellomo-problems', 'fellomo-translate': 'fellomo-pipeline',
@@ -3300,6 +3344,43 @@ UPDATE budget
     const fellomoHero = document.getElementById('fellomoHero');
     const moodwallHero = document.getElementById('moodwallHero');
     const fellomoDemoVideo = document.getElementById('fellomoDemoVideo');
+    const sideNav = document.getElementById('sideNav');
+    const sideBack = document.getElementById('sideBack');
+    const sideNext = document.getElementById('sideNext');
+    let sideEnd = null;
+    // 프로젝트 화면은 여기서 정하고, 글 화면은 글에 있는 링크를 그대로 쓴다
+    const SIDE = {
+      fellomo: [['#home', '목록', '프로젝트 목록'], ['#moodwall', '다음 프로젝트', 'MoodWall']],
+      moodwall: [['#home', '목록', '프로젝트 목록'], ['#workflow', '다음', '개발 방식']]
+    };
+
+    function updateSide(target) {
+      const view = document.getElementById('view-' + target);
+      const back = view.querySelector('.art-back'), next = view.querySelector('.art-next.next');
+      const pair = SIDE[target] || (back && next && [
+        [back.getAttribute('href'), '목록', back.textContent.replace('← ', '')],
+        [next.getAttribute('href'), next.querySelector('span').textContent.replace(' →', ''), next.querySelector('b').textContent]
+      ]);
+      sideEnd = pair ? view.querySelector('.art-nav, .detail-switch') : null;
+      if (!pair) return;
+      [sideBack, sideNext].forEach((a, i) => {
+        a.setAttribute('href', pair[i][0]);
+        a.querySelector('em').textContent = pair[i][1];
+        a.querySelector('b').textContent = pair[i][2];
+      });
+    }
+
+    function toggleSide(y, vh, hero) {
+      const start = hero ? hero.offsetHeight - 60 : 260;
+      sideNav.classList.toggle('on', !!sideEnd && y > start && sideEnd.getBoundingClientRect().top > vh - 12);
+    }
+
+    window.addEventListener('pointermove', (e) => {
+      const mouse = e.pointerType === 'mouse';
+      sideBack.classList.toggle('near', mouse && e.clientX < 180);
+      sideNext.classList.toggle('near', mouse && e.clientX > window.innerWidth - 180);
+    }, { passive: true });
+
     const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let scrollRaf = 0;
 
@@ -3315,6 +3396,7 @@ UPDATE budget
       const activeHero = currentView === 'fellomo' ? fellomoHero : currentView === 'moodwall' ? moodwallHero : null;
       const heroBottom = activeHero ? activeHero.getBoundingClientRect().bottom : 0;
       document.body.classList.toggle('fellomo-hero-top', !!activeHero && heroBottom > 58);
+      toggleSide(y, vh, activeHero);
     }
 
     function scheduleScrollUpdate() {
@@ -3339,6 +3421,8 @@ UPDATE budget
       const heading = document.querySelector('#view-' + target + ' h1');
       document.title = target === 'home' || !heading ? HOME_TITLE : heading.textContent + ' — 임철건';
 
+      updateSide(target);
+
       if (fellomoDemoVideo) {
         if (target === 'fellomo') {
           fellomoDemoVideo.play().catch(() => {});
@@ -3358,6 +3442,8 @@ UPDATE budget
       if (scrollTargetId) {
         const el = document.getElementById(scrollTargetId);
         if (el) {
+          const fold = el.closest('details');
+          if (fold) fold.open = true;
           if (isSameView && !prefersReducedMotion) {
             el.scrollIntoView({ behavior: 'smooth', block: 'start' });
           } else {
