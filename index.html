@@ -1924,10 +1924,10 @@
             <div class="proj-card-media tone-cool">
               <div class="card-phones-pair">
                 <div class="card-hw-phone card-hw-phone-1">
-                  <div class="card-hw-screen"><div class="card-hw-island"></div><img src="assets/fellomo-home-1220.png" alt="Fellomo 홈 화면" /></div>
+                  <div class="card-hw-screen"><img src="assets/fellomo-board-1227.png" alt="Fellomo 게시판 화면" /></div>
                 </div>
                 <div class="card-hw-phone card-hw-phone-2">
-                  <div class="card-hw-screen"><div class="card-hw-island"></div><img src="assets/fellomo-board-1220.png" alt="Fellomo 자유 게시판 화면" /></div>
+                  <div class="card-hw-screen"><img src="assets/fellomo-chat-1227.png" alt="Fellomo 그룹 채팅 화면" /></div>
                 </div>
               </div>
             </div>
@@ -2037,21 +2037,21 @@
           </p>
           <div class="fh-stack">NestJS · React Native · PostgreSQL · Redis · Socket.IO · AWS</div>
           <div class="fh-actions">
-            <a href="#fellomo-sheet-top" class="fh-btn-primary">본문 내려보기 ↓</a>
+            <a href="#fellomo-problems" class="fh-btn-primary">풀었던 문제 보기 ↓</a>
             <a href="https://github.com/eouleoul827/fellomo-core-samples" target="_blank" rel="noopener" class="fh-btn-ghost">핵심 코드 발췌 ↗</a>
           </div>
         </div>
 
         <div class="fh-visual">
           <div class="fh-phones">
-            <button type="button" class="fh-phone fh-phone-1" onclick="openLightbox('assets/fellomo-home-1220.png', 'Fellomo — 홈')">
+            <button type="button" class="fh-phone fh-phone-1" onclick="openLightbox('assets/fellomo-board-1227.png', 'Fellomo — 게시판')">
               <div class="fh-phone-bezel">
-                <div class="screen"><div class="island"></div><img src="assets/fellomo-home-1220.png" alt="Fellomo 홈 화면" /></div>
+                <div class="screen"><img src="assets/fellomo-board-1227.png" alt="Fellomo 게시판 화면" /></div>
               </div>
             </button>
-            <button type="button" class="fh-phone fh-phone-2" onclick="openLightbox('assets/fellomo-board-1220.png', 'Fellomo — 자유 게시판')">
+            <button type="button" class="fh-phone fh-phone-2" onclick="openLightbox('assets/fellomo-chat-1227.png', 'Fellomo — 그룹 채팅')">
               <div class="fh-phone-bezel">
-                <div class="screen"><div class="island"></div><img src="assets/fellomo-board-1220.png" alt="Fellomo 자유 게시판 화면" /></div>
+                <div class="screen"><img src="assets/fellomo-chat-1227.png" alt="Fellomo 그룹 채팅 화면" /></div>
               </div>
             </button>
           </div>
@@ -2071,56 +2071,6 @@
         <button type="button" class="back-btn" onclick="navigate('home')">← 프로젝트 목록으로</button>
         <a href="https://github.com/eouleoul827/fellomo-core-samples" target="_blank" rel="noopener" class="detail-ext">핵심 코드 발췌 (GitHub) ↗</a>
       </div>
-
-      <section id="fellomo-problems" class="sub-block" style="scroll-margin-top:68px;">
-        <div class="sub-block-head">
-          <h3 class="prob-title">어떤 문제를 풀었나</h3>
-        </div>
-        <div class="prob-list">
-          <a href="#fellomo-pipeline" class="prob">
-            <span class="prob-no">01</span>
-            <span class="prob-main"><b>‘게시’를 누른 뒤 서버에서 일어나는 일</b><em>글 저장, LLM 검수, 공개, 다국어 번역을 BullMQ로 이은 비동기 파이프라인</em></span>
-            <span class="prob-val">Outbox · BullMQ</span>
-            <span class="prob-go" aria-hidden="true">→</span>
-          </a>
-          <a href="#fellomo-check" class="prob">
-            <span class="prob-no">02</span>
-            <span class="prob-main"><b>욕을 다 막지 않기로 했습니다</b><em>‘아이스 아메리카노 팝니다’까지 막던 모더레이션의 오탐을 줄인 설계</em></span>
-            <span class="prob-val">규칙 → LLM → 운영자</span>
-            <span class="prob-go" aria-hidden="true">→</span>
-          </a>
-          <a href="#fellomo-wifi" class="prob">
-            <span class="prob-no">03</span>
-            <span class="prob-main"><b>틀린 건 몇 명인데, 로그인은 왜 모두 막힐까?</b><em>NAT 뒤의 학교 와이파이에서 로그인 잠금 기준을 IP에서 계정으로 옮기기까지</em></span>
-            <span class="prob-val">IP → 기기 → 계정</span>
-            <span class="prob-go" aria-hidden="true">→</span>
-          </a>
-          <a href="#fellomo-auth" class="prob">
-            <span class="prob-no">04</span>
-            <span class="prob-main"><b>다 만든 신분증 인증, 지울 결심</b><em>막 도착한 유학생에게는 그 신분증이 없었습니다</em></span>
-            <span class="prob-val">2만 5천 줄 삭제</span>
-            <span class="prob-go" aria-hidden="true">→</span>
-          </a>
-          <a href="#fellomo-cost" class="prob">
-            <span class="prob-no">05</span>
-            <span class="prob-main"><b>하루 3원이라던 AI 비용, 다시 세어 보기</b><em>앱이 부르는 AI를 전부 세고, 글 하나를 검사하는 값을 낮췄습니다</em></span>
-            <span class="prob-val">101원 → 18원</span>
-            <span class="prob-go" aria-hidden="true">→</span>
-          </a>
-          <a href="#fellomo-room" class="prob">
-            <span class="prob-no">06</span>
-            <span class="prob-main"><b>한 명만 와도 열리는 채팅방</b><em>글만 읽고 나가지 않게, 읽던 글에서 바로 대화가 시작됩니다</em></span>
-            <span class="prob-val">3명 → 1명</span>
-            <span class="prob-go" aria-hidden="true">→</span>
-          </a>
-          <a href="#fellomo-flag" class="prob">
-            <span class="prob-no">07</span>
-            <span class="prob-main"><b>익명인데 국기를 보여줘도 될까요?</b><em>이틀 만에 되돌린 결정과, 서버가 국적을 보내지 않게 한 까닭</em></span>
-            <span class="prob-val">5명부터 표시</span>
-            <span class="prob-go" aria-hidden="true">→</span>
-          </a>
-        </div>
-      </section>
 
       <!-- WHY & STATUS (COMPACT — AUTH PIVOT LIVES IN CASE 03 WITHOUT DUPLICATION) -->
       <section id="fellomo-why" class="sub-block" style="scroll-margin-top:68px;">
@@ -2145,28 +2095,28 @@
           <h3>앱 동작 · 관리자 웹</h3>
         </div>
 
-        <div class="shot-group-label">모바일 앱 시연 · 홈 → 게시판 → 게시글 상세 → 채팅 홈 → 다국어 그룹 채팅</div>
+        <div class="shot-group-label">모바일 앱 · 글 하나에서 그룹 채팅까지</div>
         <div class="demo-video-frame">
-          <video id="fellomoDemoVideo" src="assets/fellomo-demo-1220c.mp4" poster="assets/fellomo-demo-poster.jpg" autoplay muted loop playsinline controls preload="metadata"></video>
+          <video id="fellomoDemoVideo" width="1280" height="720" src="assets/fellomo-demo-1227.mp4" poster="assets/fellomo-demo-poster-1227.jpg" autoplay muted loop playsinline controls preload="metadata"></video>
         </div>
-        <p class="diagram-note">그룹 채팅 2D 캐릭터 아바타, 무료 제목 번역 전환, 본문 <code>[文A]</code> 개별 번역 토글을 Android·iOS에 함께 반영했습니다.</p>
+        <p class="diagram-note">2026년 12월 27일 개발 화면을 차례로 이었습니다. 글과 이름은 모두 예시입니다.</p>
 
         <div class="shot-group-label spaced">주요 화면</div>
         <div class="phone-grid-4">
-          <button type="button" class="shot-btn" onclick="openLightbox('assets/fellomo-home-1220.png', 'Fellomo — 홈')">
-            <div class="shot-frame phone-still"><img src="assets/fellomo-home-1220.png" alt="Fellomo 홈 화면" /></div>
-            <span class="shot-cap">홈</span>
+          <button type="button" class="shot-btn" onclick="openLightbox('assets/fellomo-gather-2-1226.png', 'Fellomo — 글에서 사람 모으기')">
+            <div class="shot-frame phone-still"><img src="assets/fellomo-gather-2-1226.png" width="702" height="1520" alt="Fellomo 글에서 채팅방을 여는 화면" /></div>
+            <span class="shot-cap">글에서 사람 모으기</span>
           </button>
-          <button type="button" class="shot-btn" onclick="openLightbox('assets/fellomo-detail-1220c.png', 'Fellomo — 게시글 상세')">
-            <div class="shot-frame phone-still"><img src="assets/fellomo-detail-1220c.png" alt="Fellomo 게시글 상세 화면" /></div>
-            <span class="shot-cap">게시글 상세</span>
+          <button type="button" class="shot-btn" onclick="openLightbox('assets/fellomo-join-1227.png', 'Fellomo — 참여할 프로필 고르기')">
+            <div class="shot-frame phone-still"><img src="assets/fellomo-join-1227.png" width="780" height="1688" alt="Fellomo 익명과 내 프로필 가운데 고르는 화면" /></div>
+            <span class="shot-cap">참여할 프로필 고르기</span>
           </button>
-          <button type="button" class="shot-btn" onclick="openLightbox('assets/fellomo-chat-1220c.png', 'Fellomo — 채팅 상세')">
-            <div class="shot-frame phone-still"><img src="assets/fellomo-chat-1220c.png" alt="Fellomo 다국어 그룹 채팅 상세 화면" /></div>
-            <span class="shot-cap">채팅 상세</span>
+          <button type="button" class="shot-btn" onclick="openLightbox('assets/fellomo-chat-1227.png', 'Fellomo — 그룹 채팅')">
+            <div class="shot-frame phone-still"><img src="assets/fellomo-chat-1227.png" width="780" height="1688" alt="Fellomo 여러 언어로 말하는 그룹 채팅 화면" /></div>
+            <span class="shot-cap">그룹 채팅</span>
           </button>
-          <button type="button" class="shot-btn" onclick="openLightbox('assets/fellomo-timetable-1220b.png', 'Fellomo — 시간표')">
-            <div class="shot-frame phone-still"><img src="assets/fellomo-timetable-1220b.png" alt="Fellomo 시간표 화면" /></div>
+          <button type="button" class="shot-btn" onclick="openLightbox('assets/fellomo-timetable-1225.png', 'Fellomo — 시간표')">
+            <div class="shot-frame phone-still"><img src="assets/fellomo-timetable-1225.png" width="780" height="1688" alt="Fellomo 시간표 화면" /></div>
             <span class="shot-cap">시간표</span>
           </button>
         </div>
@@ -2174,13 +2124,45 @@
         <div class="shot-group-label spaced">관리자 웹</div>
         <div class="admin-grid">
           <button type="button" class="shot-btn" onclick="openLightbox('assets/fellomo-admin-cost.png', 'Fellomo 관리자 웹 — AI 비용 · 품질 통계')">
-            <div class="shot-frame wide-frame"><img src="assets/fellomo-admin-cost.png" alt="Fellomo 관리자 웹 AI 비용 통계" /></div>
+            <div class="shot-frame wide-frame"><img src="assets/fellomo-admin-cost.png" width="1120" height="675" alt="Fellomo 관리자 웹 AI 비용 통계" /></div>
             <span class="shot-cap">AI 비용 · 품질 통계</span>
           </button>
           <button type="button" class="shot-btn" onclick="openLightbox('assets/fellomo-admin-ops.png', 'Fellomo 관리자 웹 — 운영 센터 · 서버 로그')">
-            <div class="shot-frame wide-frame"><img src="assets/fellomo-admin-ops.png" alt="Fellomo 관리자 웹 운영 센터 서버 로그" /></div>
+            <div class="shot-frame wide-frame"><img src="assets/fellomo-admin-ops.png" width="1120" height="675" alt="Fellomo 관리자 웹 운영 센터 서버 로그" /></div>
             <span class="shot-cap">운영 센터 · 보안 카운터 · 서버 로그</span>
           </button>
+        </div>
+      </section>
+
+      <section id="fellomo-problems" class="sub-block" style="scroll-margin-top:68px;">
+        <div class="sub-block-head">
+          <h3 class="prob-title">어떤 문제를 풀었나</h3>
+        </div>
+        <div class="prob-list">
+          <a href="#fellomo-pipeline" class="prob">
+            <span class="prob-no">01</span>
+            <span class="prob-main"><b>‘게시’를 누른 뒤 서버에서 일어나는 일</b><em>글 저장, LLM 검수, 공개, 다국어 번역을 BullMQ로 이은 비동기 파이프라인</em></span>
+            <span class="prob-val">Outbox · BullMQ</span>
+            <span class="prob-go" aria-hidden="true">→</span>
+          </a>
+          <a href="#fellomo-check" class="prob">
+            <span class="prob-no">02</span>
+            <span class="prob-main"><b>욕을 다 막지 않기로 했습니다</b><em>‘아이스 아메리카노 팝니다’까지 막던 모더레이션의 오탐을 줄인 설계</em></span>
+            <span class="prob-val">규칙 → LLM → 운영자</span>
+            <span class="prob-go" aria-hidden="true">→</span>
+          </a>
+          <a href="#fellomo-wifi" class="prob">
+            <span class="prob-no">03</span>
+            <span class="prob-main"><b>틀린 건 몇 명인데, 로그인은 왜 모두 막힐까?</b><em>NAT 뒤의 학교 와이파이에서 로그인 잠금 기준을 IP에서 계정으로 옮기기까지</em></span>
+            <span class="prob-val">IP → 기기 → 계정</span>
+            <span class="prob-go" aria-hidden="true">→</span>
+          </a>
+          <a href="#fellomo-cost" class="prob">
+            <span class="prob-no">04</span>
+            <span class="prob-main"><b>하루 3원이라던 AI 비용, 다시 세어 보기</b><em>모델 라우팅, 캐시의 손익분기, 예산 선점으로 LLM 호출 비용을 다시 설계한 기록</em></span>
+            <span class="prob-val">101원 → 18원</span>
+            <span class="prob-go" aria-hidden="true">→</span>
+          </a>
         </div>
       </section>
 
@@ -2198,6 +2180,11 @@
             </tr>
           </thead>
           <tbody>
+            <tr>
+              <td><b>외국인등록증 인증</b></td>
+              <td>만든 뒤 삭제</td>
+              <td>등록증은 입국하고 두 달쯤 뒤에 나와, 막 도착한 학생은 가입할 수 없었습니다. 코드 2만 5천 줄을 지우고 <b>재학증명서 확인</b>으로 바꿨습니다. <a href="#fellomo-auth" class="art-link">자세히 보기 →</a></td>
+            </tr>
             <tr>
               <td><b>강의평 · 중고장터</b></td>
               <td>만든 뒤 삭제</td>
@@ -2264,7 +2251,7 @@
           </p>
           <div class="fh-stack">React 19 · FastAPI · PostgreSQL 16 · Procrastinate · SSE · Docker</div>
           <div class="fh-actions">
-            <a href="#moodwall-sheet-top" class="fh-btn-primary">본문 내려보기 ↓</a>
+            <a href="#moodwall-problems" class="fh-btn-primary">풀었던 문제 보기 ↓</a>
             <a href="https://github.com/eouleoul827/moodwall" target="_blank" rel="noopener" class="fh-btn-ghost">GitHub ↗</a>
           </div>
         </div>
@@ -2295,32 +2282,6 @@
         <a href="https://github.com/eouleoul827/moodwall" target="_blank" rel="noopener" class="detail-ext">github.com/eouleoul827/moodwall ↗</a>
       </div>
 
-      <section id="moodwall-problems" class="sub-block" style="scroll-margin-top:68px;">
-        <div class="sub-block-head">
-          <h3 class="prob-title">어떤 문제를 풀었나</h3>
-        </div>
-        <div class="prob-list">
-          <a href="#moodwall-qr" class="prob">
-            <span class="prob-no">01</span>
-            <span class="prob-main"><b>5분마다 바뀌는 QR로 로그인 대신하기</b><em>학번을 묻는 대신, 지금 전광판 앞에 있는지를 봤습니다</em></span>
-            <span class="prob-val">10분 지나면 닫힘</span>
-            <span class="prob-go" aria-hidden="true">→</span>
-          </a>
-          <a href="#moodwall-dns" class="prob">
-            <span class="prob-no">02</span>
-            <span class="prob-main"><b>주소 하나 찾는 데 12초: 실패한 글 10건 추적기</b><em>AI에 묻기도 전에, 주소를 찾다가 끊기고 있었습니다</em></span>
-            <span class="prob-val">12.1초 → 0.2초</span>
-            <span class="prob-go" aria-hidden="true">→</span>
-          </a>
-          <a href="#moodwall-led" class="prob">
-            <span class="prob-no">03</span>
-            <span class="prob-main"><b>전광판의 구름이 끊기지 않고 흐르기까지</b><em>전광판 안의 브라우저는 2020년 버전이었습니다</em></span>
-            <span class="prob-val">848ms → 188ms</span>
-            <span class="prob-go" aria-hidden="true">→</span>
-          </a>
-        </div>
-      </section>
-
       <!-- WHY & DESIGN THINKING -->
       <section id="moodwall-why" class="sub-block" style="scroll-margin-top:68px;">
         <div class="sub-block-head">
@@ -2345,13 +2306,39 @@
 
         <div class="admin-grid" style="margin-top:0;">
           <button type="button" class="shot-btn" onclick="openLightbox('assets/moodwall-spotlight-real.png', 'MoodWall — 글 등록 시 15초 단독 재생')">
-            <div class="shot-frame wide-frame" style="background:#eaf4ff;"><img src="assets/moodwall-spotlight-real.png" alt="MoodWall 글 올렸을 때 15초 단독 재생 화면" /></div>
+            <div class="shot-frame wide-frame" style="background:#eaf4ff;"><img src="assets/moodwall-spotlight-real.png" width="2046" height="768" alt="MoodWall 글 올렸을 때 15초 단독 재생 화면" /></div>
             <span class="shot-cap">글 등록 시 15초 단독 재생</span>
           </button>
           <button type="button" class="shot-btn" onclick="openLightbox('assets/moodwall-display-real.png', 'MoodWall — 평시 대형 LED 전광판')">
-            <div class="shot-frame wide-frame"><img src="assets/moodwall-display-real.png" alt="MoodWall 평시 대형 LED 전광판" /></div>
+            <div class="shot-frame wide-frame"><img src="assets/moodwall-display-real.png" width="2046" height="768" alt="MoodWall 평시 대형 LED 전광판" /></div>
             <span class="shot-cap">평시 전광판 · 날씨 하늘 · 무드 예보</span>
           </button>
+        </div>
+      </section>
+
+      <section id="moodwall-problems" class="sub-block" style="scroll-margin-top:68px;">
+        <div class="sub-block-head">
+          <h3 class="prob-title">어떤 문제를 풀었나</h3>
+        </div>
+        <div class="prob-list">
+          <a href="#moodwall-qr" class="prob">
+            <span class="prob-no">01</span>
+            <span class="prob-main"><b>5분마다 바뀌는 QR로 로그인 대신하기</b><em>학번을 묻는 대신, 지금 전광판 앞에 있는지를 봤습니다</em></span>
+            <span class="prob-val">10분 지나면 닫힘</span>
+            <span class="prob-go" aria-hidden="true">→</span>
+          </a>
+          <a href="#moodwall-dns" class="prob">
+            <span class="prob-no">02</span>
+            <span class="prob-main"><b>주소 하나 찾는 데 12초: 실패한 글 10건 추적기</b><em>AI에 묻기도 전에, 주소를 찾다가 끊기고 있었습니다</em></span>
+            <span class="prob-val">12.1초 → 0.2초</span>
+            <span class="prob-go" aria-hidden="true">→</span>
+          </a>
+          <a href="#moodwall-led" class="prob">
+            <span class="prob-no">03</span>
+            <span class="prob-main"><b>전광판의 구름이 끊기지 않고 흐르기까지</b><em>전광판 안의 브라우저는 2020년 버전이었습니다</em></span>
+            <span class="prob-val">848ms → 188ms</span>
+            <span class="prob-go" aria-hidden="true">→</span>
+          </a>
         </div>
       </section>
 
@@ -2707,15 +2694,120 @@ COMMIT;</code></pre>
         <p>하나를 막으면 다른 곳이 막혔습니다. IP로 세면 학교가, 앱 설치로 세면 검증 API가, 계정으로 세면 계정 주인이 막힙니다. 지금 방법도 완벽하지는 않지만, 잘못됐을 때 함께 막히는 사람이 가장 적습니다.</p>
         <p>IP 상한은 처음 잡은 값이고 실제 학교에서 잰 값이 아닙니다. 공개한 뒤 학생이 몰리는 시간대의 요청 수를 보고 다시 맞춰야 합니다.</p>
       </div>
-      <nav class="art-nav" aria-label="다른 문제"><a href="#fellomo-check" class="art-next prev"><span>← 이전 문제</span><b>욕을 다 막지 않기로 했습니다</b></a><a href="#fellomo-auth" class="art-next next"><span>다음 문제 →</span><b>다 만든 신분증 인증, 지울 결심</b></a></nav>
+      <nav class="art-nav" aria-label="다른 문제"><a href="#fellomo-check" class="art-next prev"><span>← 이전 문제</span><b>욕을 다 막지 않기로 했습니다</b></a><a href="#fellomo-cost" class="art-next next"><span>다음 문제 →</span><b>하루 3원이라던 AI 비용, 다시 세어 보기</b></a></nav>
+    </article>
+  </main>
+
+  <main id="view-fellomo-cost" class="view view-article">
+    <article class="art">
+      <a href="#fellomo-problems" class="art-back">← Fellomo의 다른 문제</a>
+      <header class="art-head">
+        <div class="art-kicker">Fellomo 04</div>
+        <h1>하루 3원이라던 AI 비용, 다시 세어 보기</h1>
+        <p class="art-lead">모델 라우팅, 캐시의 손익분기, 예산 선점으로 LLM 호출 비용을 다시 설계한 기록</p>
+        <div class="art-by"><span>임철건 · 기획 · 서버</span><span>2026년 12월</span></div>
+        <ul class="art-stack" aria-label="사용 기술"><li>Gemini</li><li>Context Caching</li><li>PostgreSQL</li><li>Redis</li></ul>
+      </header>
+      <div class="art-body">
+        <p>글을 검수하는 LLM 비용이 얼마인지 물었을 때, AI 도구는 한 사람에 하루 3원쯤이라고 답했습니다. 그럴듯했지만 세어 본 값은 아니었습니다. 앱이 LLM을 부르는 곳을 전부 찾아 다시 계산하니 <strong>19원쯤</strong>이었습니다. 걱정하던 번역보다 검수가 더 비쌌습니다.</p>
+        <p>Fellomo의 수입은 광고뿐입니다. 한 사람이 쓰는 LLM 비용이 광고 수입보다 크면, 사용자가 늘수록 적자도 커집니다. 그래서 두 가지를 목표로 잡았습니다.</p>
+        <ul>
+          <li>호출 한 번의 단가를 낮춥니다.</li>
+          <li>누가 얼마나 쓰든 하루 비용이 정해 둔 예산을 넘지 않게 합니다.</li>
+        </ul>
+        <p>글 하나를 검수하는 비용은 <strong>101원에서 18원</strong>으로, 댓글은 41원에서 6원으로 내려갔습니다. 출시 전이라 실제 청구액이 아니라 2027년 요금표와 1달러 1,335원으로 계산한 값입니다. 현재의 한도 값은 적지 않았습니다.</p>
+
+        <h2>비용의 대부분은 글이 아니라 시스템 프롬프트였습니다</h2>
+        <p>LLM 비용은 호출 횟수, 토큰 수, 모델 단가의 곱입니다. 기능마다 셋을 따로 적으니 새는 곳이 보였습니다.</p>
+        <table class="art-table">
+          <thead><tr><th>요인</th><th>글 검수에서 벌어지던 일</th></tr></thead>
+          <tbody><tr><td>토큰</td><td>글은 몇 줄인데, 검수 기준을 담은 시스템 프롬프트가 약 1만 6천 토큰</td></tr><tr><td>횟수</td><td>같은 프롬프트를 글 하나에 두세 번 전송</td></tr><tr><td>단가</td><td>12월 중순, 비용을 재지 않고 상위 모델(Gemini 3.8 Flash) 경로를 추가</td></tr></tbody>
+        </table>
+
+        <figure class="fig">
+          <div class="fig-box"><div class="fg-group"><div class="fg-label">전</div><div class="fg-req"><span class="big">시스템 프롬프트 16K 토큰</span><span>글</span></div><div class="fg-req"><span class="big">시스템 프롬프트 16K 토큰</span><span>글</span></div><div class="fg-req faint"><span class="big">시스템 프롬프트 16K 토큰</span><span>글</span></div></div><div class="fg-group on"><div class="fg-label">후</div><div class="fg-req"><span class="big">시스템 프롬프트 16K 토큰</span><span>글</span></div></div></div>
+          <figcaption>Figure 1. 글 하나를 검수할 때 LLM에 보내던 요청. 점선 칸은 글에 따라 한 번 더 부르던 것입니다.</figcaption>
+        </figure>
+        <p>검수 기준은 그대로 두고, 단가와 횟수부터 줄였습니다.</p>
+        <ul>
+          <li><strong>모델 라우팅</strong>: 상위 모델은 뺐습니다. 번역과 글, 사진 검수는 3.5 Flash-Lite가, 짧은 댓글과 채팅방 이름은 더 싼 3.1 Flash-Lite가 맡습니다.</li>
+          <li><strong>호출 합치기</strong>: 첨부 사진을 먼저 모두 판정하고, 그 결과를 요약해 본문 검수에 한 번만 넘깁니다.</li>
+        </ul>
+
+        <figure class="fig">
+          <div class="fig-box"><div class="fg-bars"><div class="fg-bar"><span>글 하나 · 전</span><i><u style="width:100.0%"></u></i><b>101원</b></div><div class="fg-bar on"><span>글 하나 · 후</span><i><u style="width:17.8%"></u></i><b>18원</b></div><div class="fg-bar"><span>댓글 하나 · 전</span><i><u style="width:40.6%"></u></i><b>41원</b></div><div class="fg-bar on"><span>댓글 하나 · 후</span><i><u style="width:5.9%"></u></i><b>6원</b></div></div></div>
+          <figcaption>Figure 2. 글과 댓글 하나를 검수하는 비용(계산값)</figcaption>
+        </figure>
+
+        <h2>캐시도 많이 써야 이득입니다</h2>
+        <p>긴 프롬프트를 매번 보내야 한다면 Context Caching이 먼저 떠오릅니다. 프롬프트를 제공사 서버에 저장해 두면 입력 단가가 10분의 1이 됩니다. 하지만 저장하는 동안 시간당 요금이 따로 붙습니다.</p>
+        <table class="art-table">
+          <thead><tr><th>100만 토큰 기준</th><th>요금</th></tr></thead>
+          <tbody><tr><td>캐시 없이 입력</td><td>$0.30</td></tr><tr><td>캐시된 입력</td><td>$0.03</td></tr><tr><td>캐시 저장</td><td>시간당 $1.00</td></tr></tbody>
+        </table>
+        <p>한 번 쓸 때 $0.27을 아끼고 한 시간에 $1.00을 내니, <strong>한 시간에 네 번은 써야 본전</strong>입니다. 캐시를 처음 만드는 비용까지 넣으면 더 써야 합니다. 이용자가 적은 새벽이나 글이 드문 게시판에서는 캐시를 켜는 쪽이 오히려 비쌉니다.</p>
+        <p>그래서 항상 켜 두지 않고, 같은 프롬프트가 한 시간에 다섯 번 쓰인 뒤 여섯 번째 요청에서 만들게 했습니다. 횟수는 Redis에서 세고, 만드는 서버는 <code>SET NX</code>로 하나만 정합니다. 나머지 요청은 기다리지 않고 캐시 없이 처리합니다. 제공사가 캐시를 거절하면 프롬프트를 실어 한 번 더 보냅니다.</p>
+
+        <h2>예산은 호출하기 전에 차감합니다</h2>
+        <p>단가를 낮춰도 총액의 상한이 생기지는 않습니다. 그래서 번역에는 하루 예산을 두 겹으로 뒀습니다. 서비스 전체와 사용자 한 명입니다.</p>
+        <p>가장 단순한 구현은 남은 예산을 확인하고 LLM을 부른 다음, 쓴 만큼 빼는 것입니다. 이 방식은 요청이 몰리면 깨집니다. LLM이 답하기까지 몇 초가 걸리는데, 그 사이에 들어온 요청이 모두 ‘아직 남았다’는 같은 값을 보고 통과합니다.</p>
+        <p>그래서 호출 전에 <strong>쓸 수 있는 최댓값을 먼저 차감</strong>하고, 응답이 오면 실제 사용량으로 바꿉니다.</p>
+
+        <figure class="fig">
+          <div class="fig-box"><svg class="dg dg-w" viewBox="0 0 644 232" role="img" aria-label="LLM을 부르기 전에 예산을 예약하고, 응답에 따라 반환하거나 정산하거나 예약을 유지하는 구조"><defs><marker id="dg11a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0.8L10 5L0 9.2z" fill="#6b7280"/></marker><marker id="dg11b" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0.8L10 5L0 9.2z" fill="#2563eb"/></marker><marker id="dg11r" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0.8L10 5L0 9.2z" fill="#b42318"/></marker></defs><rect x="0" y="72" width="150" height="64" rx="11" fill="#dbe7ff"/><text x="75" y="100.5" font-size="14" font-weight="700" fill="#111827" text-anchor="middle">예약</text><text x="75" y="117.5" font-size="12.5" font-weight="500" fill="#4b5563" text-anchor="middle">상한만큼 먼저 차감</text><path d="M150 104L190 104" fill="none" stroke="#6b7280" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#dg11a)"/><rect x="192" y="72" width="126" height="64" rx="11" fill="#2563eb"/><text x="255" y="100.5" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">LLM 호출</text><text x="255" y="117.5" font-size="12.5" font-weight="500" fill="#fff" text-anchor="middle">트랜잭션 밖</text><path d="M318 104L430 104" fill="none" stroke="#2563eb" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#dg11b)"/><text x="392" y="95" font-size="13" font-weight="500" fill="#1d4ed8" text-anchor="middle" paint-order="stroke" stroke="#f4f6f8" stroke-width="4" stroke-linejoin="round">정상 응답</text><path d="M350 104L350 28L430 28" fill="none" stroke="#6b7280" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#dg11a)"/><text x="392" y="19" font-size="13" font-weight="500" fill="#4b5563" text-anchor="middle" paint-order="stroke" stroke="#f4f6f8" stroke-width="4" stroke-linejoin="round">오류 응답</text><path d="M350 104L350 200L430 200" fill="none" stroke="#b42318" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#dg11r)"/><text x="392" y="191" font-size="13" font-weight="500" fill="#b42318" text-anchor="middle" paint-order="stroke" stroke="#f4f6f8" stroke-width="4" stroke-linejoin="round">응답 없음</text><rect x="432" y="0" width="212" height="56" rx="11" fill="#ffffff"/><text x="538" y="24.5" font-size="14" font-weight="700" fill="#111827" text-anchor="middle">반환</text><text x="538" y="41.5" font-size="12.5" font-weight="500" fill="#4b5563" text-anchor="middle">예약한 만큼 되돌림</text><rect x="432" y="76" width="212" height="56" rx="11" fill="#dbe7ff"/><text x="538" y="100.5" font-size="14" font-weight="700" fill="#111827" text-anchor="middle">정산</text><text x="538" y="117.5" font-size="12.5" font-weight="500" fill="#4b5563" text-anchor="middle">실제 사용량으로 교체</text><rect x="432" y="172" width="212" height="56" rx="11" fill="#ffffff"/><text x="538" y="196.5" font-size="14" font-weight="700" fill="#111827" text-anchor="middle">예약 유지</text><text x="538" y="213.5" font-size="12.5" font-weight="500" fill="#4b5563" text-anchor="middle">상한만큼 쓴 것으로 계산</text><path d="M538 172L538 134" fill="none" stroke="#6b7280" stroke-width="1.8" stroke-linejoin="round" stroke-dasharray="5 4" marker-end="url(#dg11a)"/><text x="548" y="158" font-size="13" font-weight="500" fill="#4b5563" text-anchor="start" paint-order="stroke" stroke="#f4f6f8" stroke-width="4" stroke-linejoin="round">늦게 온 응답</text></svg><svg class="dg dg-m" viewBox="0 0 300 392" role="img" aria-label="LLM을 부르기 전에 예산을 예약하고, 응답에 따라 반환하거나 정산하거나 예약을 유지하는 구조"><defs><marker id="dg12a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0.8L10 5L0 9.2z" fill="#6b7280"/></marker><marker id="dg12b" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0.8L10 5L0 9.2z" fill="#2563eb"/></marker><marker id="dg12r" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0.8L10 5L0 9.2z" fill="#b42318"/></marker></defs><rect x="40" y="0" width="220" height="56" rx="11" fill="#dbe7ff"/><text x="150" y="24.5" font-size="14" font-weight="700" fill="#111827" text-anchor="middle">예약</text><text x="150" y="41.5" font-size="12.5" font-weight="500" fill="#4b5563" text-anchor="middle">상한만큼 먼저 차감</text><path d="M150 56L150 82" fill="none" stroke="#6b7280" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#dg12a)"/><rect x="40" y="84" width="220" height="56" rx="11" fill="#2563eb"/><text x="150" y="108.5" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">LLM 호출</text><text x="150" y="125.5" font-size="12.5" font-weight="500" fill="#fff" text-anchor="middle">트랜잭션 밖</text><path d="M60 140L60 176L14 176L14 196L92 196" fill="none" stroke="#6b7280" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#dg12a)"/><text x="18" y="189" font-size="12.5" font-weight="500" fill="#4b5563" text-anchor="start" paint-order="stroke" stroke="#f4f6f8" stroke-width="4" stroke-linejoin="round">오류 응답</text><path d="M14 196L14 272L92 272" fill="none" stroke="#2563eb" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#dg12b)"/><text x="18" y="265" font-size="12.5" font-weight="500" fill="#1d4ed8" text-anchor="start" paint-order="stroke" stroke="#f4f6f8" stroke-width="4" stroke-linejoin="round">정상 응답</text><path d="M14 272L14 364L92 364" fill="none" stroke="#b42318" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#dg12r)"/><text x="18" y="357" font-size="12.5" font-weight="500" fill="#b42318" text-anchor="start" paint-order="stroke" stroke="#f4f6f8" stroke-width="4" stroke-linejoin="round">응답 없음</text><rect x="94" y="168" width="206" height="56" rx="11" fill="#ffffff"/><text x="197" y="192.5" font-size="14" font-weight="700" fill="#111827" text-anchor="middle">반환</text><text x="197" y="209.5" font-size="12.5" font-weight="500" fill="#4b5563" text-anchor="middle">예약한 만큼 되돌림</text><rect x="94" y="244" width="206" height="56" rx="11" fill="#dbe7ff"/><text x="197" y="268.5" font-size="14" font-weight="700" fill="#111827" text-anchor="middle">정산</text><text x="197" y="285.5" font-size="12.5" font-weight="500" fill="#4b5563" text-anchor="middle">실제 사용량으로 교체</text><rect x="94" y="336" width="206" height="56" rx="11" fill="#ffffff"/><text x="197" y="360.5" font-size="14" font-weight="700" fill="#111827" text-anchor="middle">예약 유지</text><text x="197" y="377.5" font-size="12.5" font-weight="500" fill="#4b5563" text-anchor="middle">상한만큼 쓴 것으로 계산</text><path d="M180 336L180 302" fill="none" stroke="#6b7280" stroke-width="1.8" stroke-linejoin="round" stroke-dasharray="5 4" marker-end="url(#dg12a)"/><text x="190" y="324" font-size="13" font-weight="500" fill="#4b5563" text-anchor="start" paint-order="stroke" stroke="#f4f6f8" stroke-width="4" stroke-linejoin="round">늦게 온 응답</text></svg></div>
+          <figcaption>Figure 3. 예약과 정산. 응답이 없을 때만 예약한 양이 그대로 남습니다.</figcaption>
+        </figure>
+        <pre class="art-code"><code>-- 1. 예약
+BEGIN;
+SELECT kind, used FROM budget
+ WHERE day = :day
+   AND key IN ('all', :user)
+ ORDER BY kind -- 전체, 사용자 순
+ FOR UPDATE;
+-- used + :upper가 한도를 넘으면 ROLLBACK
+UPDATE budget
+   SET used = used + :upper
+ WHERE day = :day
+   AND key IN ('all', :user);
+COMMIT;
+
+-- 2. LLM 호출 (트랜잭션 밖)
+
+-- 3. 정산 (같은 순서로 잠근 뒤)
+UPDATE budget
+   SET used = used - :upper + :actual
+ WHERE day = :day
+   AND key IN ('all', :user);</code></pre>
+        <ul>
+          <li><strong>Lock 순서</strong>: 모든 경로가 전체, 사용자 순서로 행을 잠급니다. 예약과 정산이 겹쳐도 서로를 기다리는 deadlock이 생기지 않습니다.</li>
+          <li><strong>짧은 트랜잭션</strong>: 전체 예산은 한 행이라 모든 번역 요청이 여기서 줄을 섭니다. LLM 호출을 트랜잭션 밖에 두어 잠그는 시간을 줄였습니다.</li>
+          <li><strong>중복 정산 방지</strong>: 예약마다 상태를 두고 <code>RESERVED</code>일 때만 정산합니다. 같은 응답을 두 번 처리해도 한 번만 바뀝니다.</li>
+        </ul>
+
+        <h2>응답이 오지 않은 호출은 얼마일까요?</h2>
+        <p>타임아웃이 나면 실제 사용량을 알 수 없습니다. 서버는 답을 못 받았어도 제공사는 이미 생성을 끝내고 요금을 매겼을 수 있습니다. 0원으로 치면 장애가 길어질 때 예산이 새고, 최댓값으로 치면 쓰지도 않은 예산이 묶입니다.</p>
+        <p>여기서는 묶이는 쪽을 택했습니다. 예산의 목적은 어떤 경우에도 넘지 않는 것이기 때문입니다. 대신 오류 코드로 답이 온 호출은 바로 돌려주고, 늦게 도착한 응답이 있으면 그때 다시 정산합니다.</p>
+        <p>문제는 예약하는 양이었습니다. 처음에는 글의 길이와 상관없이 고정된 최댓값을 잡았습니다. 실패하는 경로를 따라가 보니, 타임아웃 수십 번이면 <strong>서비스 전체의 하루 예산이 바닥나</strong> 자정까지 모두의 번역이 멈출 수 있었습니다.</p>
+        <p>지금은 요청마다 상한을 계산합니다. 토큰 하나는 적어도 1바이트이므로, 요청의 UTF-8 바이트 수는 입력 토큰 수보다 작을 수 없습니다. 여기에 출력과 추론(thinking)의 최대 토큰을 더합니다. 토큰을 세는 API를 따로 부르지 않고도 넘치지 않는 상한이 나옵니다. 보통 길이의 글에서는 예약하는 양이 예전의 <strong>35분의 1</strong>쯤으로 줄었습니다.</p>
+
+        <h2>싼 모델로 바꾸며 감수한 것</h2>
+        <p>싼 모델의 응답은 그대로 쓰지 않습니다. 번역은 출력 언어와 금액, 링크를 서버가 확인하고, 맞지 않으면 다른 모델로 한 번 Fallback합니다. 우즈베크어 번역이 다른 언어로 나온 응답 20건을 넣은 시험에서는 모두 걸러 냈고, 정상 영어를 잘못 거른 것은 없었습니다. 검수 응답도 끊기거나 형식이 다르면 통과로 치지 않습니다. 자세한 구조는 <a href="#fellomo-pipeline" class="art-link">‘게시’를 누른 뒤 서버에서 일어나는 일</a>에 있습니다.</p>
+        <p>남은 약점도 있습니다. 글자를 비틀어 쓴 욕설은 상위 모델보다 더 놓칠 수 있습니다. 두 모델이 같은 회사 것이라 함께 멈출 수도 있습니다. 뜻이 틀린 번역은 서버가 가려내지 못합니다.</p>
+
+        <h2>마치며</h2>
+        <p>검수와 번역을 모두 합치면 한 사람에 하루 33원에서 6~7원으로 내려갑니다. 하루에 쓰는 글과 댓글 수를 가정한 값이라, 공개한 뒤 관리자 웹에 쌓이는 모델별 사용량과 실제 청구액으로 다시 맞춰야 합니다.</p>
+        <p>처음에 들은 3원은 그럴듯했지만 틀린 답이었습니다. 이제 LLM을 쓰는 기능은 만들기 전에 횟수, 토큰, 단가부터 표로 적습니다.</p>
+        <p>본문의 SQL은 실제 코드에서 이름과 컬럼을 줄여 적은 것입니다.</p>
+      </div>
+      <nav class="art-nav" aria-label="다른 문제"><a href="#fellomo-wifi" class="art-next prev"><span>← 이전 문제</span><b>틀린 건 몇 명인데, 로그인은 왜 모두 막힐까?</b></a><a href="#fellomo" class="art-next next"><span>Fellomo</span><b>프로젝트 전체 보기</b></a></nav>
     </article>
   </main>
 
   <main id="view-fellomo-auth" class="view view-article">
     <article class="art">
-      <a href="#fellomo-problems" class="art-back">← Fellomo의 다른 문제</a>
+      <a href="#fellomo-tradeoffs" class="art-back">← Fellomo로 돌아가기</a>
       <header class="art-head">
-        <div class="art-kicker">Fellomo 04</div>
+        <div class="art-kicker">Fellomo · 덜어낸 판단</div>
         <h1>다 만든 신분증 인증, 지울 결심</h1>
         <p class="art-lead">막 도착한 유학생에게는 그 신분증이 없었습니다</p>
         <div class="art-by"><span>임철건 · 기획 · 앱 · 서버</span><span>2026년 11월</span></div>
@@ -2773,195 +2865,7 @@ COMMIT;</code></pre>
         <p>코드보다 현장 확인이 먼저였어야 했습니다. 국제교류과에 먼저 물어봤다면 만들지 않았을 코드입니다.</p>
         <p>그 뒤로는 유학생이 실제로 겪는 조건부터 확인합니다. 중국에서는 Gmail이 막히고, 졸업하면 학교 메일이 지워집니다. 이메일 가입을 설계할 때는 이런 조건부터 따졌습니다.</p>
       </div>
-      <nav class="art-nav" aria-label="다른 문제"><a href="#fellomo-wifi" class="art-next prev"><span>← 이전 문제</span><b>틀린 건 몇 명인데, 로그인은 왜 모두 막힐까?</b></a><a href="#fellomo-cost" class="art-next next"><span>다음 문제 →</span><b>하루 3원이라던 AI 비용, 다시 세어 보기</b></a></nav>
-    </article>
-  </main>
-
-  <main id="view-fellomo-cost" class="view view-article">
-    <article class="art">
-      <a href="#fellomo-problems" class="art-back">← Fellomo의 다른 문제</a>
-      <header class="art-head">
-        <div class="art-kicker">Fellomo 05</div>
-        <h1>하루 3원이라던 AI 비용, 다시 세어 보기</h1>
-        <p class="art-lead">앱이 부르는 AI를 전부 세고, 글 하나를 검사하는 값을 낮췄습니다</p>
-        <div class="art-by"><span>임철건 · 기획 · 서버</span><span>2026년 12월</span></div>
-      </header>
-      <div class="art-body">
-        <p>글을 검사하는 AI 값이 얼마나 드는지 물었을 때, AI 도구는 한 사람에 하루 3원쯤이라고 답했습니다. 앱이 부르는 AI를 전부 찾아 하나씩 세어 보니 실제로는 <strong>19원쯤</strong>이었습니다. 걱정하던 번역보다 비쌌습니다.</p>
-        <p>Fellomo의 수입은 광고뿐이라, 한 사람이 쓰는 AI 값이 광고 수입보다 크면 사용자가 늘수록 적자가 커집니다. 그래서 글 하나를 검사하는 값을 <strong>101원에서 18원</strong>으로, 댓글은 41원에서 6원으로 낮췄습니다. 아직 출시 전이라 실제 청구액이 아니라 요금표로 계산한 값입니다.</p>
-
-        <h2>처음 어림한 값은 여섯 배 넘게 틀렸습니다</h2>
-        <p>처음에는 번역 값만 걱정했습니다. 그러다 ‘글 검사 같은 AI 값도 다 들어간 건가?’ 하는 의문이 들어 물었고, 돌아온 답이 3원이었습니다. 그럴듯했지만 세어 본 값은 아니었습니다.</p>
-        <p>그래서 어림하지 말고 표로 만들게 했습니다. 번역만이 아니라 글과 댓글, 사진을 검사하는 AI까지, 앱이 부르는 것을 전부 적었습니다. 표를 채우고 나서야 19원이 보였습니다.</p>
-
-        <h2>긴 검사 기준을 글마다 두세 번씩 보내고 있었습니다</h2>
-        <p>글이 올라오면 욕설이나 사기 글인지 AI가 먼저 봅니다. 글은 몇 줄인데, 함께 보내는 검사 기준은 <strong>1만 6천 토큰</strong>쯤 됐습니다. 토큰은 AI가 글을 세는 단위이고, 요금도 토큰만큼 나옵니다. 그 긴 기준을 글 하나에 두세 번씩 보내고 있었습니다.</p>
-        <p>비싼 모델도 한몫했습니다. 열흘쯤 전에 어려운 글을 비싼 모델(Gemini 3.8 Flash)로 보내는 규칙을 넣었는데, 그때 값을 재 보지 않았습니다.</p>
-
-        <figure class="fig">
-          <div class="fig-box"><div class="fg-group"><div class="fg-label">전</div><div class="fg-req"><span class="big">검사 기준 1만 6천 토큰</span><span>글</span></div><div class="fg-req"><span class="big">검사 기준 1만 6천 토큰</span><span>글</span></div><div class="fg-req faint"><span class="big">글에 따라 한 번 더</span><span>글</span></div></div><div class="fg-group on"><div class="fg-label">후</div><div class="fg-req"><span class="big">검사 기준 1만 6천 토큰</span><span>글</span></div></div></div>
-          <figcaption>글보다 검사 기준이 훨씬 길었습니다. 지금은 한 번만 보냅니다.</figcaption>
-        </figure>
-
-        <h2>비싼 모델을 빼고, 묻는 횟수를 줄였습니다</h2>
-        <p>비싼 모델은 아예 쓰지 않기로 했습니다. 일의 어려움에 따라 싼 모델 둘에 나눴습니다.</p>
-        <table class="art-table">
-          <thead><tr><th>하는 일</th><th>맡은 모델</th></tr></thead>
-          <tbody>
-            <tr><td>번역, 글과 사진 검사, 신고 정리</td><td>3.5 Flash-Lite</td></tr>
-            <tr><td>댓글과 채팅방 이름 검사</td><td>3.1 Flash-Lite (더 쌈)</td></tr>
-          </tbody>
-        </table>
-        <p>모델만 바꾼 것은 아닙니다. 같은 일을 두 번 시키지 않게 했습니다.</p>
-        <ul>
-          <li>사진을 먼저 모두 보고, 글은 한 번만 묻습니다.</li>
-          <li>같은 글을 여러 명이 동시에 번역해도 AI는 한 번만 부르고 결과를 나눠 씁니다.</li>
-          <li>번역 결과는 90일 동안 보관합니다. 다시 볼 때는 AI 값이 들지 않습니다.</li>
-          <li>제목은 7개 언어로 미리 번역하고, 본문은 누른 글만 번역합니다.</li>
-        </ul>
-
-        <figure class="fig">
-          <div class="fig-box"><div class="fg-bars"><div class="fg-bar"><span>글 하나 · 전</span><i><u style="width:100.0%"></u></i><b>101원</b></div><div class="fg-bar on"><span>글 하나 · 후</span><i><u style="width:17.8%"></u></i><b>18원</b></div><div class="fg-bar"><span>댓글 하나 · 전</span><i><u style="width:40.6%"></u></i><b>41원</b></div><div class="fg-bar on"><span>댓글 하나 · 후</span><i><u style="width:5.9%"></u></i><b>6원</b></div></div></div>
-          <figcaption>글과 댓글 하나를 검사하는 AI 값입니다. 2027년 요금표와 1달러 1,335원으로 계산했습니다.</figcaption>
-        </figure>
-
-        <h2>싼 모델의 답은 서버가 한 번 더 봅니다</h2>
-        <p>싼 모델로 바꾸면 번역이 나빠지지 않을까요? 그래서 AI의 답을 바로 보여 주지 않습니다. 서버가 답의 언어와 금액이 원문과 맞는지 확인합니다. 답을 못 받거나 다른 언어로 받으면 다른 모델이 한 번 이어받습니다. 다만 뜻이 틀린 번역까지 가려내지는 못합니다.</p>
-        <p>우즈베크어 번역이 다른 언어로 나온 20건으로 시험하니 모두 걸러 냈습니다. 정상 영어를 잘못 거른 것은 0건이었습니다. 글 검사도 답이 끊기거나 비어 있으면 통과로 치지 않고 다시 검사합니다.</p>
-        <p>감수한 것도 있습니다. 글자를 비틀어 쓴 욕설은 비싼 모델보다 더 놓칠 수 있습니다. 두 모델이 같은 회사 것이라 함께 멈출 수도 있습니다. 놓친 글은 회원의 신고로 들어오고, 마지막 결론은 제가 냅니다.</p>
-
-        <h2>마치며</h2>
-        <p>처음에 들은 3원은 그럴듯했지만 틀린 답이었습니다. 이제 AI를 부르는 기능은 한 번 부르는 값과 하루에 부르는 횟수를 먼저 셉니다.</p>
-        <p>출시한 뒤에는 관리자 웹에 모델별 비용이 쌓입니다. 이 계산이 맞았는지는 그때 확인할 수 있습니다.</p>
-
-        <figure class="fig fig-pic">
-          <button type="button" class="fig-open" onclick="openLightbox('assets/fellomo-admin-cost.png', 'Fellomo 관리자 웹 — AI 비용')"><img src="assets/fellomo-admin-cost.png" alt="Fellomo 관리자 웹의 AI 비용 화면" loading="lazy" /></button>
-          <figcaption>관리자 웹에서 AI 비용을 보는 화면입니다.</figcaption>
-        </figure>
-      </div>
-      <nav class="art-nav" aria-label="다른 문제"><a href="#fellomo-auth" class="art-next prev"><span>← 이전 문제</span><b>다 만든 신분증 인증, 지울 결심</b></a><a href="#fellomo-room" class="art-next next"><span>다음 문제 →</span><b>한 명만 와도 열리는 채팅방</b></a></nav>
-    </article>
-  </main>
-
-  <main id="view-fellomo-room" class="view view-article">
-    <article class="art">
-      <a href="#fellomo-problems" class="art-back">← Fellomo의 다른 문제</a>
-      <header class="art-head">
-        <div class="art-kicker">Fellomo 06</div>
-        <h1>한 명만 와도 열리는 채팅방</h1>
-        <p class="art-lead">글만 읽고 나가지 않게, 읽던 글에서 바로 대화가 시작됩니다</p>
-        <div class="art-by"><span>임철건 · 기획 · 앱 · 서버</span><span>2026년 12월</span></div>
-      </header>
-      <div class="art-body">
-        <p>게시판은 글을 읽고 댓글을 달면 끝납니다. 저는 심심할 때 들어와 떠들고, 다음 날 또 오고 싶은 앱을 만들고 싶었습니다. 그래서 글에 <strong>참여하기</strong> 버튼을 넣고, 누르면 그 글에서 채팅방이 열리게 했습니다.</p>
-        <p>만드는 동안 기획이 두 번 바뀌었습니다. 아직 공개 전이라 사용 결과는 없습니다. 대신 무엇을 버렸고 왜 바꿨는지를 적었습니다.</p>
-        <figure class="fig fig-phones">
-          <div class="phone-grid-3">
-            <button type="button" class="shot-btn" onclick="openLightbox('assets/fellomo-gather-1-1226.png', 'Fellomo — 베트남 학생이 보는 한국어 글')">
-              <div class="shot-frame phone-still"><img src="assets/fellomo-gather-1-1226.png" alt="베트남어 화면에서 본 모집 글과 참여하기 버튼" loading="lazy" /></div>
-              <span class="shot-cap">베트남 학생이 보는 한국어 글</span>
-            </button>
-            <button type="button" class="shot-btn" onclick="openLightbox('assets/fellomo-gather-2-1226.png', 'Fellomo — 한 명이 오자 글쓴이 화면에 방이 열림')">
-              <div class="shot-frame phone-still"><img src="assets/fellomo-gather-2-1226.png" alt="글쓴이 화면에서 두 자리가 차고 방이 열린 모습" loading="lazy" /></div>
-              <span class="shot-cap">한 명이 오자 열린 방</span>
-            </button>
-            <button type="button" class="shot-btn" onclick="openLightbox('assets/fellomo-gather-3-1226.png', 'Fellomo — 글에서 이어진 채팅방')">
-              <div class="shot-frame phone-still"><img src="assets/fellomo-gather-3-1226.png" alt="글에서 열린 그룹 채팅방" loading="lazy" /></div>
-              <span class="shot-cap">글에서 이어진 채팅방</span>
-            </button>
-          </div>
-          <figcaption>글에서 참여하기를 누르면 그대로 대화가 이어집니다. 앱 화면에 예시 글을 넣은 모습입니다.</figcaption>
-        </figure>
-
-        <h2>실제로 만나는 모임은 접었습니다</h2>
-        <p>처음에는 학생들이 실제로 만나는 모임을 돕는 방향을 생각했습니다. 그런데 나라가 다른 사람을 처음부터 직접 만나는 것은 겁이 날 수 있습니다. 앱이 모임 쪽으로 너무 치우치는 것도 걸렸습니다.</p>
-        <p>그래서 새로운 곳으로 부르는 대신, 이미 읽고 있는 글에서 대화가 시작되게 했습니다.</p>
-
-        <h2>네 명을 기다리다 끝나는 글이 많을 것 같았습니다</h2>
-        <p>몇 명이 모이면 방을 열어야 할까요? 처음에는 글쓴이까지 네 명, 그러니까 세 명이 더 와야 열리게 만들었습니다. 그런데 공개 초반에는 사람이 적습니다. 세 명까지 모이고 끝나는 글이 많을 것 같았습니다.</p>
-        <p>네 명 규칙은 만든 그날 저녁에 바꿨습니다. 이제 <strong>한 명만 와도 바로 열립니다.</strong> 자리가 남으면 나중에 온 사람도 들어옵니다.</p>
-
-        <figure class="fig">
-          <div class="fig-box"><div class="fg-side"><div class="fg-group"><div class="fg-label">네 명이 모이면</div><div class="fg-seats"><span class="fg-seat me"><i></i><em>글쓴이</em></span><span class="fg-seat in"><i></i><em>1</em></span><span class="fg-seat in"><i></i><em>2</em></span><span class="fg-seat no"><i></i><em>?</em></span></div><p class="fg-note">한 명이 모자라면 방이 열리지 않습니다</p></div><div class="fg-group on"><div class="fg-label">한 명만 와도</div><div class="fg-seats"><span class="fg-seat me"><i></i><em>글쓴이</em></span><span class="fg-seat in"><i></i><em>1</em></span><span class="fg-seat go"><i></i><em>나중에</em></span><span class="fg-seat go"><i></i><em>나중에</em></span></div><p class="fg-note">바로 열리고, 남은 자리는 나중에 채워집니다</p></div></div></div>
-          <figcaption>기다리게 하는 규칙을 없애고, 온 사람부터 대화를 시작하게 했습니다.</figcaption>
-        </figure>
-        <p>규칙 하나를 바꾸니 필요 없어진 것이 많았습니다. 기다리는 사람을 적어 두는 표, 취소하는 버튼, 글쓴이가 먼저 여는 버튼, 다 모였다는 알림을 모두 지웠습니다.</p>
-        <p>대신 첫 사람은 글쓴이와 둘이서 시작합니다. 모르고 들어가면 당황할 수 있어서, 누르면 “채팅방에 참여할까요?”라고 한 번 묻습니다.</p>
-
-        <h2>읽던 화면에서 억지로 옮기지 않습니다</h2>
-        <p>남은 자리는 캐릭터 얼굴과 빈 동그라미로 보여 줍니다. 누가 들어오면 새로고침하지 않아도 그 글을 보고 있는 사람의 화면이 함께 바뀝니다. 방이 열려도 화면을 강제로 넘기지 않고, 알림으로만 알려 줍니다.</p>
-        <p>버튼 이름도 바꿨습니다. 처음에 쓴 “같이 할래요”는 꼭 지켜야 하는 약속처럼 들려서 “참여하기”로 정했습니다. 들어가기 전에 별명을 짓는 창도 만들었다가 뺐습니다. 별명은 저절로 붙여 주면 되기 때문입니다.</p>
-
-        <h2>두 사람이 동시에 누르면 방이 두 개 생길 수 있습니다</h2>
-        <p>한 명만 와도 열리니, 첫 사람 자리에 두 사람이 거의 동시에 들어올 수 있습니다. 그대로 두면 같은 글에서 방이 두 개 열립니다. 그래서 먼저 온 요청이 끝날 때까지 그 글의 모집 정보를 잠급니다.</p>
-
-        <figure class="fig">
-          <div class="fig-box"><div class="fg-race"><div class="fg-race-in"><b>먼저 누른 사람</b><b>거의 동시에 누른 사람</b></div><div class="fg-race-lock">그 글의 모집 정보를 잠금<span>한 번에 한 명씩</span></div><div class="fg-race-out"><b class="on">방을 엽니다</b><b class="on">이미 열린 그 방에 들어갑니다</b></div></div></div>
-          <figcaption>두 번째 사람은 잠깐 기다렸다가, 새 방을 만들지 않고 이미 열린 방으로 들어갑니다.</figcaption>
-        </figure>
-        <p>방 만들기와 자리 배정, 알림 저장은 한 묶음(트랜잭션)으로 처리합니다. 중간에 하나라도 실패하면 아무것도 남지 않습니다. 이 두 가지는 실제 PostgreSQL에 붙인 테스트로 지킵니다.</p>
-        <p>그 밖에 이런 경우도 정해 두었습니다.</p>
-        <ul>
-          <li>첫 사람으로 방을 여는 것은 한 사람이 24시간에 다섯 번까지입니다.</li>
-          <li>글쓴이가 차단한 사람에게는 모집이 끝난 글과 똑같이 보입니다. 차단했다는 사실이 드러나지 않습니다.</li>
-          <li>관리자가 글을 가리면, 글 제목을 딴 채팅방 이름도 함께 가려집니다.</li>
-        </ul>
-
-        <h2>마치며</h2>
-        <p>몇 명이 모여야 하는지, 숫자 하나를 바꿨을 뿐인데 화면과 서버, 알림이 함께 단순해졌습니다. 규칙을 더하기 전에, 그 규칙이 꼭 필요한지 먼저 보게 된 일이었습니다.</p>
-        <p>한 명만 와도 여는 것이 정말 맞는지는 아직 모릅니다. 공개한 뒤에 쓰는 모습을 보고 판단해야 합니다.</p>
-      </div>
-      <nav class="art-nav" aria-label="다른 문제"><a href="#fellomo-cost" class="art-next prev"><span>← 이전 문제</span><b>하루 3원이라던 AI 비용, 다시 세어 보기</b></a><a href="#fellomo-flag" class="art-next next"><span>다음 문제 →</span><b>익명인데 국기를 보여줘도 될까요?</b></a></nav>
-    </article>
-  </main>
-
-  <main id="view-fellomo-flag" class="view view-article">
-    <article class="art">
-      <a href="#fellomo-problems" class="art-back">← Fellomo의 다른 문제</a>
-      <header class="art-head">
-        <div class="art-kicker">Fellomo 07</div>
-        <h1>익명인데 국기를 보여줘도 될까요?</h1>
-        <p class="art-lead">이틀 만에 되돌린 결정과, 서버가 국적을 보내지 않게 한 까닭</p>
-        <div class="art-by"><span>임철건 · 기획 · 서버</span><span>2026년 11월</span></div>
-      </header>
-      <div class="art-body">
-        <p>국적이 보이면 같은 글도 다르게 읽힐 수 있습니다. 그래서 국기를 어디에서, 언제 보일지 정해야 했습니다. 한 번 정한 것을 이틀 만에 되돌리기도 했습니다.</p>
-        <p>작은 그림 하나인데, 고치다 보니 화면만의 문제가 아니었습니다. 서버가 보내는 값과 사람을 세는 방법까지 바꿔야 했습니다.</p>
-
-        <h2>한 명뿐이면 국기가 곧 이름표가 됩니다</h2>
-        <p>처음에는 같은 나라 학생이 한 명뿐이어도 국기를 보이기로 했습니다. 그런데 한 학교에 그 나라 학생이 한 명뿐이라면, 익명으로 글을 써도 국기만 보고 누구인지 알 수 있습니다. 이틀 만에 되돌렸습니다.</p>
-        <p>지금은 같은 학교에 같은 나라 회원이 <strong>다섯 명 이상</strong>일 때만 보입니다. 보이는 곳도 줄였습니다. 누구나 읽는 글과 댓글에서는 빼고, 대화하러 들어온 그룹 채팅에만 남겼습니다.</p>
-        <table class="art-table">
-          <thead><tr><th>곳</th><th>국기</th><th>서버가 보내는 값</th></tr></thead>
-          <tbody>
-            <tr><td>글과 댓글</td><td>안 보임</td><td>보내지 않음</td></tr>
-            <tr><td>1:1 채팅</td><td>안 보임</td><td>보내지 않음</td></tr>
-            <tr><td>그룹 채팅</td><td>다섯 명부터 보임</td><td>다섯 명부터 보냄</td></tr>
-          </tbody>
-        </table>
-
-        <h2>화면에서 가려도 서버는 보내고 있었습니다</h2>
-        <p>1:1 채팅을 확인하다가, 서버가 보내는 답에 상대의 국적이 그대로 들어 있는 것을 찾았습니다. iPhone 앱은 그 값을 받아 국기를 그리고 있었습니다.</p>
-        <p>고치는 길은 둘이었습니다. iPhone 앱이 그리지 않게 하거나, 서버가 아예 보내지 않거나. <strong>서버를 고쳤습니다.</strong> 화면에서만 가리면 앱이 받은 값은 그대로 남고, 나중에 다른 화면이 또 그릴 수 있기 때문입니다.</p>
-
-        <figure class="fig">
-          <div class="fig-box"><div class="fg-group"><div class="fg-label">화면에서만 가리면</div><ol class="fg-flow"><li><b>서버</b><span>국적을 보냄</span></li><li><b>앱</b><span>국적을 받음</span></li><li><b>화면</b><span>안 보이게 가림</span></li></ol></div><div class="fg-group on"><div class="fg-label">서버가 보내지 않으면</div><ol class="fg-flow"><li class="on"><b>서버</b><span>국적을 뺌</span></li><li class="on"><b>앱</b><span>받은 것이 없음</span></li><li class="on"><b>화면</b><span>그릴 수 없음</span></li></ol></div></div>
-          <figcaption>값이 앱까지 가지 않으면, 어느 화면에서도 실수로 보일 수 없습니다.</figcaption>
-        </figure>
-
-        <h2>다섯 명을 세는 방법도 틀려 있었습니다</h2>
-        <p>다섯 명을 셀 때, 가입만 하고 학교 확인을 마치지 않은 계정까지 함께 세고 있었습니다. 확인된 회원이 한 명뿐이어도, 같은 나라로 가입만 한 계정이 네 개 있으면 그 한 명의 국기가 켜집니다.</p>
-
-        <figure class="fig">
-          <div class="fig-box"><div class="fg-side"><div class="fg-group"><div class="fg-label">전 · 다섯 명으로 셈</div><div class="fg-seats"><span class="fg-seat me"><i></i><em>확인됨</em></span><span class="fg-seat go"><i></i><em>가입만</em></span><span class="fg-seat go"><i></i><em>가입만</em></span><span class="fg-seat go"><i></i><em>가입만</em></span><span class="fg-seat go"><i></i><em>가입만</em></span></div><p class="fg-note">국기가 보입니다</p></div><div class="fg-group on"><div class="fg-label">후 · 한 명으로 셈</div><div class="fg-seats"><span class="fg-seat me"><i></i><em>확인됨</em></span><span class="fg-seat no"><i></i><em>안 셈</em></span><span class="fg-seat no"><i></i><em>안 셈</em></span><span class="fg-seat no"><i></i><em>안 셈</em></span><span class="fg-seat no"><i></i><em>안 셈</em></span></div><p class="fg-note">국기가 보이지 않습니다</p></div></div></div>
-          <figcaption>이제 학교 확인을 마친 회원만 셉니다.</figcaption>
-        </figure>
-        <p>정지된 회원은 그대로 셉니다. 누가 정지되는 순간 국기가 사라지면, 그것만 보고도 정지된 사람을 짐작할 수 있기 때문입니다.</p>
-
-        <h2>마치며</h2>
-        <p>가리는 일은 화면이 아니라 서버에서 끝나야 했습니다. ‘몇 명 이상’ 같은 기준은 숫자만이 아니라 <strong>누구를 세는지</strong>까지 정해야 했습니다.</p>
-      </div>
-      <nav class="art-nav" aria-label="다른 문제"><a href="#fellomo-room" class="art-next prev"><span>← 이전 문제</span><b>한 명만 와도 열리는 채팅방</b></a><a href="#fellomo" class="art-next next"><span>Fellomo</span><b>프로젝트 전체 보기</b></a></nav>
+      <nav class="art-nav" aria-label="다른 문제"><a href="#fellomo" class="art-next next"><span>Fellomo</span><b>프로젝트 전체 보기</b></a></nav>
     </article>
   </main>
 
@@ -3383,10 +3287,10 @@ COMMIT;</code></pre>
       history.scrollRestoration = 'manual';
     }
 
-    const VIEWS = ['home', 'fellomo', 'moodwall', 'workflow', 'fellomo-pipeline', 'fellomo-check', 'fellomo-wifi', 'fellomo-auth', 'fellomo-cost', 'fellomo-room', 'fellomo-flag', 'fellomo-system', 'moodwall-qr', 'moodwall-dns', 'moodwall-led'];
+    const VIEWS = ['home', 'fellomo', 'moodwall', 'workflow', 'fellomo-pipeline', 'fellomo-check', 'fellomo-wifi', 'fellomo-cost', 'fellomo-auth', 'fellomo-system', 'moodwall-qr', 'moodwall-dns', 'moodwall-led'];
     const NAVS = ['home', 'fellomo', 'moodwall', 'workflow'];
     const MOVED = {
-      'case-1': 'fellomo-auth', 'case-2': 'fellomo-cost', 'case-3': 'fellomo-room', 'case-4': 'fellomo-flag', 'fellomo-translate': 'fellomo-pipeline',
+      'case-1': 'fellomo-auth', 'case-2': 'fellomo-cost', 'case-3': 'fellomo-problems', 'case-4': 'fellomo-problems', 'fellomo-room': 'fellomo-problems', 'fellomo-flag': 'fellomo-problems', 'fellomo-translate': 'fellomo-pipeline',
       'mw-case-1': 'moodwall-qr', 'mw-case-2': 'moodwall-dns', 'mw-case-3': 'moodwall-led',
       'case-5': 'moodwall-qr', 'case-6': 'moodwall-qr', 'case-7': 'moodwall-qr'
     };
