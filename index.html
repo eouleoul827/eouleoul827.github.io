@@ -3285,7 +3285,8 @@ if (status >= 400 &amp;&amp; status &lt; 500
         <pre class="art-code"><code>// 같은 IP에서 틀린 횟수를 하루 동안 더한다
 const fails = await redis.incr(dailyKey);
 if (fails > 100)
-  await redis.set(ipLock, 'locked', 'EX', 86400);</code></pre>
+  await redis.set(
+    ipLock, 'locked', 'EX', 86400);</code></pre>
         <p>하루에 100번 넘게 틀린 IP는 24시간 동안 막는다는 뜻입니다. 비밀번호를 계속 넣어 보는 공격(brute force)을 막으려고 흔히 두는 규칙입니다. 그런데 학교 와이파이는 NAT 뒤에 있어서, 500명이 서버에는 <strong>IP 하나</strong>로 보입니다.</p>
 
         <figure class="fig">
