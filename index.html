@@ -1733,6 +1733,7 @@
     .fig-open img { width: 100%; height: auto; display: block; }
     .shots-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; padding: 22px 22px 24px; border-radius: 18px; background: #f4f6f8; }
     .fig-shots.n3 .shots-row { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .fig-shots.n2.keep .shots-row { grid-template-columns: repeat(2, minmax(0, 260px)); justify-content: center; gap: 28px; }
     .shot-one { display: flex; flex-direction: column; min-width: 0; }
     .shot-one b { margin-bottom: 9px; font-size: 14.5px; font-weight: 700; line-height: 1.4; color: var(--ink); }
     .shot-one .fig-open { border-radius: 12px; border: 1px solid var(--line); }
@@ -2896,7 +2897,7 @@ END IF;</code></pre>
       <header class="art-head">
         <div class="prob-tags"><i class="t-design">디자인</i><i class="t-front">프론트엔드</i><i>3D 캐릭터</i><i>React Native</i></div>
         <h1>빈 화면에 그림을 넣기 전에 정한 것</h1>
-        <p class="art-lead">3D 캐릭터 하나, 여백 한 칸마다 그 자리에 있어야 하는 이유를 붙인 과정</p>
+        <p class="art-lead">3D 캐릭터 하나, 여백 한 칸, 메뉴가 열리는 자리마다 이유를 붙인 과정</p>
       </header>
       <div class="art-body">
         <p>Fellomo에서 글을 쓰고 채팅하려면 먼저 국적을 고르고, 학교를 인증하고, 심사를 기다려야 합니다. 처음 온 사람은 이 세 화면에서 앱의 첫인상을 받습니다. 그런데 셋 다 글 몇 줄과 버튼이 거의 전부였습니다. 국적 선택과 학교 인증 화면은 <strong>높이의 60% 넘게가 한 덩어리의 빈칸</strong>이었습니다.</p>
@@ -2940,7 +2941,7 @@ END IF;</code></pre>
           </div>
           <figcaption><b>바꾼 뒤.</b> 읽을 것은 위에, 누를 것은 아래에 모았습니다. 그림은 남는 가운데에 있습니다.</figcaption>
         </figure>
-        <p>한 덩어리로 비어 있던 칸은 국적 선택에서 화면 높이의 62%에서 20%로, 학교 인증에서 63%에서 22%로, 심사 중에서 36%에서 21%로 줄었습니다. 위에 있던 국적 선택 상자는 버튼 바로 위로 내리고, 가운데에 떠 있던 심사 안내는 맨 위로 올렸습니다.</p>
+        <p>한 덩어리로 비어 있던 칸은 국적 선택에서 화면 높이의 62%에서 20%로, 학교 인증에서 63%에서 22%로, 심사 중에서 36%에서 21%로 줄었습니다. 가운데에 떠 있던 심사 안내는 맨 위로 올려, 화면을 열자마자 읽히게 했습니다.</p>
         <p>움직임도 장식으로 넣지 않았습니다. 화면마다 상태가 다르므로 움직임도 다릅니다.</p>
         <table class="art-table">
           <thead><tr><th>화면</th><th>그림</th><th>움직임</th></tr></thead>
@@ -2974,6 +2975,39 @@ return size &lt; SMALLEST ? 0 : size;</code></pre>
           <tbody><tr><td>한 묶음 안에서 붙어 있음</td><td>6, 7, 10, 11, 12</td><td><strong>8</strong></td></tr><tr><td>화면 가장자리, 목록 한 줄의 위아래</td><td>20 / 11, 12, 17, 18</td><td><strong>16</strong></td></tr><tr><td>여기서 다른 묶음이 시작됨</td><td>16, 20, 21</td><td><strong>24</strong></td></tr></tbody>
         </table>
         <p>가까운 것은 한 묶음으로, 먼 것은 다른 묶음으로 보입니다. 간격이 세 단계로 나뉘니 구분선이나 상자를 더하지 않아도 어디까지가 한 묶음인지 보입니다. 좌우 안쪽 여백에 16을 쓰는 곳은 77곳에서 166곳으로 늘었고, 20을 쓰는 곳은 87곳에서 39곳으로 줄었습니다. 아이콘과 글자를 맞추는 1~2px 보정처럼 규칙보다 눈이 정확한 곳은 남겨 두었습니다.</p>
+
+        <h2>메뉴는 누른 자리에서 열립니다</h2>
+        <p>자리에 이유를 붙이는 기준은 메뉴에도 그대로 썼습니다. 1:1 채팅방의 메뉴 버튼은 화면 오른쪽 위에 있습니다. 그런데 버튼을 누르면 메뉴는 화면 맨 아래에서 열렸습니다. 눈은 방금 누른 곳에 있는데 고를 것은 반대쪽 끝에 있어, <strong>시선과 손가락이 화면을 한 번 가로질러야</strong> 했습니다.</p>
+
+        <figure class="fig fig-shots n2 keep">
+          <div class="shots-row">
+            <div class="shot-one"><b>바꾸기 전</b><button type="button" class="fig-open" onclick="openLightbox('assets/app-menu-before.png', '바꾸기 전')"><img src="assets/app-menu-before.png" width="562" height="1214" alt="바꾸기 전 1:1 채팅방. 오른쪽 위 메뉴 버튼을 누르면 화면 맨 아래에서 메뉴가 올라온다." loading="lazy" /></button></div>
+            <div class="shot-one"><b>바꾼 뒤</b><button type="button" class="fig-open" onclick="openLightbox('assets/app-menu-after.png', '바꾼 뒤')"><img src="assets/app-menu-after.png" width="562" height="1214" alt="지금의 1:1 채팅방. 메뉴가 누른 버튼 바로 아래에 열리고, 대화가 비쳐 보인다." loading="lazy" /></button></div>
+          </div>
+          <figcaption><b>같은 버튼, 다른 자리.</b> 누른 곳에서 첫 항목까지의 거리가 568에서 58로 줄었습니다. 폭 390인 화면에서 잰 값이고, 보라색 표시는 설명을 위해 더했습니다.</figcaption>
+        </figure>
+        <p>그래서 버튼에 딸린 짧은 목록은 그 버튼 옆에서 엽니다. 버튼의 위치를 열 때마다 재고, 아래에 자리가 있으면 아래로, 모자라면 위로 폅니다.</p>
+        <pre class="art-code"><code>const below = anchor.y + anchor.height + gap;
+const above = anchor.y - gap;
+
+// 아래가 좁고 위가 더 넓을 때만 위로 연다
+const opensAbove =
+  contentHeight > spaceBelow &amp;&amp; spaceAbove > spaceBelow;</code></pre>
+        <p>입력창 옆의 + 버튼은 화면 맨 아래에 있어 같은 계산으로 위쪽에 열립니다. 전에는 올라온 시트가 방금 누른 버튼과 입력창을 통째로 덮었습니다. 지금은 둘 다 그대로 보이고, + 자리에 ×가 나타나 같은 자리를 다시 누르면 닫힙니다. 그래서 ‘취소’ 줄도 필요 없어졌습니다.</p>
+
+        <figure class="fig fig-shots n2 keep">
+          <div class="shots-row">
+            <div class="shot-one"><b>바꾸기 전</b><button type="button" class="fig-open" onclick="openLightbox('assets/app-plus-before.png', '바꾸기 전')"><img src="assets/app-plus-before.png" width="562" height="1214" alt="바꾸기 전 그룹 채팅방. + 버튼을 누르면 사진, 투표 만들기, 일정 공유, 취소가 담긴 시트가 입력창을 덮는다." loading="lazy" /></button></div>
+            <div class="shot-one"><b>바꾼 뒤</b><button type="button" class="fig-open" onclick="openLightbox('assets/app-plus-after.png', '바꾼 뒤')"><img src="assets/app-plus-after.png" width="562" height="1214" alt="지금의 그룹 채팅방. 메뉴가 + 버튼 바로 위에 열리고 입력창이 그대로 보인다. + 는 × 로 바뀌었다." loading="lazy" /></button></div>
+          </div>
+          <figcaption><b>아래쪽 버튼은 위로 열립니다.</b> 메뉴가 열려 있어도 어디에 쓰던 중이었는지 보입니다.</figcaption>
+        </figure>
+        <p>메뉴가 작아지면 배경에 묻히기 쉽습니다. 주변을 조금 어둡게 해 메뉴를 강조하되, 어둡기는 40%에서 16%로 낮췄습니다. 어떤 대화에서 메뉴를 열었는지 계속 보입니다.</p>
+        <p>모든 창을 버튼 옆으로 옮기지는 않았습니다. 무엇을 하는 중인지에 따라 자리가 다릅니다.</p>
+        <table class="art-table">
+          <thead><tr><th>하는 일</th><th>열리는 자리</th><th>이유</th></tr></thead>
+          <tbody><tr><td>버튼에 딸린 짧은 목록에서 고르기</td><td><strong>누른 버튼 옆</strong></td><td>눈이 이미 그곳에 있음</td></tr><tr><td>신고 사유처럼 질문을 읽고 답하기</td><td>화면 아래 시트</td><td>대화와 떨어진 새 단계</td></tr><tr><td>쓰던 글을 버릴지 확인하기</td><td>화면 가운데</td><td>닫기(×)가 위에 있음. 맨 아래에 두면 눈이 화면 끝까지 내려감</td></tr></tbody>
+        </table>
 
         <h2>마치며</h2>
         <p>얻기만 한 것은 아닙니다. 그림 열 장이 더해져 앱이 약 1.9MB 커졌습니다. 그리고 보기 좋아졌다는 것과 도움이 된다는 것은 다릅니다. 공개한 뒤에는 학교 인증을 시작한 사람 가운데 끝까지 마친 비율로, 이 그림들이 제 역할을 하는지 확인해야 합니다.</p>
