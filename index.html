@@ -2003,110 +2003,6 @@
       .art-next.next { grid-column: 1; }
       .nav { gap: 10px; font-size: 12.2px; }
     }
-    .art-summary {
-      margin: 0 0 34px;
-      padding: 20px 22px;
-      border-radius: 16px;
-      background: #f4f6f8;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .art-summary-row {
-      display: grid;
-      grid-template-columns: 54px minmax(0, 1fr);
-      gap: 14px;
-      align-items: baseline;
-      font-size: 15px;
-      line-height: 1.65;
-      color: #333d4b;
-    }
-
-    .art-summary-row + .art-summary-row {
-      padding-top: 12px;
-      border-top: 1px solid #e5e8ec;
-    }
-
-    .art-summary-row dt {
-      font-size: 13.5px;
-      font-weight: 800;
-      color: var(--accent);
-    }
-
-    .art-summary-row dd {
-      margin: 0;
-      min-width: 0;
-      word-break: keep-all;
-    }
-
-    .art-summary-row strong {
-      color: var(--ink);
-      font-weight: 700;
-    }
-
-    @media (max-width: 720px) {
-      .art-summary { padding: 16px 18px; }
-      .art-summary-row { grid-template-columns: 1fr; gap: 3px; font-size: 14.5px; }
-    }
-
-    .art-pair-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 14.5px;
-      line-height: 1.62;
-    }
-
-    .art-pair-table th {
-      text-align: left;
-      font-size: 12.5px;
-      font-weight: 700;
-      color: var(--muted);
-      padding: 0 12px 9px 0;
-      border-bottom: 1px solid #d8dde4;
-    }
-
-    .art-pair-table td {
-      padding: 10px 14px 10px 0;
-      border-bottom: 1px solid #e5e8ec;
-      vertical-align: top;
-      color: #333d4b;
-      word-break: keep-all;
-    }
-
-    .art-pair-table td:first-child {
-      width: 44%;
-      color: var(--ink);
-      font-weight: 600;
-    }
-
-    .art-pair-table td:last-child {
-      padding-right: 0;
-    }
-
-    .art-pair-table tr:last-child td {
-      border-bottom: none;
-    }
-
-    .art-pair-result {
-      padding-top: 12px;
-      border-top: 1px solid #d8dde4;
-      font-size: 14.5px;
-      line-height: 1.65;
-      color: #333d4b;
-      word-break: keep-all;
-    }
-
-    .art-pair-result strong { color: var(--accent); font-weight: 800; margin-right: 8px; }
-    .art-pair-result b { color: var(--ink); font-weight: 700; }
-
-    @media (max-width: 720px) {
-      .art-pair-table thead { display: none; }
-      .art-pair-table, .art-pair-table tbody, .art-pair-table tr, .art-pair-table td { display: block; width: 100%; }
-      .art-pair-table tr { padding: 10px 0; border-bottom: 1px solid #e5e8ec; }
-      .art-pair-table td { padding: 2px 0; border-bottom: none; width: 100% !important; }
-      .art-pair-table td:last-child::before { content: '→ '; color: var(--accent); font-weight: 700; }
-    }
   </style>
 </head>
 <body>
@@ -3057,31 +2953,6 @@ const shown = format(value, targetLang);</code></pre>
         <p class="art-lead">응답이 끊긴 채팅에서 중복 전송·유실을 막기 위해 문제마다 1:1로 설계한 멱등 저장과 영수증 재전송</p>
       </header>
       <div class="art-body">
-        <div class="art-summary" aria-label="문제와 해결 요약">
-          <table class="art-pair-table">
-            <thead><tr><th>드러난 문제</th><th>해결한 방법</th></tr></thead>
-            <tbody>
-              <tr>
-                <td>① 다시 보내기를 누르면 서버에 같은 메시지가 2건 저장됨</td>
-                <td>앱 임시 번호(<code>clientTempId</code>)에 PostgreSQL 복합 유니크 인덱스를 걸어 <strong>1번만 저장</strong></td>
-              </tr>
-              <tr>
-                <td>② 방을 나가거나 계정을 바꾸면 미전송 글이 사라지거나 섞임</td>
-                <td>전송 전에 <strong>계정 + 방 단위</strong>로 기기에 먼저 저장해 유실·혼선 차단</td>
-              </tr>
-              <tr>
-                <td>③ 5초 무응답을 ‘실패’로 단정해 이미 도착한 글을 다시 보내게 됨</td>
-                <td>상태를 <code>보냄 / 모름 / 실패</code>로 나누고, 재연결 시 <strong>영수증 API</strong> 확인 후 없을 때만 1회 재전송</td>
-              </tr>
-              <tr>
-                <td>④ 사진은 폴더 경로 변경·임시 청소·DB 커밋 단절로 유실됨</td>
-                <td>현재 폴더 경로 재조합 · 미전송 목록 우선 보호 · <code>COMMIT</code> 전 예외일 때만 업로드 파일 삭제</td>
-              </tr>
-            </tbody>
-          </table>
-          <div class="art-pair-result"><strong>결과</strong>응답 단절 시 중복 전송 <b>0건</b> · 재연결·거절·계정 전환·임시 청소 경합을 <b>텍스트 27개 · 사진 31개</b> 자동 테스트로 고정</div>
-        </div>
-
         <p>채팅을 보내고 5초 동안 답이 없으면 말풍선 옆에 빨간 실패 표시를 띄웠습니다. 하지만 메시지는 서버에 저장돼 상대방에게 이미 도착했는데, 잘 받았다는 답만 돌아오는 길에 끊길 수 있습니다. 이때 사용자가 ‘실패’를 믿고 다시 보내기를 누르면 <strong>같은 말이 두 번 도착합니다.</strong></p>
 
         <figure class="fig">
@@ -3808,31 +3679,6 @@ const opensAbove =
         <p class="art-lead">서버가 죽거나, 글이 바뀌거나, LLM이 멈춰도 글을 잃지 않는 비동기 검수 파이프라인</p>
       </header>
       <div class="art-body">
-        <div class="art-summary" aria-label="문제와 해결 요약">
-          <table class="art-pair-table">
-            <thead><tr><th>드러난 문제</th><th>해결한 방법</th></tr></thead>
-            <tbody>
-              <tr>
-                <td>① 글은 DB에 저장됐는데 큐(Redis) 등록 전 서버가 죽어 검수 요청이 유실됨</td>
-                <td><strong>Transactional Outbox</strong>로 글과 요청을 함께 커밋하고, <code>SKIP LOCKED</code> · lease · <code>jobId</code> 멱등으로 전달</td>
-              </tr>
-              <tr>
-                <td>② LLM이 검수하는 동안 작성자가 글을 고치면 옛 판정이 새 글에 반영됨</td>
-                <td>저장·수정마다 <code>revision</code>(UUID)을 발급해 <strong>낙관적 락</strong>(<code>WHERE revision = :reviewed</code>)으로 차단</td>
-              </tr>
-              <tr>
-                <td>③ LLM이 응답하지 않을 때 통과/차단 둘 다 오판이고, 재시도가 워커를 묶음</td>
-                <td><strong><code>HELD</code> 보류 상태 머신</strong>으로 분리하고, 용도·모델별 <strong>Redis Lua Circuit Breaker</strong> 적용</td>
-              </tr>
-              <tr>
-                <td>④ DB 커밋 직후 응답만 끊기면 실패로 오판해 올려 둔 사진까지 삭제됨</td>
-                <td>커밋 전/후 <strong>예외 2분류</strong>로 불확실한 실패 시 사진 유지, 재시도 시 요청 ID로 중복 생성 방지</td>
-              </tr>
-            </tbody>
-          </table>
-          <div class="art-pair-result"><strong>결과</strong>로컬 BullMQ 초당 24건 부하 시험에서 워커 동시성 4→8 조정으로 대기 시간(95% 기준) <b>5.6초 → 6ms</b>, 최대 적체 <b>69건 → 1건</b> 단축 (250ms 가짜 작업 기준)</div>
-        </div>
-
         <p>Fellomo에 올린 글은 바로 공개되지 않습니다. LLM이 첨부 사진과 본문을 검수하고, 통과한 글만 공개한 뒤 제목을 나머지 6개 언어로 번역합니다. 글 하나를 게시하는 데 외부 LLM 호출이 여러 번 필요합니다.</p>
         <p>이 과정을 API 요청 하나에서 처리하면 작성자는 LLM이 답할 때까지 화면에 묶입니다. 그래서 저장까지만 바로 답하고 나머지는 비동기로 나눴습니다. 나누는 일보다 어려운 것은 <strong>나눈 사이에서 생기는 일</strong>이었습니다.</p>
         <ul>
