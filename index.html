@@ -2960,7 +2960,7 @@ const shown = format(value, targetLang);</code></pre>
           <figcaption>Figure 1. 메시지 하나를 보낸 뒤 일어난 일. 저장과 전달은 모두 성공했습니다.</figcaption>
         </figure>
 
-        <h2>1. 다시 보내면 서버에 두 번 쌓인다 → 복합 유니크 인덱스로 1회 저장 보장</h2>
+        <h2>1. 다시 보내면 서버에 두 번 쌓인다</h2>
         <p>처음에는 화면에서 같은 내용·1분 이내 말풍선을 하나로 합쳐 보려 했지만, ‘ㅋㅋ’처럼 같은 말을 연달아 보내거나 휴대폰 시계가 서버와 어긋나면 곧장 틀렸습니다. 무엇보다 화면만 합쳐서는 <strong>서버에 두 건이 저장되는 문제</strong>를 막지 못했습니다.</p>
         <table class="art-table">
           <thead><tr><th>실제로 일어난 일</th><th>내용과 시각으로 합침</th><th>번호로 합침</th></tr></thead>
@@ -2973,11 +2973,11 @@ const shown = format(value, targetLang);</code></pre>
   WHERE "clientTempId" IS NOT NULL;</code></pre>
         <p>서버는 저장 전에 같은 번호가 있는지 찾고, 이미 있으면 새로 만들지 않은 채 <strong>보낸 사람에게만</strong> 기존 메시지를 돌려줍니다(상대 중복 전송·중복 알림 없음). 같은 요청 둘이 동시에 들어와 인덱스에 막혀도, 중복 오류는 먼저 온 트랜잭션이 커밋을 마친 뒤에만 나므로 한 번만 다시 조회하면 반드시 기존 행을 얻습니다.</p>
 
-        <h2>2. 방을 나가면 미전송 글이 사라진다 → 전송 전 계정별 기기 저장</h2>
+        <h2>2. 방을 나가면 미전송 글이 사라진다</h2>
         <p>못 보낸 메시지가 화면 메모리에만 있으면 방을 나갔다 돌아올 때 사라지고, 방 단위로만 저장하면 한 기기에서 계정을 바꿀 때 앞사람의 미전송 글이 섞일 수 있었습니다.</p>
         <p>이를 막기 위해 <strong>계정 + 방 단위</strong>로 키를 나누고, <strong>기기에 저장된 것을 확인한 뒤에 전송</strong>하게 순서를 바꿨습니다. 전송 도중 앱이 꺼져도 쓴 글은 기기에 남고, 다시 방에 들어오면 서버에 같은 번호가 있는지 확인해 이미 도착한 글은 바로 정리합니다.</p>
 
-        <h2>3. 답이 없는데 ‘실패’로 단정했다 → ‘모름’ 상태 분리 · 영수증 확인 후 1회 재전송</h2>
+        <h2>3. 답이 없는데 ‘실패’로 단정했다</h2>
         <p>Socket.IO는 기본으로 ‘최대 한 번’만 전달하므로, 5초 동안 답이 없는 상황은 <strong>가는 길 단절 · 저장 후 응답 단절 · 서버 지연</strong> 셋 중 하나입니다. 대기 시간을 늘려도 구별할 수 없고 서버에 직접 물어봐야 합니다.</p>
 
         <figure class="fig">
@@ -3016,7 +3016,7 @@ if (status >= 400 &amp;&amp; status &lt; 500
           <li><strong>조회 중 답이 오거나 거절·삭제되면</strong> 즉시 멈추고, <strong>앱 재시작·계정 전환 뒤</strong>에는 사용자가 직접 누르게 둡니다.</li>
         </ul>
 
-        <h2>4. 사진은 파일과 DB 커밋 사이에서 사라졌다 → 경로 재조합 · 청소 보호 · COMMIT 경계 분리</h2>
+        <h2>4. 사진은 파일과 DB 커밋 사이에서 사라졌다</h2>
         <p>사진은 기기 저장소에 파일 경로만 적기 때문에, 그리고 서버가 파일을 먼저 올린 뒤 DB에 저장하기 때문에 유실 지점이 세 군데 따로 생겼습니다. 각각 아래처럼 막고 <strong>사진 테스트 31개</strong>로 고정했습니다.</p>
         <table class="art-table">
           <thead><tr><th>사진이 사라지던 상황</th><th>바꾼 처리</th></tr></thead>
@@ -3027,7 +3027,7 @@ if (status >= 400 &amp;&amp; status &lt; 500
           </tbody>
         </table>
 
-        <h2>결과 · 같은 단절 상황에서의 동작</h2>
+        <h2>같은 단절 상황에서의 결과</h2>
         <p>처음과 똑같이 답이 돌아오는 길에 끊겨도 앱은 ‘실패’ 대신 기다렸다가 영수증을 확인하고, 상대방에게는 한 번만 도착합니다.</p>
 
         <figure class="fig">
@@ -3688,7 +3688,7 @@ const opensAbove =
           <li>저장됐는지 아닌지조차 모를 수 있습니다.</li>
         </ul>
 
-        <h2>전체 흐름 — 저장 · 검수 · 번역 3개 큐 분리</h2>
+        <h2>글 하나가 지나는 길</h2>
 
         <figure class="fig">
           <div class="fig-box"><svg class="dg dg-w" viewBox="0 0 644 366" role="img" aria-label="앱에서 온 글이 PostgreSQL, BullMQ, 워커, LLM을 거쳐 공개되고 번역되는 구조"><defs><marker id="dg1a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0.8L10 5L0 9.2z" fill="#6b7280"/></marker><marker id="dg1b" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0.8L10 5L0 9.2z" fill="#2563eb"/></marker><marker id="dg1r" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0.8L10 5L0 9.2z" fill="#b42318"/></marker></defs><rect x="0" y="24" width="112" height="56" rx="11" fill="#ffffff"/><text x="56" y="48.5" font-size="14" font-weight="700" fill="#111827" text-anchor="middle">앱</text><text x="56" y="65.5" font-size="12.5" font-weight="500" fill="#4b5563" text-anchor="middle">React Native</text><rect x="0" y="142" width="112" height="56" rx="11" fill="#ffffff"/><text x="56" y="166.5" font-size="14" font-weight="700" fill="#111827" text-anchor="middle">API 서버</text><text x="56" y="183.5" font-size="12.5" font-weight="500" fill="#4b5563" text-anchor="middle">NestJS</text><path d="M56 80L56 140" fill="none" stroke="#6b7280" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#dg1a)"/><rect x="176" y="0" width="196" height="224" rx="16" fill="#e6ebf1"/><text x="190" y="23" font-size="13" font-weight="700" fill="#374151" text-anchor="start">PostgreSQL</text><rect x="190" y="36" width="168" height="74" rx="11" fill="#ffffff"/><text x="274" y="61" font-size="14" font-weight="700" fill="#111827" text-anchor="middle">posts</text><text x="274" y="78" font-size="12.5" font-weight="500" fill="#4b5563" text-anchor="middle">상태 · revision</text><text x="274" y="95" font-size="12.5" font-weight="500" fill="#4b5563" text-anchor="middle">제목 번역(JSONB)</text><rect x="190" y="136" width="168" height="68" rx="11" fill="#ffffff"/><text x="274" y="166.5" font-size="14" font-weight="700" fill="#111827" text-anchor="middle">outbox</text><text x="274" y="183.5" font-size="12.5" font-weight="500" fill="#4b5563" text-anchor="middle">검수 요청</text><path d="M112 170L174 170" fill="none" stroke="#2563eb" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#dg1b)"/><circle cx="143" cy="170" r="10.5" fill="#111827"/><text x="143" y="174.5" font-size="12.5" font-weight="700" fill="#fff" text-anchor="middle">1</text><rect x="454" y="0" width="190" height="224" rx="16" fill="#e6ebf1"/><text x="468" y="23" font-size="13" font-weight="700" fill="#374151" text-anchor="start">Redis · BullMQ</text><rect x="468" y="36" width="162" height="46" rx="11" fill="#ffffff"/><text x="549" y="64" font-size="14" font-weight="700" fill="#111827" text-anchor="middle">이미지 검수 큐</text><rect x="468" y="94" width="162" height="46" rx="11" fill="#ffffff"/><text x="549" y="122" font-size="14" font-weight="700" fill="#111827" text-anchor="middle">본문 검수 큐</text><rect x="468" y="152" width="162" height="46" rx="11" fill="#dbe7ff"/><text x="549" y="180" font-size="14" font-weight="700" fill="#111827" text-anchor="middle">제목 번역 큐</text><path d="M358 170L406 170L406 88L466 88" fill="none" stroke="#2563eb" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#dg1b)"/><circle cx="406" cy="130" r="10.5" fill="#111827"/><text x="406" y="134.5" font-size="12.5" font-weight="700" fill="#fff" text-anchor="middle">2</text><rect x="300" y="296" width="164" height="60" rx="11" fill="#ffffff"/><text x="382" y="322.5" font-size="14" font-weight="700" fill="#111827" text-anchor="middle">워커</text><text x="382" y="339.5" font-size="12.5" font-weight="500" fill="#4b5563" text-anchor="middle">큐마다 동시성 분리</text><rect x="530" y="296" width="114" height="60" rx="11" fill="#ffffff"/><text x="587" y="322.5" font-size="14" font-weight="700" fill="#111827" text-anchor="middle">LLM</text><text x="587" y="339.5" font-size="12.5" font-weight="500" fill="#4b5563" text-anchor="middle">Gemini</text><path d="M549 224L549 254L420 254L420 294" fill="none" stroke="#6b7280" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#dg1a)"/><path d="M464 326L528 326" fill="none" stroke="#6b7280" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#dg1a)"/><circle cx="496" cy="326" r="10.5" fill="#111827"/><text x="496" y="330.5" font-size="12.5" font-weight="700" fill="#fff" text-anchor="middle">3</text><path d="M330 296L330 226" fill="none" stroke="#2563eb" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#dg1b)"/><circle cx="330" cy="262" r="10.5" fill="#111827"/><text x="330" y="266.5" font-size="12.5" font-weight="700" fill="#fff" text-anchor="middle">4</text><text x="312" y="266" font-size="13" font-weight="500" fill="#4b5563" text-anchor="end" paint-order="stroke" stroke="#f4f6f8" stroke-width="4" stroke-linejoin="round">revision이 같을 때만 UPDATE</text><path d="M444 296L444 274L610 274L610 200" fill="none" stroke="#6b7280" stroke-width="1.8" stroke-linejoin="round" stroke-dasharray="5 4" marker-end="url(#dg1a)"/><circle cx="586" cy="274" r="10.5" fill="#111827"/><text x="586" y="278.5" font-size="12.5" font-weight="700" fill="#fff" text-anchor="middle">5</text></svg><svg class="dg dg-m" viewBox="0 0 300 560" role="img" aria-label="앱에서 온 글이 PostgreSQL, BullMQ, 워커, LLM을 거쳐 공개되고 번역되는 구조"><defs><marker id="dg2a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0.8L10 5L0 9.2z" fill="#6b7280"/></marker><marker id="dg2b" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0.8L10 5L0 9.2z" fill="#2563eb"/></marker><marker id="dg2r" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0.8L10 5L0 9.2z" fill="#b42318"/></marker></defs><rect x="0" y="0" width="124" height="52" rx="11" fill="#ffffff"/><text x="62" y="22.5" font-size="14" font-weight="700" fill="#111827" text-anchor="middle">앱</text><text x="62" y="39.5" font-size="12.5" font-weight="500" fill="#4b5563" text-anchor="middle">React Native</text><rect x="176" y="0" width="124" height="52" rx="11" fill="#ffffff"/><text x="238" y="22.5" font-size="14" font-weight="700" fill="#111827" text-anchor="middle">API 서버</text><text x="238" y="39.5" font-size="12.5" font-weight="500" fill="#4b5563" text-anchor="middle">NestJS</text><path d="M124 26L174 26" fill="none" stroke="#6b7280" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#dg2a)"/><rect x="0" y="96" width="300" height="118" rx="16" fill="#e6ebf1"/><text x="14" y="119" font-size="13" font-weight="700" fill="#374151" text-anchor="start">PostgreSQL</text><rect x="12" y="130" width="134" height="72" rx="11" fill="#ffffff"/><text x="79" y="154" font-size="14" font-weight="700" fill="#111827" text-anchor="middle">posts</text><text x="79" y="171" font-size="12.5" font-weight="500" fill="#4b5563" text-anchor="middle">상태 · revision</text><text x="79" y="188" font-size="12.5" font-weight="500" fill="#4b5563" text-anchor="middle">제목 번역</text><rect x="156" y="130" width="132" height="72" rx="11" fill="#ffffff"/><text x="222" y="162.5" font-size="14" font-weight="700" fill="#111827" text-anchor="middle">outbox</text><text x="222" y="179.5" font-size="12.5" font-weight="500" fill="#4b5563" text-anchor="middle">검수 요청</text><path d="M238 52L238 94" fill="none" stroke="#2563eb" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#dg2b)"/><circle cx="238" cy="72" r="10.5" fill="#111827"/><text x="238" y="76.5" font-size="12.5" font-weight="700" fill="#fff" text-anchor="middle">1</text><rect x="66" y="262" width="234" height="176" rx="16" fill="#e6ebf1"/><text x="80" y="285" font-size="13" font-weight="700" fill="#374151" text-anchor="start">Redis · BullMQ</text><rect x="80" y="294" width="206" height="38" rx="11" fill="#ffffff"/><text x="183" y="318" font-size="14" font-weight="700" fill="#111827" text-anchor="middle">이미지 검수 큐</text><rect x="80" y="340" width="206" height="38" rx="11" fill="#ffffff"/><text x="183" y="364" font-size="14" font-weight="700" fill="#111827" text-anchor="middle">본문 검수 큐</text><rect x="80" y="386" width="206" height="38" rx="11" fill="#dbe7ff"/><text x="183" y="410" font-size="14" font-weight="700" fill="#111827" text-anchor="middle">제목 번역 큐</text><path d="M222 202L222 260" fill="none" stroke="#2563eb" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#dg2b)"/><circle cx="222" cy="237" r="10.5" fill="#111827"/><text x="222" y="241.5" font-size="12.5" font-weight="700" fill="#fff" text-anchor="middle">2</text><rect x="66" y="492" width="118" height="56" rx="11" fill="#ffffff"/><text x="125" y="516.5" font-size="14" font-weight="700" fill="#111827" text-anchor="middle">워커</text><text x="125" y="533.5" font-size="12.5" font-weight="500" fill="#4b5563" text-anchor="middle">동시성 분리</text><rect x="216" y="492" width="84" height="56" rx="11" fill="#ffffff"/><text x="258" y="516.5" font-size="14" font-weight="700" fill="#111827" text-anchor="middle">LLM</text><text x="258" y="533.5" font-size="12.5" font-weight="500" fill="#4b5563" text-anchor="middle">Gemini</text><path d="M110 438L110 490" fill="none" stroke="#6b7280" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#dg2a)"/><path d="M184 520L214 520" fill="none" stroke="#6b7280" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#dg2a)"/><circle cx="199" cy="498" r="10.5" fill="#111827"/><text x="199" y="502.5" font-size="12.5" font-weight="700" fill="#fff" text-anchor="middle">3</text><path d="M66 520L28 520L28 216" fill="none" stroke="#2563eb" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#dg2b)"/><circle cx="28" cy="360" r="10.5" fill="#111827"/><text x="28" y="364.5" font-size="12.5" font-weight="700" fill="#fff" text-anchor="middle">4</text><path d="M156 492L156 440" fill="none" stroke="#6b7280" stroke-width="1.8" stroke-linejoin="round" stroke-dasharray="5 4" marker-end="url(#dg2a)"/><circle cx="156" cy="467" r="10.5" fill="#111827"/><text x="156" y="471.5" font-size="12.5" font-weight="700" fill="#fff" text-anchor="middle">5</text></svg></div>
@@ -3703,7 +3703,7 @@ const opensAbove =
         </ol>
         <p>큐는 이미지 검수, 본문 검수, 제목 번역 셋으로 나눴습니다. 하나로 두면 번역이 밀릴 때 본문 검수까지 함께 밀리기 때문입니다.</p>
 
-        <h2>문제 1 · DB에는 있는데 큐에는 없는 글 — Transactional Outbox</h2>
+        <h2>문제 1 · DB에는 있는데 큐에는 없는 글</h2>
         <p>PostgreSQL과 Redis는 한 트랜잭션으로 묶을 수 없습니다. 글을 커밋한 직후, BullMQ에 Job을 넣기 전에 서버가 죽으면 그 글은 검수 대기 상태로 영원히 남습니다. 순서를 바꿔 Job부터 넣으면 이번에는 아직 없는 글을 검수하게 됩니다.</p>
         <p>이 문제는 <strong>Transactional Outbox</strong> 패턴으로 풀었습니다. Job을 Redis에 바로 넣지 않고, ‘이 글을 검수해야 한다’는 사실을 outbox 테이블에 글과 함께 커밋합니다. 그다음 디스패처가 이벤트를 집어 BullMQ로 옮깁니다.</p>
         <ul>
@@ -3714,7 +3714,7 @@ const opensAbove =
         </ul>
         <p>Redis가 Job을 잃어버리는 경우도 남습니다. 그래서 오래 기다리는 글을 주기적으로 찾아 이벤트를 다시 엽니다. 원본이 PostgreSQL에 있으니 큐가 통째로 비어도 처음부터 다시 만들 수 있습니다.</p>
 
-        <h2>문제 2 · 검수 도중 글이 수정되면 — revision 낙관적 락</h2>
+        <h2>문제 2 · 검수 도중 글이 수정되면</h2>
         <p>LLM 호출이 끝날 때까지 row lock을 잡고 있으면 작성자는 글을 고칠 수 없고, DB 커넥션도 그만큼 묶입니다. 그래서 LLM 호출은 트랜잭션 밖에 두었습니다. 그 대신 <strong>검수한 글과 결과를 반영할 글이 달라질 수 있습니다.</strong> 멀쩡한 글로 검수를 통과한 뒤 내용을 바꾸면 검수하지 않은 글이 공개됩니다.</p>
 
         <figure class="fig">
@@ -3728,7 +3728,7 @@ const opensAbove =
         <p>그사이 글이 바뀌었다면 조건에 맞는 행이 없으므로 그 결과는 버립니다.</p>
         <p>댓글은 대화가 끊기지 않도록 먼저 공개하고 나중에 검수합니다. 여기서도 같은 문제가 생기므로, 판정할 때 본 내용의 SHA-256을 함께 저장합니다. 운영자가 관리자 웹에서 승인할 때도 이 값을 비교해, 그사이 바뀐 댓글이 옛 판정으로 공개되는 일을 막습니다.</p>
 
-        <h2>문제 3 · LLM이 멈추면 — HELD 상태 머신 · Redis Lua Circuit Breaker</h2>
+        <h2>문제 3 · LLM이 멈추면</h2>
         <p>글의 상태를 공개와 비공개 둘로만 두면 LLM이 답하지 못한 글을 둘 곳이 없습니다. 통과로 치면 검수하지 않은 글이 나가고, 위반으로 치면 멀쩡한 글의 작성자가 수정 요청을 받습니다. 일단 공개하고 나중에 내리는 방법은 쓰지 않기로 했습니다. 검수가 끝나기 전에는 공개하지 않는다는 원칙을 장애 때문에 바꾸지는 않았습니다.</p>
 
         <figure class="fig">
@@ -3744,11 +3744,11 @@ const opensAbove =
         </figure>
         <p>상태는 Redis에 두고 Lua 스크립트로 원자적으로 바꿉니다. 서버가 여러 대여도 시험 호출은 전체에서 한 건만 나갑니다. 한 사람이 같은 글을 되풀이해 실패한 것은 한 번으로 셉니다. 글 하나 때문에 모두의 번역이 멈추지 않게 하려는 것입니다.</p>
 
-        <h2>문제 4 · DB 커밋 응답만 끊기면 — 예외 2분류 · 요청 ID 멱등</h2>
+        <h2>문제 4 · DB 커밋 응답만 끊기면</h2>
         <p>트랜잭션에서 예외가 나면 보통 실패로 보고 뒷정리를 합니다. 사진이 있는 글이라면 올려 둔 사진 파일을 지웁니다. 그런데 DB가 커밋을 끝내고 <strong>그 답만 오는 길에 끊겨도</strong> 서버에는 똑같은 예외로 보입니다. 이때 사진을 지우면 글은 남고 사진만 사라집니다.</p>
         <p>그래서 예외를 둘로 나눴습니다. 커밋을 보내기 전에 난 예외는 확실한 실패이니 파일을 지웁니다. 커밋을 보낼 준비가 끝난 뒤에 난 예외는 결과를 모르는 것으로 보고 지우지 않습니다. 필요 없는 파일이 남는 쪽이 필요한 파일을 지우는 쪽보다 낫습니다. 다시 시도할 때 앱은 같은 요청 ID로 저장됐는지부터 묻고, 이미 저장된 글이면 새로 만들지 않습니다.</p>
 
-        <h2>검증 · BullMQ 동시성 부하 테스트 (5.6초 → 6ms)</h2>
+        <h2>워커가 동시에 처리하는 수</h2>
         <p>동시성은 부하 테스트로 비교했습니다. LLM 대신 250ms가 걸리는 가짜 작업을 초당 24건씩 넣었습니다.</p>
         <table class="art-table">
           <thead><tr><th>concurrency</th><th>처리 한계</th><th>대기 시간 (95% 기준)</th><th>최대 적체</th></tr></thead>
@@ -3756,7 +3756,7 @@ const opensAbove =
         </table>
         <p>유입이 처리 한계를 넘으면 대기 시간은 조금 느는 데서 그치지 않고 계속 쌓입니다. 로컬 환경에서 가짜 작업으로 잰 값이라, 실제 LLM의 지연과 호출 한도를 넣은 값은 운영에서 다시 정해야 합니다.</p>
 
-        <h2>화면 연결 · 서버 상태를 작성자 안내에 그대로 반영</h2>
+        <h2>작성자에게는 지금 상태를 보여 줍니다</h2>
         <p>비동기로 나누면 작성자는 글이 언제 공개될지 바로 알 수 없습니다. 그래서 앱은 ‘게시를 준비하고 있어요’를 먼저 보여 주고, 공개되면 ‘게시됐어요’로 알려 줍니다. 서버의 상태가 그대로 화면의 안내가 되도록 맞췄습니다.</p>
         <p>실제 트래픽에서 이 구조가 버티는지는 앱을 공개한 뒤에 확인해야 합니다. 본문의 SQL은 실제 코드에서 핵심 조건만 남긴 것입니다. 모델을 고르고 비용을 줄인 과정은 <a href="#fellomo-cost" class="art-link">LLM 비용 글</a>에, AI 코딩 도구와 함께 일한 방식은 <a href="#workflow" class="art-link">개발 방식</a>에 정리했습니다.</p>
       </div>
