@@ -2043,6 +2043,16 @@
       .art-next.next { grid-column: 1; }
       .nav { gap: 10px; font-size: 12.2px; }
     }
+
+    .ai-sec { margin-top: 44px; padding-top: 34px; border-top: 1px solid var(--line); scroll-margin-top: 68px; }
+    .ai-sec.first { margin-top: 36px; padding-top: 28px; }
+    .ai-sec-head { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 6px 14px; margin-bottom: 18px; }
+    .ai-sec-head h2 { font-size: 22px; font-weight: 800; letter-spacing: -0.03em; color: var(--ink); margin: 0; }
+    .ai-sec-head span { font-size: 13.5px; font-weight: 600; color: var(--muted); }
+    .ai-sec-sub { font-size: 15.5px; line-height: 1.68; color: var(--muted); margin: -8px 0 18px; word-break: keep-all; }
+    .ai-dev-title { font-size: 26px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.38; color: var(--ink); margin: 6px 0 18px; }
+    .ai-banner { margin-top: 22px; }
+    .ai-banner .home-sub-row { width: 100%; }
   </style>
 </head>
 <body>
@@ -2053,7 +2063,7 @@
         <button type="button" id="nav-home" class="active" onclick="navigate('home')">개요</button>
         <button type="button" id="nav-fellomo" onclick="navigate('fellomo')">Fellomo</button>
         <button type="button" id="nav-moodwall" onclick="navigate('moodwall')">MoodWall</button>
-        <button type="button" id="nav-workflow" onclick="navigate('workflow')">개발 방식</button>
+        <button type="button" id="nav-workflow" onclick="navigate('workflow')">AI · LLM</button>
         <a href="https://github.com/eouleoul827" target="_blank" rel="noopener">GitHub ↗</a>
       </nav>
     </div>
@@ -2147,8 +2157,8 @@
         <!-- Minimalist Workflow Row -->
         <div class="home-sub-list">
           <button type="button" class="home-sub-row" onclick="navigate('workflow')">
-            <span class="home-sub-title">개발 · AI 도구 쓰는 방식</span>
-            <span class="home-sub-desc">글로 적은 규칙이 자꾸 어겨져서, 자동으로 막게 바꾼 이야기</span>
+            <span class="home-sub-title">AI · LLM 설계와 개발 방식</span>
+            <span class="home-sub-desc">서비스 안의 LLM 비용·오판·운영 설계 4편과 AI 코딩 도구 자동 검증 방식</span>
             <span class="row-arrow" aria-hidden="true">→</span>
           </button>
         </div>
@@ -2347,24 +2357,7 @@
           </a>
         </div>
         <details class="prob-rest">
-          <summary><b><span class="o">나머지 5편 더 보기</span><span class="c">나머지 5편 접기</span></b><em>AI 3 · 앱·서버 1 · 보안 1</em></summary>
-          <div id="fellomo-p-ai" class="prob-group">
-          <div class="prob-group-head"><h4>AI</h4></div>
-          <div class="prob-list">
-          <a href="#fellomo-check" class="prob">
-            <span class="prob-main"><span class="prob-tags"><i class="kind">설계</i><i class="t-ai">AI 에이전트</i></span><b>AI가 글은 숨겨도 사람은 벌줄 수 없게</b><em>기프티콘을 판다는 글이 마약 거래로 차단됐습니다. 당시 구조로는 계정까지 3일 정지될 일이었습니다.</em></span>
-            <span class="prob-fig"><svg viewBox="0 0 300 150" aria-hidden="true"><rect width="300" height="150" fill="#f1f3f6"/><rect x="28" y="28" width="244" height="46" rx="10" fill="#ffffff"/><text x="150" y="57" font-size="16.5" font-weight="700" fill="#111827" text-anchor="middle">아이스 아메리카노 팝니다</text><rect x="28" y="88" width="118" height="34" rx="17" fill="#ffffff" stroke="#d0342c" stroke-width="1.6"/><text x="87" y="110" font-size="14" font-weight="700" fill="#d0342c" text-anchor="middle">마약 거래?</text><rect x="154" y="88" width="118" height="34" rx="17" fill="#d0342c"/><text x="213" y="110" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">3일 정지</text></svg></span>
-          </a>
-          <a href="#fellomo-photo" class="prob">
-            <span class="prob-main"><span class="prob-tags"><i class="kind">문제 해결</i><i class="t-ai">AI 검수</i></span><b>프로필 사진 검사를 대출 광고가 통과했을 때</b><em>전화번호가 적힌 대출 광고에 AI가 ‘문제없음, 확신 0.9’라고 답했습니다. 모델은 시킨 대로 했습니다.</em></span>
-            <span class="prob-fig"><svg viewBox="0 0 300 150" aria-hidden="true"><rect width="300" height="150" fill="#f3f0fb"/><rect x="26" y="20" width="110" height="110" rx="12" fill="#fef08a"/><text x="81" y="62" font-size="17" font-weight="700" fill="#111827" text-anchor="middle">급전 대출</text><text x="81" y="88" font-size="14" font-weight="700" fill="#111827" text-anchor="middle">010-●●●●</text><path d="M146 75H166M160 69L166 75L160 81" fill="none" stroke="#7d74a8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><rect x="178" y="44" width="98" height="62" rx="10" fill="#ffffff"/><text x="227" y="70" font-size="13" font-weight="600" fill="#4b5563" text-anchor="middle">AI의 답</text><text x="227" y="93" font-size="17" font-weight="700" fill="#d0342c" text-anchor="middle">문제없음</text></svg></span>
-          </a>
-          <a href="#fellomo-ops" class="prob">
-            <span class="prob-main"><span class="prob-tags"><i class="kind">설계</i><i class="t-ai">운영 자동화</i></span><b>혼자 운영하려고 맡긴 일과 맡기지 않은 일</b><em>운영자는 한 명입니다. 정기 작업 53개가 조용히 멈추면 알아챌 사람이 없습니다.</em></span>
-            <span class="prob-fig"><svg viewBox="0 0 300 150" aria-hidden="true"><rect width="300" height="150" fill="#e9eefb"/><text x="26" y="40" font-size="14" font-weight="700" fill="#111827" text-anchor="start">읽고 모으기</text><rect x="146" y="20" width="128" height="30" rx="10" fill="#ffffff"/><text x="210" y="40" font-size="14" font-weight="700" fill="#1d4ed8" text-anchor="middle">AI와 서버</text><text x="26" y="80" font-size="14" font-weight="700" fill="#111827" text-anchor="start">다시 시도하기</text><rect x="146" y="60" width="128" height="30" rx="10" fill="#ffffff"/><text x="210" y="80" font-size="14" font-weight="700" fill="#1d4ed8" text-anchor="middle">서버</text><text x="26" y="120" font-size="14" font-weight="700" fill="#111827" text-anchor="start">제재와 승인</text><rect x="146" y="100" width="128" height="30" rx="10" fill="#2563eb"/><text x="210" y="120" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">운영자</text></svg></span>
-          </a>
-          </div>
-          </div>
+          <summary><b><span class="o">나머지 2편 더 보기</span><span class="c">나머지 2편 접기</span></b><em>앱·서버 1 · 보안 1</em></summary>
           <div id="fellomo-p-app" class="prob-group">
           <div class="prob-group-head"><h4>앱·서버</h4></div>
           <div class="prob-list">
@@ -2384,6 +2377,13 @@
           </div>
           </div>
         </details>
+        <div class="ai-banner">
+          <button type="button" class="home-sub-row" onclick="navigate('workflow')">
+            <span class="home-sub-title">Fellomo의 AI · LLM 설계 (4편)</span>
+            <span class="home-sub-desc">예산 선점(101원→18원) · 오판 방어 · 사진 검수 · 1인 운영 자동화</span>
+            <span class="row-arrow" aria-hidden="true">→</span>
+          </button>
+        </div>
       </section>
 
       <!-- TRADEOFF / WHAT I CHOSE NOT TO BUILD OR REMOVED -->
@@ -2738,7 +2738,7 @@
 
       <div class="detail-switch">
         <button type="button" class="switch-link" onclick="navigate('fellomo')">← 이전 프로젝트: Fellomo</button>
-        <button type="button" class="switch-link" onclick="navigate('workflow')">개발 · AI 활용 방식 보기 →</button>
+        <button type="button" class="switch-link" onclick="navigate('workflow')">AI · LLM 챕터 보기 →</button>
       </div>
     </div>
     </div>
@@ -2844,12 +2844,12 @@ const id = isForeigner
         <h2>Fellomo 핵심 4편</h2>
         <div class="art-all-key"><a href="#fellomo-join">열 명이 동시에 눌러도 채팅방은 하나</a><a href="#fellomo-delivery">‘전송 실패’라더니 메시지는 도착해 있었다</a><a href="#fellomo-anon">익명 글을 차단했더니 글쓴이가 드러났다</a><p class="now" aria-current="page">신분증을 완벽하게 읽는데, 왜 아무도 가입 못 할까?<i>지금 글</i></p></div>
         <details class="prob-rest">
-          <summary><b><span class="o">나머지 5편 더 보기</span><span class="c">나머지 5편 접기</span></b><em>AI 3 · 앱·서버 1 · 보안 1</em></summary><div class="art-all-grid">
-          <div><h3>AI</h3><a href="#fellomo-check">AI가 글은 숨겨도 사람은 벌줄 수 없게</a><a href="#fellomo-photo">프로필 사진 검사를 대출 광고가 통과했을 때</a><a href="#fellomo-ops">혼자 운영하려고 맡긴 일과 맡기지 않은 일</a></div>
+          <summary><b><span class="o">나머지 2편 더 보기</span><span class="c">나머지 2편 접기</span></b><em>앱·서버 1 · 보안 1</em></summary><div class="art-all-grid">
           <div><h3>앱·서버</h3><a href="#fellomo-pipeline">‘게시’를 누른 뒤 서버에서 일어나는 일</a></div>
           <div><h3>보안</h3><a href="#fellomo-wifi">같은 와이파이의 500명이 함께 막히지 않는 로그인</a></div>
         </div>
         </details>
+        <p class="prob-more">LLM 비용·검수·운영 설계 4편은 <a href="#workflow" class="art-link">AI · LLM 챕터</a>에 모았습니다.</p>
       </section>
     </article>
   </main>
@@ -2966,12 +2966,12 @@ if (status >= 400 &amp;&amp; status &lt; 500
         <h2>Fellomo 핵심 4편</h2>
         <div class="art-all-key"><a href="#fellomo-join">열 명이 동시에 눌러도 채팅방은 하나</a><p class="now" aria-current="page">‘전송 실패’라더니 메시지는 도착해 있었다<i>지금 글</i></p><a href="#fellomo-anon">익명 글을 차단했더니 글쓴이가 드러났다</a><a href="#fellomo-auth">신분증을 완벽하게 읽는데, 왜 아무도 가입 못 할까?</a></div>
         <details class="prob-rest">
-          <summary><b><span class="o">나머지 5편 더 보기</span><span class="c">나머지 5편 접기</span></b><em>AI 3 · 앱·서버 1 · 보안 1</em></summary><div class="art-all-grid">
-          <div><h3>AI</h3><a href="#fellomo-check">AI가 글은 숨겨도 사람은 벌줄 수 없게</a><a href="#fellomo-photo">프로필 사진 검사를 대출 광고가 통과했을 때</a><a href="#fellomo-ops">혼자 운영하려고 맡긴 일과 맡기지 않은 일</a></div>
+          <summary><b><span class="o">나머지 2편 더 보기</span><span class="c">나머지 2편 접기</span></b><em>앱·서버 1 · 보안 1</em></summary><div class="art-all-grid">
           <div><h3>앱·서버</h3><a href="#fellomo-pipeline">‘게시’를 누른 뒤 서버에서 일어나는 일</a></div>
           <div><h3>보안</h3><a href="#fellomo-wifi">같은 와이파이의 500명이 함께 막히지 않는 로그인</a></div>
         </div>
         </details>
+        <p class="prob-more">LLM 비용·검수·운영 설계 4편은 <a href="#workflow" class="art-link">AI · LLM 챕터</a>에 모았습니다.</p>
       </section>
     </article>
   </main>
@@ -3083,19 +3083,19 @@ const hidden =
         <h2>Fellomo 핵심 4편</h2>
         <div class="art-all-key"><a href="#fellomo-join">열 명이 동시에 눌러도 채팅방은 하나</a><a href="#fellomo-delivery">‘전송 실패’라더니 메시지는 도착해 있었다</a><p class="now" aria-current="page">익명 글을 차단했더니 글쓴이가 드러났다<i>지금 글</i></p><a href="#fellomo-auth">신분증을 완벽하게 읽는데, 왜 아무도 가입 못 할까?</a></div>
         <details class="prob-rest">
-          <summary><b><span class="o">나머지 5편 더 보기</span><span class="c">나머지 5편 접기</span></b><em>AI 3 · 앱·서버 1 · 보안 1</em></summary><div class="art-all-grid">
-          <div><h3>AI</h3><a href="#fellomo-check">AI가 글은 숨겨도 사람은 벌줄 수 없게</a><a href="#fellomo-photo">프로필 사진 검사를 대출 광고가 통과했을 때</a><a href="#fellomo-ops">혼자 운영하려고 맡긴 일과 맡기지 않은 일</a></div>
+          <summary><b><span class="o">나머지 2편 더 보기</span><span class="c">나머지 2편 접기</span></b><em>앱·서버 1 · 보안 1</em></summary><div class="art-all-grid">
           <div><h3>앱·서버</h3><a href="#fellomo-pipeline">‘게시’를 누른 뒤 서버에서 일어나는 일</a></div>
           <div><h3>보안</h3><a href="#fellomo-wifi">같은 와이파이의 500명이 함께 막히지 않는 로그인</a></div>
         </div>
         </details>
+        <p class="prob-more">LLM 비용·검수·운영 설계 4편은 <a href="#workflow" class="art-link">AI · LLM 챕터</a>에 모았습니다.</p>
       </section>
     </article>
   </main>
 
   <main id="view-fellomo-check" class="view view-article">
     <article class="art">
-      <a href="#fellomo-problems" class="art-back">← Fellomo의 다른 문제</a>
+      <a href="#workflow" class="art-back">← AI · LLM 챕터</a>
       <header class="art-head">
         <div class="prob-tags"><i class="kind">설계</i><i class="t-ai">AI 에이전트</i></div>
         <h1>AI가 글은 숨겨도 사람은 벌줄 수 없게</h1>
@@ -3180,24 +3180,18 @@ const hidden =
         <p>아직 실제 신고 하나를 AI가 처음부터 끝까지 처리해 가린 적은 없습니다. 이 기능은 지금 꺼져 있고 앱을 공개할 때 켤 예정입니다. 검수 쪽은 12월에 정답을 정한 60개를 모두 맞혔지만, 첫 평가와는 문장도 모델도 달라 76개가 해결됐다고 말할 수 없습니다. 같은 529개로 다시 재야 합니다.</p>
         <p>신고 하나에 호출이 두 번 들고, 답이 갈릴 때마다 제가 볼 일이 늘어납니다. 잘못 가린 글도 제가 확인할 때까지는 가려져 있습니다. 혼자 운영하기 때문에 조사는 AI에게 맡기고, 저는 마지막 결정만 하는 구조로 정했습니다. 여러 대안을 내고 구현하는 일은 AI 도구와 함께 했고, 무엇을 맡기고 무엇을 막을지는 제가 정했습니다. 검수 요청을 잃지 않고 처리하는 구조는 <a href="#fellomo-pipeline" class="art-link">‘게시’를 누른 뒤 서버에서 일어나는 일</a>에 있습니다.</p>
       </div>
-      <nav class="art-nav" aria-label="다른 문제"><a href="#fellomo-photo" class="art-next next"><span>다음 문제 →</span><b>프로필 사진 검사를 대출 광고가 통과했을 때</b></a></nav>
-      <section class="art-all" aria-label="Fellomo의 다른 글">
-        <h2>Fellomo 핵심 4편</h2>
-        <div class="art-all-key"><a href="#fellomo-join">열 명이 동시에 눌러도 채팅방은 하나</a><a href="#fellomo-delivery">‘전송 실패’라더니 메시지는 도착해 있었다</a><a href="#fellomo-anon">익명 글을 차단했더니 글쓴이가 드러났다</a><a href="#fellomo-auth">신분증을 완벽하게 읽는데, 왜 아무도 가입 못 할까?</a></div>
-        <details class="prob-rest">
-          <summary><b><span class="o">나머지 5편 더 보기</span><span class="c">나머지 5편 접기</span></b><em>AI 3 · 앱·서버 1 · 보안 1</em></summary><div class="art-all-grid">
-          <div><h3>AI</h3><p class="now" aria-current="page">AI가 글은 숨겨도 사람은 벌줄 수 없게<i>지금 글</i></p><a href="#fellomo-photo">프로필 사진 검사를 대출 광고가 통과했을 때</a><a href="#fellomo-ops">혼자 운영하려고 맡긴 일과 맡기지 않은 일</a></div>
-          <div><h3>앱·서버</h3><a href="#fellomo-pipeline">‘게시’를 누른 뒤 서버에서 일어나는 일</a></div>
-          <div><h3>보안</h3><a href="#fellomo-wifi">같은 와이파이의 500명이 함께 막히지 않는 로그인</a></div>
-        </div>
-        </details>
+      <nav class="art-nav" aria-label="다른 글"><a href="#fellomo-cost" class="art-next prev"><span>← 이전 글</span><b>LLM 예산은 호출하기 전에 차감합니다</b></a><a href="#fellomo-photo" class="art-next next"><span>다음 글 →</span><b>프로필 사진 검사를 대출 광고가 통과했을 때</b></a></nav>
+      <section class="art-all" aria-label="AI · LLM 챕터의 다른 글">
+        <h2>서비스 안의 LLM 설계 (4편)</h2>
+        <div class="art-all-key"><a href="#fellomo-cost">LLM 예산은 호출하기 전에 차감합니다</a><p class="now" aria-current="page">AI가 글은 숨겨도 사람은 벌줄 수 없게<i>지금 글</i></p><a href="#fellomo-photo">프로필 사진 검사를 대출 광고가 통과했을 때</a><a href="#fellomo-ops">혼자 운영하려고 맡긴 일과 맡기지 않은 일</a></div>
+        <p class="prob-more">개발할 때 AI 도구 쓰는 방식은 <a href="#ai-dev" class="art-link">AI · LLM 챕터</a>에 함께 정리했습니다.</p>
       </section>
     </article>
   </main>
 
   <main id="view-fellomo-photo" class="view view-article">
     <article class="art">
-      <a href="#fellomo-problems" class="art-back">← Fellomo의 다른 문제</a>
+      <a href="#workflow" class="art-back">← AI · LLM 챕터</a>
       <header class="art-head">
         <div class="prob-tags"><i class="kind">문제 해결</i><i class="t-ai">AI 검수</i></div>
         <h1>프로필 사진 검사를 대출 광고가 통과했을 때</h1>
@@ -3254,24 +3248,18 @@ const hidden =
         <h2>실제 사진으로는 아직 재지 않았습니다</h2>
         <p>모두 맞힌 11장은 코드로 그린 그림이고, 같은 그림을 보면서 지시문을 고쳤습니다. 이 결과를 정확도로 볼 수는 없어, 켜기 전에 허락받은 실제 사진으로 사람의 판정과 견줘야 합니다. 지금은 프로필 사진 기능을 꺼 두었고, 꺼져 있는 동안에는 사진을 등록할 수 없습니다.</p>
       </div>
-      <nav class="art-nav" aria-label="다른 문제"><a href="#fellomo-check" class="art-next prev"><span>← 이전 문제</span><b>AI가 글은 숨겨도 사람은 벌줄 수 없게</b></a><a href="#fellomo-ops" class="art-next next"><span>다음 문제 →</span><b>혼자 운영하려고 맡긴 일과 맡기지 않은 일</b></a></nav>
-      <section class="art-all" aria-label="Fellomo의 다른 글">
-        <h2>Fellomo 핵심 4편</h2>
-        <div class="art-all-key"><a href="#fellomo-join">열 명이 동시에 눌러도 채팅방은 하나</a><a href="#fellomo-delivery">‘전송 실패’라더니 메시지는 도착해 있었다</a><a href="#fellomo-anon">익명 글을 차단했더니 글쓴이가 드러났다</a><a href="#fellomo-auth">신분증을 완벽하게 읽는데, 왜 아무도 가입 못 할까?</a></div>
-        <details class="prob-rest">
-          <summary><b><span class="o">나머지 5편 더 보기</span><span class="c">나머지 5편 접기</span></b><em>AI 3 · 앱·서버 1 · 보안 1</em></summary><div class="art-all-grid">
-          <div><h3>AI</h3><a href="#fellomo-check">AI가 글은 숨겨도 사람은 벌줄 수 없게</a><p class="now" aria-current="page">프로필 사진 검사를 대출 광고가 통과했을 때<i>지금 글</i></p><a href="#fellomo-ops">혼자 운영하려고 맡긴 일과 맡기지 않은 일</a></div>
-          <div><h3>앱·서버</h3><a href="#fellomo-pipeline">‘게시’를 누른 뒤 서버에서 일어나는 일</a></div>
-          <div><h3>보안</h3><a href="#fellomo-wifi">같은 와이파이의 500명이 함께 막히지 않는 로그인</a></div>
-        </div>
-        </details>
+      <nav class="art-nav" aria-label="다른 글"><a href="#fellomo-check" class="art-next prev"><span>← 이전 글</span><b>AI가 글은 숨겨도 사람은 벌줄 수 없게</b></a><a href="#fellomo-ops" class="art-next next"><span>다음 글 →</span><b>혼자 운영하려고 맡긴 일과 맡기지 않은 일</b></a></nav>
+      <section class="art-all" aria-label="AI · LLM 챕터의 다른 글">
+        <h2>서비스 안의 LLM 설계 (4편)</h2>
+        <div class="art-all-key"><a href="#fellomo-cost">LLM 예산은 호출하기 전에 차감합니다</a><a href="#fellomo-check">AI가 글은 숨겨도 사람은 벌줄 수 없게</a><p class="now" aria-current="page">프로필 사진 검사를 대출 광고가 통과했을 때<i>지금 글</i></p><a href="#fellomo-ops">혼자 운영하려고 맡긴 일과 맡기지 않은 일</a></div>
+        <p class="prob-more">개발할 때 AI 도구 쓰는 방식은 <a href="#ai-dev" class="art-link">AI · LLM 챕터</a>에 함께 정리했습니다.</p>
       </section>
     </article>
   </main>
 
   <main id="view-fellomo-ops" class="view view-article">
     <article class="art">
-      <a href="#fellomo-problems" class="art-back">← Fellomo의 다른 문제</a>
+      <a href="#workflow" class="art-back">← AI · LLM 챕터</a>
       <header class="art-head">
         <div class="prob-tags"><i class="kind">설계</i><i class="t-ai">운영 자동화</i></div>
         <h1>혼자 운영하려고 맡긴 일과 맡기지 않은 일</h1>
@@ -3342,17 +3330,11 @@ const hidden =
         <h2>하루 한 시간은 아직 목표입니다</h2>
         <p>공개 전이라 실제로 얼마나 걸리는지 재지 못했습니다. 공개한 뒤에 가장 먼저 확인할 숫자입니다.</p>
       </div>
-      <nav class="art-nav" aria-label="다른 문제"><a href="#fellomo-photo" class="art-next prev"><span>← 이전 문제</span><b>프로필 사진 검사를 대출 광고가 통과했을 때</b></a><a href="#fellomo-pipeline" class="art-next next"><span>다음 문제 →</span><b>‘게시’를 누른 뒤 서버에서 일어나는 일</b></a></nav>
-      <section class="art-all" aria-label="Fellomo의 다른 글">
-        <h2>Fellomo 핵심 4편</h2>
-        <div class="art-all-key"><a href="#fellomo-join">열 명이 동시에 눌러도 채팅방은 하나</a><a href="#fellomo-delivery">‘전송 실패’라더니 메시지는 도착해 있었다</a><a href="#fellomo-anon">익명 글을 차단했더니 글쓴이가 드러났다</a><a href="#fellomo-auth">신분증을 완벽하게 읽는데, 왜 아무도 가입 못 할까?</a></div>
-        <details class="prob-rest">
-          <summary><b><span class="o">나머지 5편 더 보기</span><span class="c">나머지 5편 접기</span></b><em>AI 3 · 앱·서버 1 · 보안 1</em></summary><div class="art-all-grid">
-          <div><h3>AI</h3><a href="#fellomo-check">AI가 글은 숨겨도 사람은 벌줄 수 없게</a><a href="#fellomo-photo">프로필 사진 검사를 대출 광고가 통과했을 때</a><p class="now" aria-current="page">혼자 운영하려고 맡긴 일과 맡기지 않은 일<i>지금 글</i></p></div>
-          <div><h3>앱·서버</h3><a href="#fellomo-pipeline">‘게시’를 누른 뒤 서버에서 일어나는 일</a></div>
-          <div><h3>보안</h3><a href="#fellomo-wifi">같은 와이파이의 500명이 함께 막히지 않는 로그인</a></div>
-        </div>
-        </details>
+      <nav class="art-nav" aria-label="다른 글"><a href="#fellomo-photo" class="art-next prev"><span>← 이전 글</span><b>프로필 사진 검사를 대출 광고가 통과했을 때</b></a><a href="#workflow" class="art-next next"><span>AI · LLM</span><b>챕터 전체 보기</b></a></nav>
+      <section class="art-all" aria-label="AI · LLM 챕터의 다른 글">
+        <h2>서비스 안의 LLM 설계 (4편)</h2>
+        <div class="art-all-key"><a href="#fellomo-cost">LLM 예산은 호출하기 전에 차감합니다</a><a href="#fellomo-check">AI가 글은 숨겨도 사람은 벌줄 수 없게</a><a href="#fellomo-photo">프로필 사진 검사를 대출 광고가 통과했을 때</a><p class="now" aria-current="page">혼자 운영하려고 맡긴 일과 맡기지 않은 일<i>지금 글</i></p></div>
+        <p class="prob-more">개발할 때 AI 도구 쓰는 방식은 <a href="#ai-dev" class="art-link">AI · LLM 챕터</a>에 함께 정리했습니다.</p>
       </section>
     </article>
   </main>
@@ -3447,17 +3429,17 @@ const hidden =
         <p>비동기로 나누면 작성자는 글이 언제 공개될지 바로 알 수 없습니다. 그래서 앱은 ‘게시를 준비하고 있어요’를 먼저 보여 주고, 공개되면 ‘게시됐어요’로 알려 줍니다. 서버의 상태가 그대로 화면의 안내가 되도록 맞췄습니다.</p>
         <p>실제 트래픽에서 이 구조가 버티는지는 앱을 공개한 뒤에 확인해야 합니다. 본문의 SQL은 실제 코드에서 핵심 조건만 남긴 것입니다. 모델을 고르고 비용을 줄인 과정은 <a href="#fellomo-cost" class="art-link">LLM 비용 글</a>에, AI 코딩 도구와 함께 일한 방식은 <a href="#workflow" class="art-link">개발 방식</a>에 정리했습니다.</p>
       </div>
-      <nav class="art-nav" aria-label="다른 문제"><a href="#fellomo-ops" class="art-next prev"><span>← 이전 문제</span><b>혼자 운영하려고 맡긴 일과 맡기지 않은 일</b></a><a href="#fellomo-wifi" class="art-next next"><span>다음 문제 →</span><b>같은 와이파이의 500명이 함께 막히지 않는 로그인</b></a></nav>
+      <nav class="art-nav" aria-label="다른 문제"><a href="#fellomo-wifi" class="art-next next"><span>다음 문제 →</span><b>같은 와이파이의 500명이 함께 막히지 않는 로그인</b></a></nav>
       <section class="art-all" aria-label="Fellomo의 다른 글">
         <h2>Fellomo 핵심 4편</h2>
         <div class="art-all-key"><a href="#fellomo-join">열 명이 동시에 눌러도 채팅방은 하나</a><a href="#fellomo-delivery">‘전송 실패’라더니 메시지는 도착해 있었다</a><a href="#fellomo-anon">익명 글을 차단했더니 글쓴이가 드러났다</a><a href="#fellomo-auth">신분증을 완벽하게 읽는데, 왜 아무도 가입 못 할까?</a></div>
         <details class="prob-rest">
-          <summary><b><span class="o">나머지 5편 더 보기</span><span class="c">나머지 5편 접기</span></b><em>AI 3 · 앱·서버 1 · 보안 1</em></summary><div class="art-all-grid">
-          <div><h3>AI</h3><a href="#fellomo-check">AI가 글은 숨겨도 사람은 벌줄 수 없게</a><a href="#fellomo-photo">프로필 사진 검사를 대출 광고가 통과했을 때</a><a href="#fellomo-ops">혼자 운영하려고 맡긴 일과 맡기지 않은 일</a></div>
+          <summary><b><span class="o">나머지 2편 더 보기</span><span class="c">나머지 2편 접기</span></b><em>앱·서버 1 · 보안 1</em></summary><div class="art-all-grid">
           <div><h3>앱·서버</h3><p class="now" aria-current="page">‘게시’를 누른 뒤 서버에서 일어나는 일<i>지금 글</i></p></div>
           <div><h3>보안</h3><a href="#fellomo-wifi">같은 와이파이의 500명이 함께 막히지 않는 로그인</a></div>
         </div>
         </details>
+        <p class="prob-more">LLM 비용·검수·운영 설계 4편은 <a href="#workflow" class="art-link">AI · LLM 챕터</a>에 모았습니다.</p>
       </section>
     </article>
   </main>
@@ -3563,12 +3545,12 @@ const hidden =
         <h2>Fellomo 핵심 4편</h2>
         <div class="art-all-key"><p class="now" aria-current="page">열 명이 동시에 눌러도 채팅방은 하나<i>지금 글</i></p><a href="#fellomo-delivery">‘전송 실패’라더니 메시지는 도착해 있었다</a><a href="#fellomo-anon">익명 글을 차단했더니 글쓴이가 드러났다</a><a href="#fellomo-auth">신분증을 완벽하게 읽는데, 왜 아무도 가입 못 할까?</a></div>
         <details class="prob-rest">
-          <summary><b><span class="o">나머지 5편 더 보기</span><span class="c">나머지 5편 접기</span></b><em>AI 3 · 앱·서버 1 · 보안 1</em></summary><div class="art-all-grid">
-          <div><h3>AI</h3><a href="#fellomo-check">AI가 글은 숨겨도 사람은 벌줄 수 없게</a><a href="#fellomo-photo">프로필 사진 검사를 대출 광고가 통과했을 때</a><a href="#fellomo-ops">혼자 운영하려고 맡긴 일과 맡기지 않은 일</a></div>
+          <summary><b><span class="o">나머지 2편 더 보기</span><span class="c">나머지 2편 접기</span></b><em>앱·서버 1 · 보안 1</em></summary><div class="art-all-grid">
           <div><h3>앱·서버</h3><a href="#fellomo-pipeline">‘게시’를 누른 뒤 서버에서 일어나는 일</a></div>
           <div><h3>보안</h3><a href="#fellomo-wifi">같은 와이파이의 500명이 함께 막히지 않는 로그인</a></div>
         </div>
         </details>
+        <p class="prob-more">LLM 비용·검수·운영 설계 4편은 <a href="#workflow" class="art-link">AI · LLM 챕터</a>에 모았습니다.</p>
       </section>
     </article>
   </main>
@@ -3664,19 +3646,19 @@ redis.call('SET', lock, 'locked', 'EX', ttl)</code></pre>
         <h2>Fellomo 핵심 4편</h2>
         <div class="art-all-key"><a href="#fellomo-join">열 명이 동시에 눌러도 채팅방은 하나</a><a href="#fellomo-delivery">‘전송 실패’라더니 메시지는 도착해 있었다</a><a href="#fellomo-anon">익명 글을 차단했더니 글쓴이가 드러났다</a><a href="#fellomo-auth">신분증을 완벽하게 읽는데, 왜 아무도 가입 못 할까?</a></div>
         <details class="prob-rest">
-          <summary><b><span class="o">나머지 5편 더 보기</span><span class="c">나머지 5편 접기</span></b><em>AI 3 · 앱·서버 1 · 보안 1</em></summary><div class="art-all-grid">
-          <div><h3>AI</h3><a href="#fellomo-check">AI가 글은 숨겨도 사람은 벌줄 수 없게</a><a href="#fellomo-photo">프로필 사진 검사를 대출 광고가 통과했을 때</a><a href="#fellomo-ops">혼자 운영하려고 맡긴 일과 맡기지 않은 일</a></div>
+          <summary><b><span class="o">나머지 2편 더 보기</span><span class="c">나머지 2편 접기</span></b><em>앱·서버 1 · 보안 1</em></summary><div class="art-all-grid">
           <div><h3>앱·서버</h3><a href="#fellomo-pipeline">‘게시’를 누른 뒤 서버에서 일어나는 일</a></div>
           <div><h3>보안</h3><p class="now" aria-current="page">같은 와이파이의 500명이 함께 막히지 않는 로그인<i>지금 글</i></p></div>
         </div>
         </details>
+        <p class="prob-more">LLM 비용·검수·운영 설계 4편은 <a href="#workflow" class="art-link">AI · LLM 챕터</a>에 모았습니다.</p>
       </section>
     </article>
   </main>
 
   <main id="view-fellomo-cost" class="view view-article">
     <article class="art">
-      <a href="#fellomo-ops" class="art-back">← 혼자 운영하려고 맡긴 일과 맡기지 않은 일</a>
+      <a href="#workflow" class="art-back">← AI · LLM 챕터</a>
       <header class="art-head">
         <div class="prob-tags"><i class="kind">설계</i><i class="t-ai">AI 비용</i></div>
         <h1>LLM 예산은 호출하기 전에 차감합니다</h1>
@@ -3761,17 +3743,11 @@ redis.call('SET', lock, 'locked', 'EX', ttl)</code></pre>
         </figure>
         <p>검수와 번역을 모두 합치면 한 사람에 하루 33원에서 6~7원입니다. 하루에 쓰는 글과 댓글 수를 가정한 값이라, 공개한 뒤 관리자 웹에 쌓이는 모델별 사용량과 실제 청구액으로 다시 맞춰야 합니다. 단가가 달라져도 호출하기 전에 막는 구조는 그대로 쓸 수 있습니다.</p>
       </div>
-      <nav class="art-nav" aria-label="다른 문제"><a href="#fellomo" class="art-next next"><span>Fellomo</span><b>프로젝트 전체 보기</b></a></nav>
-      <section class="art-all" aria-label="Fellomo의 다른 글">
-        <h2>Fellomo 핵심 4편</h2>
-        <div class="art-all-key"><a href="#fellomo-join">열 명이 동시에 눌러도 채팅방은 하나</a><a href="#fellomo-delivery">‘전송 실패’라더니 메시지는 도착해 있었다</a><a href="#fellomo-anon">익명 글을 차단했더니 글쓴이가 드러났다</a><a href="#fellomo-auth">신분증을 완벽하게 읽는데, 왜 아무도 가입 못 할까?</a></div>
-        <details class="prob-rest">
-          <summary><b><span class="o">나머지 5편 더 보기</span><span class="c">나머지 5편 접기</span></b><em>AI 3 · 앱·서버 1 · 보안 1</em></summary><div class="art-all-grid">
-          <div><h3>AI</h3><a href="#fellomo-check">AI가 글은 숨겨도 사람은 벌줄 수 없게</a><a href="#fellomo-photo">프로필 사진 검사를 대출 광고가 통과했을 때</a><a href="#fellomo-ops">혼자 운영하려고 맡긴 일과 맡기지 않은 일</a></div>
-          <div><h3>앱·서버</h3><a href="#fellomo-pipeline">‘게시’를 누른 뒤 서버에서 일어나는 일</a></div>
-          <div><h3>보안</h3><a href="#fellomo-wifi">같은 와이파이의 500명이 함께 막히지 않는 로그인</a></div>
-        </div>
-        </details>
+      <nav class="art-nav" aria-label="다른 글"><a href="#fellomo-check" class="art-next next"><span>다음 글 →</span><b>AI가 글은 숨겨도 사람은 벌줄 수 없게</b></a></nav>
+      <section class="art-all" aria-label="AI · LLM 챕터의 다른 글">
+        <h2>서비스 안의 LLM 설계 (4편)</h2>
+        <div class="art-all-key"><p class="now" aria-current="page">LLM 예산은 호출하기 전에 차감합니다<i>지금 글</i></p><a href="#fellomo-check">AI가 글은 숨겨도 사람은 벌줄 수 없게</a><a href="#fellomo-photo">프로필 사진 검사를 대출 광고가 통과했을 때</a><a href="#fellomo-ops">혼자 운영하려고 맡긴 일과 맡기지 않은 일</a></div>
+        <p class="prob-more">개발할 때 AI 도구 쓰는 방식은 <a href="#ai-dev" class="art-link">AI · LLM 챕터</a>에 함께 정리했습니다.</p>
       </section>
     </article>
   </main>
@@ -3950,11 +3926,45 @@ redis.call('SET', lock, 'locked', 'EX', ttl)</code></pre>
     <article class="art">
       <a href="#home" class="art-back">← 프로젝트 목록</a>
       <header class="art-head">
-        <div class="art-kicker">개발 방식</div>
-        <h1>AI에게 글로 적은 규칙은 자꾸 어겨졌습니다</h1>
+        <div class="art-kicker">AI · LLM</div>
+        <h1>서비스의 LLM 설계와 개발할 때 AI 쓰는 방식</h1>
+        <p class="art-lead">제품 안에서 LLM의 비용·오판·운영을 통제한 설계와, 개발 과정에서 AI 도구의 실수를 자동으로 막는 방식을 나눠 정리했습니다.</p>
       </header>
-      <div class="art-body">
-        <p>Fellomo와 MoodWall은 AI 도구와 함께 만들었습니다. 빠른 만큼 자주 데였습니다. 확인하지 않은 것을 안전하다고 하고, 하지 말라고 적은 일을 다시 했습니다.</p>
+
+      <section id="ai-service" class="ai-sec first" aria-label="서비스 안의 LLM 설계">
+        <div class="ai-sec-head">
+          <h2>1. 서비스 안의 LLM 설계</h2>
+          <span>Fellomo · 4편</span>
+        </div>
+        <p class="ai-sec-sub">게시글·사진 검수와 7개 언어 번역에 LLM을 넣으면서 겪은 비용 상한, 오판 방어, 멀티모달 누락, 1인 운영 자동화 기록입니다.</p>
+        <div class="prob-list">
+          <a href="#fellomo-cost" class="prob">
+            <span class="prob-main"><span class="prob-tags"><i class="kind">설계</i><i class="t-ai">AI 비용</i></span><b>LLM 예산은 호출하기 전에 차감합니다</b><em>예산 선점(SELECT FOR UPDATE), 작업별 모델 분리, 캐시 손익분기로 검수비를 101원에서 18원으로 줄인 구조</em></span>
+            <span class="prob-fig"><svg viewBox="0 0 300 150" aria-hidden="true"><rect width="300" height="150" fill="#f0eaff"/><text x="26" y="42" font-size="13" font-weight="600" fill="#4b5563" text-anchor="start">글 1건 검수비</text><rect x="26" y="52" width="184" height="20" rx="5" fill="#9aa4b2"/><text x="220" y="68" font-size="16" font-weight="700" fill="#4b5563" text-anchor="start">101원</text><rect x="26" y="88" width="33" height="20" rx="5" fill="#6231c4"/><text x="69" y="104" font-size="17" font-weight="700" fill="#6231c4" text-anchor="start">18원</text><text x="26" y="132" font-size="12.5" font-weight="600" fill="#6231c4" text-anchor="start">예산 선점 · 모델 분리 · 1회 통합</text></svg></span>
+          </a>
+          <a href="#fellomo-check" class="prob">
+            <span class="prob-main"><span class="prob-tags"><i class="kind">설계</i><i class="t-ai">AI 에이전트</i></span><b>AI가 글은 숨겨도 사람은 벌줄 수 없게</b><em>기프티콘을 판다는 글이 마약 거래로 차단됐습니다. 당시 구조로는 계정까지 3일 정지될 일이었습니다.</em></span>
+            <span class="prob-fig"><svg viewBox="0 0 300 150" aria-hidden="true"><rect width="300" height="150" fill="#f1f3f6"/><rect x="28" y="28" width="244" height="46" rx="10" fill="#ffffff"/><text x="150" y="57" font-size="16.5" font-weight="700" fill="#111827" text-anchor="middle">아이스 아메리카노 팝니다</text><rect x="28" y="88" width="118" height="34" rx="17" fill="#ffffff" stroke="#d0342c" stroke-width="1.6"/><text x="87" y="110" font-size="14" font-weight="700" fill="#d0342c" text-anchor="middle">마약 거래?</text><rect x="154" y="88" width="118" height="34" rx="17" fill="#d0342c"/><text x="213" y="110" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">3일 정지</text></svg></span>
+          </a>
+          <a href="#fellomo-photo" class="prob">
+            <span class="prob-main"><span class="prob-tags"><i class="kind">문제 해결</i><i class="t-ai">AI 검수</i></span><b>프로필 사진 검사를 대출 광고가 통과했을 때</b><em>전화번호가 적힌 대출 광고에 AI가 ‘문제없음, 확신 0.9’라고 답했습니다. 모델은 시킨 대로 했습니다.</em></span>
+            <span class="prob-fig"><svg viewBox="0 0 300 150" aria-hidden="true"><rect width="300" height="150" fill="#f3f0fb"/><rect x="26" y="20" width="110" height="110" rx="12" fill="#fef08a"/><text x="81" y="62" font-size="17" font-weight="700" fill="#111827" text-anchor="middle">급전 대출</text><text x="81" y="88" font-size="14" font-weight="700" fill="#111827" text-anchor="middle">010-●●●●</text><path d="M146 75H166M160 69L166 75L160 81" fill="none" stroke="#7d74a8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><rect x="178" y="44" width="98" height="62" rx="10" fill="#ffffff"/><text x="227" y="70" font-size="13" font-weight="600" fill="#4b5563" text-anchor="middle">AI의 답</text><text x="227" y="93" font-size="17" font-weight="700" fill="#d0342c" text-anchor="middle">문제없음</text></svg></span>
+          </a>
+          <a href="#fellomo-ops" class="prob">
+            <span class="prob-main"><span class="prob-tags"><i class="kind">설계</i><i class="t-ai">운영 자동화</i></span><b>혼자 운영하려고 맡긴 일과 맡기지 않은 일</b><em>운영자는 한 명입니다. 정기 작업 53개가 조용히 멈추면 알아챌 사람이 없습니다.</em></span>
+            <span class="prob-fig"><svg viewBox="0 0 300 150" aria-hidden="true"><rect width="300" height="150" fill="#e9eefb"/><text x="26" y="40" font-size="14" font-weight="700" fill="#111827" text-anchor="start">읽고 모으기</text><rect x="146" y="20" width="128" height="30" rx="10" fill="#ffffff"/><text x="210" y="40" font-size="14" font-weight="700" fill="#1d4ed8" text-anchor="middle">AI와 서버</text><text x="26" y="80" font-size="14" font-weight="700" fill="#111827" text-anchor="start">다시 시도하기</text><rect x="146" y="60" width="128" height="30" rx="10" fill="#ffffff"/><text x="210" y="80" font-size="14" font-weight="700" fill="#1d4ed8" text-anchor="middle">서버</text><text x="26" y="120" font-size="14" font-weight="700" fill="#111827" text-anchor="start">제재와 승인</text><rect x="146" y="100" width="128" height="30" rx="10" fill="#2563eb"/><text x="210" y="120" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">운영자</text></svg></span>
+          </a>
+        </div>
+      </section>
+
+      <section id="ai-dev" class="ai-sec" aria-label="개발할 때 AI 도구 쓰는 방식">
+        <div class="ai-sec-head">
+          <h2>2. 개발할 때 AI 도구 쓰는 방식</h2>
+          <span>Fellomo · MoodWall 공통 · Claude Code · Codex</span>
+        </div>
+        <h3 class="ai-dev-title">AI에게 글로 적은 규칙은 자꾸 어겨졌습니다</h3>
+        <div class="art-body" style="margin-top:0;">
+          <p>Fellomo와 MoodWall은 AI 도구와 함께 만들었습니다. 빠른 만큼 자주 데였습니다. 확인하지 않은 것을 안전하다고 하고, 하지 말라고 적은 일을 다시 했습니다.</p>
         <p>이 글은 그 뒤로 무엇을 제가 맡고, 무엇을 AI에 맡기고, 무엇을 자동으로 막는지에 대한 이야기입니다.</p>
 
         <h2>기둥과 줄기는 제가, 가지와 잎은 AI가 맡습니다</h2>
@@ -4000,7 +4010,9 @@ redis.call('SET', lock, 'locked', 'EX', ttl)</code></pre>
 
         <h2>마치며</h2>
         <p>자동 검사는 이미 겪은 실수만 막아 줍니다. 버튼 이름이 부담스럽지 않은지, 이 기능이 정말 필요한지는 검사로 알 수 없습니다. 그래서 막을 수 있는 것은 자동으로 막고, 남는 시간은 화면을 보고 고르는 데 씁니다.</p>
-      </div>
+        </div>
+      </section>
+
       <nav class="art-nav" aria-label="프로젝트"><a href="#fellomo" class="art-next prev"><span>프로젝트</span><b>Fellomo 보기</b></a><a href="#moodwall" class="art-next next"><span>프로젝트</span><b>MoodWall 보기</b></a></nav>
     </article>
   </main>
@@ -4037,7 +4049,7 @@ redis.call('SET', lock, 'locked', 'EX', ttl)</code></pre>
     const VIEWS = ['home', 'fellomo', 'moodwall', 'workflow', 'fellomo-join', 'fellomo-delivery', 'fellomo-anon', 'fellomo-auth', 'fellomo-check', 'fellomo-photo', 'fellomo-ops', 'fellomo-pipeline', 'fellomo-wifi', 'fellomo-cost', 'moodwall-qr', 'moodwall-dns', 'moodwall-led'];
     const NAVS = ['home', 'fellomo', 'moodwall', 'workflow'];
     const MOVED = {
-      'case-1': 'fellomo-auth', 'case-2': 'fellomo-cost', 'case-3': 'fellomo-problems', 'case-4': 'fellomo-problems', 'fellomo-tradeoffs': 'fellomo-auth', 'fellomo-visit': 'fellomo-auth', 'fellomo-design': 'fellomo-problems', 'fellomo-money': 'fellomo-problems', 'fellomo-backend': 'fellomo-arch', 'fellomo-room': 'fellomo-join', 'fellomo-flag': 'fellomo-anon', 'fellomo-translate': 'fellomo-pipeline',
+      'ai': 'workflow', 'case-1': 'fellomo-auth', 'case-2': 'fellomo-cost', 'case-3': 'fellomo-problems', 'case-4': 'fellomo-problems', 'fellomo-tradeoffs': 'fellomo-auth', 'fellomo-visit': 'fellomo-auth', 'fellomo-design': 'fellomo-problems', 'fellomo-money': 'fellomo-problems', 'fellomo-backend': 'fellomo-arch', 'fellomo-room': 'fellomo-join', 'fellomo-flag': 'fellomo-anon', 'fellomo-translate': 'fellomo-pipeline',
       'mw-case-1': 'moodwall-qr', 'mw-case-2': 'moodwall-dns', 'mw-case-3': 'moodwall-led',
       'case-5': 'moodwall-qr', 'case-6': 'moodwall-qr', 'case-7': 'moodwall-qr'
     };
@@ -4054,7 +4066,7 @@ redis.call('SET', lock, 'locked', 'EX', ttl)</code></pre>
     // 프로젝트 화면은 여기서 정하고, 글 화면은 글에 있는 링크를 그대로 쓴다
     const SIDE = {
       fellomo: [['#home', '목록', '프로젝트 목록'], ['#moodwall', '다음 프로젝트', 'MoodWall']],
-      moodwall: [['#home', '목록', '프로젝트 목록'], ['#workflow', '다음', '개발 방식']]
+      moodwall: [['#home', '목록', '프로젝트 목록'], ['#workflow', '다음', 'AI · LLM']]
     };
 
     function updateSide(target) {
@@ -4119,7 +4131,8 @@ redis.call('SET', lock, 'locked', 'EX', ttl)</code></pre>
       VIEWS.forEach((v) => {
         document.getElementById('view-' + v).classList.toggle('active', v === target);
       });
-      const parent = target.split('-')[0];
+      const AI_VIEWS = ['workflow', 'fellomo-cost', 'fellomo-check', 'fellomo-photo', 'fellomo-ops'];
+      const parent = AI_VIEWS.includes(target) ? 'workflow' : target.split('-')[0];
       NAVS.forEach((v) => document.getElementById('nav-' + v).classList.toggle('active', v === parent));
       const heading = document.querySelector('#view-' + target + ' h1');
       document.title = target === 'home' || !heading ? HOME_TITLE : heading.textContent + ' — 임철건';
