@@ -1418,6 +1418,28 @@
     .plain-table td b { color: var(--ink); font-weight: 700; }
 
     /* Thinking / Product Intent list inside detail page */
+    /* 왜 만들었나 */
+    .wy { margin: 0; }
+    .wy > div { display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 20px; padding: 18px 0; border-top: 1px solid var(--line); }
+    .wy > div:first-child { border-top: 0; padding-top: 4px; }
+    .wy dt { font-size: 14.5px; font-weight: 700; color: var(--ink); line-height: 1.75; }
+    .wy dd { margin: 0; min-width: 0; }
+    .wy dd p { margin: 0; font-size: 15px; line-height: 1.75; color: #374151; word-break: keep-all; }
+    .wy dd p strong { color: var(--ink); }
+    .wy dd a { color: inherit; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line-dark); }
+    .wy-fig { margin: 22px 0 2px; max-width: 560px; }
+    .wy-chart { display: flex; align-items: flex-end; gap: 2px; border-bottom: 1px solid var(--line-dark); margin-bottom: 26px; }
+    .wy-col { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; position: relative; }
+    .wy-col b { font-size: 13px; font-weight: 700; color: var(--ink); white-space: nowrap; margin-bottom: 5px; min-height: 18px; }
+    .wy-col i { display: block; width: min(24px, 78%); border-radius: 4px 4px 0 0; background: #a9c3f5; }
+    .wy-col.on i { background: var(--accent); }
+    .wy-col span { position: absolute; top: calc(100% + 6px); font-size: 12px; color: var(--muted); }
+    .wy-col:hover::after { content: attr(data-v); position: absolute; bottom: calc(100% + 4px); left: 50%; transform: translateX(-50%); padding: 5px 8px; border-radius: 6px; background: var(--ink); color: #fff; font-size: 12px; white-space: nowrap; pointer-events: none; z-index: 2; }
+    .wy-col:last-child:hover::after, .wy-col:nth-last-child(2):hover::after { left: auto; right: 0; transform: none; }
+    .wy-col:first-child:hover::after, .wy-col:nth-child(2):hover::after { left: 0; transform: none; }
+    .wy-fig figcaption { font-size: 12.8px; line-height: 1.6; color: var(--muted); word-break: keep-all; }
+    @media (max-width: 640px) { .wy > div { grid-template-columns: 1fr; gap: 4px; padding: 16px 0; } }
+
     .intent-list {
       list-style: none;
       padding: 0;
@@ -2185,12 +2207,29 @@
       <!-- WHY & STATUS (COMPACT — AUTH PIVOT LIVES IN CASE 03 WITHOUT DUPLICATION) -->
       <section id="fellomo-why" class="sub-block" style="scroll-margin-top:68px;">
         <div class="sub-block-head">
-          <h3>제작 계기와 현재 상태</h3>
+          <h3>왜 만들었나</h3>
         </div>
-        <p class="intent-lead">
-          도서관에서 일하던 지인이 “중국인 유학생이 도서관 출입 앱이 있는 줄도 몰라 도움을 받은 뒤, 앞으로도 물어봐도 되냐며 연락처를 건넸다”고 전해 주었습니다.
-          한국 학생에겐 당연한 정보도 편하게 물어볼 곳이 없다는 점이 와닿아, 2026년 8월부터 유학생이 자기 언어로 편하게 소통하는 커뮤니티를 혼자 만들기 시작했습니다.
-        </p>
+        <dl class="wy">
+          <div><dt>들은 이야기</dt><dd>
+            <p>도서관에서 일하던 친구가 한 중국인 유학생 이야기를 들려줬습니다. 도서관 출입 앱이 있는 줄도 모르던 학생을 도와줬더니, 앞으로도 물어봐도 되냐며 연락처를 건넸다고 했습니다. 한국 학생에게는 당연한 정보도 <strong>편하게 물어볼 사람이 없으면 알기 어렵다</strong>는 생각이 들었습니다.</p>
+          </dd></div>
+          <div><dt>늘어나는 유학생</dt><dd>
+            <p>이런 학생은 앞으로 더 많아질 것으로 봤습니다. 캠퍼스에서 마주치는 유학생이 갈수록 늘고 있었고, <strong>인구가 줄어드는 지방일수록 대학이 유학생을 더 적극적으로 받을 것</strong>이기 때문입니다. 숫자도 같은 방향입니다. 국내 유학생은 2021년의 두 배로 늘어 2026년에 처음 30만 명을 넘었고, 제가 학교를 다니는 전북에서도 전북대가 <a href="https://jjan.kr/article/20250714580216" target="_blank" rel="noopener">유학생 5,000명 유치</a>를 계획으로 내걸었습니다.</p>
+            <figure class="wy-fig">
+              <div class="wy-chart" role="img" aria-label="국내 외국인 유학생 수. 2015년 91,332명, 2016년 104,262명, 2017년 123,858명, 2018년 142,205명, 2019년 160,165명, 2020년 153,695명, 2021년 152,281명, 2022년 166,892명, 2023년 181,842명, 2024년 208,962명, 2025년 253,434명, 2026년 307,464명"><div class="wy-col on" data-v="2015년 91,332명"><b>9.1만</b><i style="height:36px"></i><span>2015</span></div><div class="wy-col" data-v="2016년 104,262명"><b></b><i style="height:41px"></i><span></span></div><div class="wy-col" data-v="2017년 123,858명"><b></b><i style="height:48px"></i><span></span></div><div class="wy-col" data-v="2018년 142,205명"><b></b><i style="height:56px"></i><span></span></div><div class="wy-col" data-v="2019년 160,165명"><b></b><i style="height:63px"></i><span></span></div><div class="wy-col" data-v="2020년 153,695명"><b></b><i style="height:60px"></i><span></span></div><div class="wy-col on" data-v="2021년 152,281명"><b>15.2만</b><i style="height:59px"></i><span>2021</span></div><div class="wy-col" data-v="2022년 166,892명"><b></b><i style="height:65px"></i><span></span></div><div class="wy-col" data-v="2023년 181,842명"><b></b><i style="height:71px"></i><span></span></div><div class="wy-col" data-v="2024년 208,962명"><b></b><i style="height:82px"></i><span></span></div><div class="wy-col" data-v="2025년 253,434명"><b></b><i style="height:99px"></i><span></span></div><div class="wy-col on" data-v="2026년 307,464명"><b>30.7만</b><i style="height:120px"></i><span>2026</span></div></div>
+              <figcaption>국내 외국인 유학생 수. 코로나19로 줄었던 2020년과 2021년을 빼면 해마다 늘었습니다. 학위과정과 어학연수 등을 더한 수입니다. 출처: <a href="https://www.index.go.kr/unity/potal/main/EachDtlPageDetail.do?idx_cd=1534" target="_blank" rel="noopener">교육부 유학생 현황</a></figcaption>
+            </figure>
+          </dd></div>
+          <div><dt>그래서 만든 것</dt><dd>
+            <p>비자나 생활 정보를 알려 주는 곳은 이미 있습니다. 부족하다고 본 것은 <strong>자기 말로 편하게 묻고 떠들 사람</strong>이었습니다. 그래서 2026년 8월부터, 같은 나라 학생은 물론 다른 나라 학생이나 한국 학생과도 자기 언어로 이야기하는 커뮤니티를 혼자 만들기 시작했습니다.</p>
+          </dd></div>
+        </dl>
+      </section>
+
+      <section id="fellomo-status" class="sub-block" style="scroll-margin-top:68px;">
+        <div class="sub-block-head">
+          <h3>현재 상태</h3>
+        </div>
         <ul class="intent-list">
           <li>
             <strong>현재 상태 — 기능 개발·검증 완료, 2027년 2월 개강 전 공개 예정</strong>
