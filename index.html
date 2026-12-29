@@ -2207,7 +2207,7 @@
     <section class="fellomo-hero" id="fellomoHero">
       <div class="fellomo-hero-inner">
         <div class="fh-copy">
-          <div class="fh-kicker">01 · 1인 개발 · 2026.08– (2027.02 배포 예정)</div>
+          <div class="fh-kicker">01 · 1인 개발 · 2026.08– (스토어 심사 통과 · 개강 시점 공개)</div>
           <h1 class="fh-title">Fellomo</h1>
           <p class="fh-subtitle">외국인 유학생을 위한<br />7개 언어 캠퍼스 커뮤니티</p>
           <p class="fh-desc">
@@ -2280,8 +2280,8 @@
         </div>
         <ul class="intent-list">
           <li>
-            <strong>개발·서버 배포 검증 완료, 앱스토어 공개 전 (2027년 개강 시점 공개 예정)</strong>
-            <strong>AWS ECS(Docker·ECR)·Cloudflare R2·AWS SES</strong>로 운영 서버 배포와 동작 검증까지 마쳤습니다. 아직 앱스토어에 공개하기 전이라 실사용자는 없으며, 방학 중 유휴 비용을 줄이려고 운영 서버만 잠시 중지해 둔 상태입니다. 2027년 개강 시점에 서버를 다시 켜고 앱을 공개합니다. <a href="#fellomo-deploy" class="art-link">배포하면서 바꾼 것 ↓</a>
+            <strong>개발·운영 배포·스토어 심사 통과 완료, 개강 시점 공개 대기</strong>
+            <strong>AWS ECS(Docker·ECR)·Cloudflare R2·AWS SES</strong> 운영 서버 배포와 <strong>스토어 심사 통과</strong>까지 모두 마친 상태입니다. 방학 중 유휴 비용을 줄이려고 운영 서버와 스토어 공개만 잠시 보류해 두었으며, 2027년 개강 시점에 서버를 다시 켜고 바로 공개합니다.
           </li>
           <li>
             <strong>개강 직전(2월 중순~말) 전북 12개 대학 유입 전략</strong>
@@ -2441,39 +2441,6 @@
             <text x="616" y="264" font-size="8.2" text-anchor="middle" fill="#6b7280">Cloudflare R2 · AWS SES · Sentry · Expo Push</text>
           </svg>
         </div>
-      </section>
-
-      <section id="fellomo-deploy" class="sub-block" style="scroll-margin-top:68px;">
-        <div class="sub-block-head">
-          <h3>배포하면서 바꾼 것</h3>
-        </div>
-        <p class="diagram-note" style="margin-bottom:14px;">서버는 Docker 이미지로 묶어 ECR에 올리고 ECS Fargate에서 실행합니다. ‘성공’이라는 메시지와 실제 상태가 달랐던 일을 겪을 때마다, 메시지 대신 상태를 확인하게 바꿨습니다.</p>
-        <table class="plain-table">
-          <thead>
-            <tr>
-              <th style="width:176px;">항목</th>
-              <th style="width:236px;">겪은 일</th>
-              <th>바꾼 방식</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><b>배포 완료</b><br/>AWS ECS</td>
-              <td>실행할 서버 수가 0이면, 안정될 때까지 기다리는 명령이 4초 만에 성공으로 끝났습니다.</td>
-              <td>배포 전에 서버 수부터 확인하고, 실행을 확인하지 못한 배포는 성공과 다른 종료 코드로 끝냅니다. 새 이미지는 DB를 바꾸기 전에 <b>운영 설정으로 먼저 켜 보게</b> 했습니다. 이 순서는 시험까지 마쳤고, 실제 배포에는 다음부터 씁니다. 이미지는 태그가 아니라 digest로 고정합니다.</td>
-            </tr>
-            <tr>
-              <td><b>DB 마이그레이션</b><br/>PostgreSQL</td>
-              <td>159개가 모두 적용됐다고 기록돼 있었지만, 외래 키와 검사 제약 <b>60개</b>가 운영 DB에 없었습니다.</td>
-              <td>테이블을 ORM의 자동 동기화가 먼저 만들어, 제약이 든 <code>CREATE TABLE IF NOT EXISTS</code>가 그냥 지나간 것이 원인이었습니다. 제약마다 이름으로 확인해 되살리고, 로컬이 아닌 DB에서는 자동 동기화를 거부합니다.</td>
-            </tr>
-            <tr>
-              <td><b>행 수준 보안</b><br/>RLS · HMAC</td>
-              <td>DB는 연결에 적힌 사용자 ID를 그대로 믿었습니다. SQL 한 줄을 끼워 넣을 수 있다면 다른 사람 행세도 할 수 있는 구조였습니다.</td>
-              <td>서버가 서명한 값만 믿게 바꿨습니다. 임시 DB에서 다시 확인해 보니 위조로 보이던 다른 사람의 행이 1개에서 0개가 됐고, 연결을 빌릴 때마다 약 1.4ms가 더 듭니다.</td>
-            </tr>
-          </tbody>
-        </table>
       </section>
       </div>
 
