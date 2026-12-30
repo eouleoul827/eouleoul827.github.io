@@ -2705,7 +2705,7 @@ const found = text.match(/(\d{6})[^\d]*([1-8])\d{6}/);</code></pre>
       <header class="art-head">
         <div class="prob-tags"><i class="t-front">BE</i></div>
         <h1>‘전송 실패’라더니 메시지는 도착해 있었다</h1>
-        <p class="art-lead">응답이 끊긴 채팅에서 중복 전송과 유실을 막는 멱등 저장과 영수증 재전송</p>
+        <p class="art-lead">응답이 끊긴 채팅에서 같은 메시지가 두 번 저장되거나 사라지지 않게 막는 구조</p>
       </header>
       <div class="art-body">
         <p>채팅을 보내고 5초 동안 답이 없으면 말풍선 옆에 빨간 실패 표시를 띄웠습니다. 하지만 메시지는 서버에 저장돼 상대방에게 이미 도착했는데, 잘 받았다는 답만 돌아오는 길에 끊길 수 있습니다. 이때 사용자가 ‘실패’를 믿고 다시 보내기를 누르면 <strong>같은 말이 두 번 도착합니다.</strong></p>
